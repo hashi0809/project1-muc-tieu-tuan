@@ -32,7 +32,7 @@
 
 ### Các khó khăn
 
-- Bản thiết kế cá nhân còn nhiều chữ, nhiều thông tin, mentor góp ý chưa rõ phần nào dùng được ngay.
+- Bản thiết kế cá nhân còn nhiều chữ, nhiều thông tin, mentor góp ý phần nào dùng được.
 - Tên menu và cấu trúc task giữa các bản thiết kế của từng thành viên chưa thống nhất, cần chốt chung trước khi code.
 - Một số thành viên chưa có bản thiết kế riêng đầy đủ, tiến độ thiết kế giữa các thành viên chưa đều.
 
