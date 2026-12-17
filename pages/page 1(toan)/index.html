@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>To-do list - Tuần W49</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-layout">
+    <!-- Thanh điều hướng bên trái -->
+    <aside class="sidebar">
+      <div class="logo-box">R</div>
+      <nav class="nav-menu">
+        <a href="#" class="nav-item" title="Lịch">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+        </a>
+        <a href="#" class="nav-item active" title="Ma trận công việc">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></svg>
+        </a>
+        <a href="#" class="nav-item" title="Mục tiêu">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3"/></svg>
+        </a>
+        <a href="#" class="nav-item" title="Thống kê">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+        </a>
+        <a href="#" class="nav-item" title="Ưu tiên">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><line x1="4" y1="22" x2="4" y2="15"/></svg>
+        </a>
+      </nav>
+    </aside>
+
+    <!-- Nội dung chính -->
+    <main class="main-content">
+      <header class="top-header">
+        <div class="header-title">
+          <h1>To-do list</h1>
+          <p>Tuần W49 · bấm vòng tròn để đánh dấu xong, bấm vào việc để xem chi tiết</p>
+        </div>
+
+        <div class="view-switcher">
+          <button class="view-btn active" aria-label="Chế độ danh sách">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>
+          </button>
+          <button class="view-btn" aria-label="Chế độ lưới">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></svg>
+          </button>
+        </div>
+      </header>
+
+      <!-- Nhóm 1: Làm ngay -->
+      <section class="task-group">
+        <div class="group-header urgent">
+          <span class="group-title">Làm ngay (6)</span>
+          <span class="group-subtitle">Quan trọng · Gấp</span>
+        </div>
+
+        <ul class="task-list">
+          <li class="task-item completed">
+            <button class="check-circle" aria-label="Đánh dấu hoàn thành"></button>
+            <div class="task-info">
+              <div class="task-name">Làm bài tập Xác suất</div>
+              <div class="task-meta">
+                <span class="badge badge-mt1">MT1</span>
+                <span>Học tập · 75 phút</span>
+              </div>
+            </div>
+            <div class="task-status">
+              <span class="task-date">30/11</span>
+              <span class="status-text">Đã xong</span>
+            </div>
+          </li>
+
+          <li class="task-item completed">
+            <button class="check-circle" aria-label="Đánh dấu hoàn thành"></button>
+            <div class="task-info">
+              <div class="task-name">Viết đề cương chương 2</div>
+              <div class="task-meta">
+                <span class="badge badge-mt1">MT1</span>
+                <span>Học tập · 118 phút</span>
+              </div>
+            </div>
+            <div class="task-status">
+              <span class="task-date">01/12</span>
+              <span class="status-text">Đã xong</span>
+            </div>
+          </li>
+
+          <li class="task-item completed">
+            <button class="check-circle" aria-label="Đánh dấu hoàn thành"></button>
+            <div class="task-info">
+              <div class="task-name">Chỉnh CV gửi kèm portfolio</div>
+              <div class="task-meta">
+                <span class="badge badge-mt2">MT2</span>
+                <span>Học tập · 60 phút</span>
+              </div>
+            </div>
+            <div class="task-status">
+              <span class="task-date">02/12</span>
+              <span class="status-text">Đã xong</span>
+            </div>
+          </li>
+
+          <li class="task-item completed">
+            <button class="check-circle" aria-label="Đánh dấu hoàn thành"></button>
+            <div class="task-info">
+              <div class="task-name">Soạn slide portfolio</div>
+              <div class="task-meta">
+                <span class="badge badge-mt2">MT2</span>
+                <span>Học tập · 45 phút</span>
+              </div>
+            </div>
+            <div class="task-status">
+              <span class="task-date">02/12</span>
+              <span class="status-text">Đã xong</span>
+            </div>
+          </li>
+
+          <li class="task-item completed">
+            <button class="check-circle" aria-label="Đánh dấu hoàn thành"></button>
+            <div class="task-info">
+              <div class="task-name">Làm đề thử Xác suất số 1</div>
+              <div class="task-meta">
+                <span class="badge badge-mt1">MT1</span>
+                <span>Học tập · 145 phút</span>
+              </div>
+            </div>
+            <div class="task-status">
+              <span class="task-date">03/12</span>
+              <span class="status-text">Đã xong</span>
+            </div>
+          </li>
+
+          <li class="task-item">
+            <button class="check-circle" aria-label="Đánh dấu hoàn thành"></button>
+            <div class="task-info">
+              <div class="task-name">Hoàn thiện đề cương</div>
+              <div class="task-meta">
+                <span class="badge badge-mt1">MT1</span>
+                <span>Học tập · 65 phút</span>
+              </div>
+            </div>
+            <div class="task-status">
+              <span class="task-date">03/12</span>
+              <span class="status-text">Chưa xong</span>
+            </div>
+          </li>
+        </ul>
+      </section>
+
+      <!-- Nhóm 2: Lên lịch -->
+      <section class="task-group">
+        <div class="group-header schedule">
+          <span class="group-title">Lên lịch (5)</span>
+          <span class="group-subtitle">Quan trọng · Chưa gấp</span>
+        </div>
+
+        <ul class="task-list">
+          <li class="task-item completed">
+            <button class="check-circle" aria-label="Đánh dấu hoàn thành"></button>
+            <div class="task-info">
+              <div class="task-name">Đọc tài liệu Xác suất</div>
+              <div class="task-meta">
+                <span class="badge badge-mt1">MT1</span>
+                <span>Học tập · 45 phút</span>
+              </div>
+            </div>
+            <div class="task-status">
+              <span class="task-date">30/11</span>
+              <span class="status-text">Đã xong</span>
+            </div>
+          </li>
+
+          <li class="task-item completed">
+            <button class="check-circle" aria-label="Đánh dấu hoàn thành"></button>
+            <div class="task-info">
+              <div class="task-name">Luyện IELTS Listening 30p</div>
+              <div class="task-meta">
+                <span class="badge badge-mt3">MT3</span>
+                <span>Học tập · 30 phút</span>
+              </div>
+            </div>
+            <div class="task-status">
+              <span class="task-date">01/12</span>
+              <span class="status-text">Đã xong</span>
+            </div>
+          </li>
+
+          <li class="task-item completed">
+            <button class="check-circle" aria-label="Đánh dấu hoàn thành"></button>
+            <div class="task-info">
+              <div class="task-name">Lên lịch ôn tuần sau</div>
+              <div class="task-meta">
+                <span class="badge badge-misc">Việc lẻ</span>
+                <span>Cá nhân · 15 phút</span>
+              </div>
+            </div>
+            <div class="task-status">
+              <span class="task-date">02/12</span>
+              <span class="status-text">Đã xong</span>
+            </div>
+          </li>
+        </ul>
+      </section>
+
+      <!-- Nút thêm việc nổi -->
+      <button class="fab-add">+ Thêm việc</button>
+    </main>
+  </div>
+</body>
+</html>
