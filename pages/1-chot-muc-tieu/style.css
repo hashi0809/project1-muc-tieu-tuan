@@ -16,12 +16,13 @@
 .mt-wizard-wrap {
   display: flex;
   justify-content: center;
+  padding: 8px 24px 32px;
 }
 
 .mt-wizard-card {
   width: 100%;
-  max-width: 920px;
-  min-height: 580px;
+  max-width: 640px;
+  min-height: 0;
   padding: 24px 32px 32px;
   background: var(--rv-card);
   border: 1.5px solid var(--rv-border-soft);
@@ -42,7 +43,7 @@
   height: 8px;
   border: none;
   border-radius: var(--rv-radius-pill);
-  background: #dce8e1;
+  background: var(--rv-tint-strong);
   padding: 0;
   transition: background-color 0.2s ease;
 }
@@ -84,9 +85,13 @@
 
 .mt-budget-row {
   display: grid;
-  grid-template-columns: 1fr 70px;
+  grid-template-columns: 1fr 56px;
   align-items: center;
-  gap: 14px;
+  gap: 12px;
+  border: 1.5px solid var(--rv-border-soft);
+  border-radius: var(--rv-radius-card);
+  background: var(--rv-card-muted);
+  padding: 10px 12px;
 }
 
 .mt-budget-unit {
@@ -200,4 +205,10 @@
     grid-template-columns: minmax(0, 1fr) 56px;
     gap: 10px;
   }
+}
+
+.mt-fields .rv-label {
+  font-size: 17px;
+  font-weight: 800;
+  padding-bottom: 4px;
 }

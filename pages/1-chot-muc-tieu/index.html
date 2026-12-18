@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Chốt mục tiêu tuần -Rõ Việc</title>
+    <title>Chốt mục tiêu tuần - Rõ Việc</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -12,11 +12,40 @@
     />
     <link rel="stylesheet" href="../../shared/tokens.css" />
     <link rel="stylesheet" href="../../shared/common.css" />
+    <link rel="stylesheet" href="../../shared/sidebar.css" />
     <link rel="stylesheet" href="style.css" />
   </head>
   <body>
     <div class="rv-app">
-      <div id="rv-main">
+      <aside class="sidebar rv-sidebar">
+        <div class="logo-row">
+          <div class="logo">R</div>
+          <span class="logo-text rv-nav-label">Rõ Việc</span>
+        </div>
+        <nav class="nav">
+          <button type="button" class="nav-btn">
+            <img src="../../assets/svg/calendar.svg" alt="" />
+            <span class="rv-nav-label">Lịch</span>
+          </button>
+          <button type="button" class="nav-btn">
+            <img src="../../assets/svg/layout-grid.svg" alt="" />
+            <span class="rv-nav-label">To-do list</span>
+          </button>
+          <button type="button" class="nav-btn">
+            <img src="../../assets/svg/target.svg" alt="" />
+            <span class="rv-nav-label">Focus time</span>
+          </button>
+          <button type="button" class="nav-btn">
+            <img src="../../assets/svg/chart-column.svg" alt="" />
+            <span class="rv-nav-label">Thống kê</span>
+          </button>
+          <button type="button" class="nav-btn active">
+            <img src="../../assets/svg/flag.svg" alt="" />
+            <span class="rv-nav-label">Mục tiêu</span>
+          </button>
+        </nav>
+      </aside>
+      <div id="rv-main" class="main">
         <header class="mt-header">
           <div>
             <h1 class="rv-page-title">Chốt mục tiêu tuần</h1>
@@ -28,13 +57,19 @@
             </button>
           </div>
         </header>
-        <section class="mt-wizard-warp">
+        <section class="mt-wizard-wrap">
           <div class="mt-wizard-card">
             <div
               class="mt-steps-bar"
               role="tablist"
               aria-label="Các bước chốt mục tiêu"
             >
+              <button
+                type="button"
+                class="mt-step-dot"
+                data-step="1"
+                aria-label="Bước 1-Chọn mục tiêu"
+              ></button>
               <button
                 type="button"
                 class="mt-step-dot"
@@ -146,5 +181,8 @@
         </section>
       </div>
     </div>
+    <script src="../../shared/state.js"></script>
+    <script src="../../shared/sidebar.js"></script>
+    <script src="chot-muc-tieu.js"></script>
   </body>
 </html>
