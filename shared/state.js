@@ -331,6 +331,15 @@
     key: STORAGE_KEY,
     DAILY_OVERLOAD_THRESHOLD: 240,
 
+    escapeHtml: function (str) {
+      return String(str == null ? "" : str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    },
+
     init: function () {
       if (!localStorage.getItem(this.key)) {
         persist(buildSampleW49State());
