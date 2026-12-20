@@ -6,6 +6,7 @@
     <title>To-do list | Rõ Việc</title>
     <link rel="icon" href="assets/images/logo-r.svg">
     <link rel="stylesheet" href="./css/style.css">
+    <script src="js/tasks.js" defer></script>
 </head>
 <body>
     <aside class="sidebar">
@@ -86,7 +87,7 @@
 
         <section class="task-group urgent" aria-labelledby="urgent">
             <header class="group-header">
-                <h2 id="urgent">Làm ngay (6)</h2>
+                <h2 id="urgent">Làm ngay (<span class="task-count">6</span>)</h2>
                 <span>Quan trọng · Gấp</span>
             </header>
 
@@ -197,7 +198,7 @@
 
         <section class="task-group planned" aria-labelledby="planned">
             <header class="group-header">
-                <h2 id="planned">Lên lịch (5)</h2>
+                <h2 id="planned">Lên lịch (<span class="task-count">5</span>)</h2>
                 <span>Quan trọng · Chưa gấp</span>
             </header>
 
@@ -291,7 +292,7 @@
 
         <section class="task-group delegated" aria-labelledby="delegated">
             <header class="group-header">
-                <h2 id="delegated">Nhờ người khác (2)</h2>
+                <h2 id="delegated">Nhờ người khác (<span class="task-count">2</span>)</h2>
                 <span>Không quan trọng · Gấp</span>
             </header>
 
@@ -334,7 +335,7 @@
 
         <section class="task-group discarded" aria-labelledby="discarded">
             <header class="group-header">
-                <h2 id="discarded">Loại bỏ (1)</h2>
+                <h2 id="discarded">Loại bỏ (<span class="task-count">1</span>)</h2>
                 <span>Không quan trọng · Chưa gấp</span>
             </header>
 
@@ -357,6 +358,8 @@
                 </li>
             </ul>
         </section>
+
+        <p id="noResults" role="status" hidden>Không tìm thấy công việc phù hợp.</p>
 
         <button type="button" class="add-task">+ Thêm việc</button>
     </main>
