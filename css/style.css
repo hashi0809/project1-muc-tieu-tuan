@@ -1,7 +1,28 @@
 @font-face {
-    font-family: "Inter";
-    src: url("../assets/fonts/Inter.ttf") format("truetype");
-    font-weight: 100 900;
+    font-family: "Be Vietnam Pro";
+    src: url("../assets/fonts/be-vietnam-pro/BeVietnamPro-Regular.ttf") format("truetype");
+    font-weight: 400;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: "Be Vietnam Pro";
+    src: url("../assets/fonts/be-vietnam-pro/BeVietnamPro-Medium.ttf") format("truetype");
+    font-weight: 500;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: "Be Vietnam Pro";
+    src: url("../assets/fonts/be-vietnam-pro/BeVietnamPro-SemiBold.ttf") format("truetype");
+    font-weight: 600;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: "Be Vietnam Pro";
+    src: url("../assets/fonts/be-vietnam-pro/BeVietnamPro-Bold.ttf") format("truetype");
+    font-weight: 700;
     font-display: swap;
 }
 
@@ -11,28 +32,35 @@
     box-sizing: border-box;
 }
 
-/* Màu sắc và font chữ chung của cả ba màn hình */
 body {
     background-color: #f5f7f4;
     color: #1d2b26;
-    font-family: "Inter", sans-serif;
-    font-size: 14px;
+    font-family: "Be Vietnam Pro", sans-serif;
+    font-size: 11.2px;
     line-height: 1.4;
 }
 
-/* Thanh bên */
 .sidebar {
     position: fixed;
     top: 0;
     left: 0;
-    width: 76px;
+    width: 61px;
     height: 100vh;
-    padding-top: 20px;
+    padding-top: 16px;
     background-color: #0c6b5d;
     overflow-y: auto;
 }
 
+.sidebar-menu img {
+    width: 19px;
+}
+
+#flag img {
+    width: 16px;
+}
+
 .sidebar-logo {
+    width: 32px;
     display: block;
     margin: 0 auto;
 }
@@ -41,15 +69,15 @@ body {
     display: flex;
     flex-direction: column;
     align-items: center;
-    margin-top: 34px;
+    margin-top: 27px;
 }
 
 .sidebar-menu button {
     display: flex;
     align-items: center;
     justify-content: center;
-    width: 44px;
-    height: 44px;
+    width: 35px;
+    height: 35px;
     border: none;
     background-color: transparent;
 }
@@ -58,44 +86,41 @@ body {
     outline: 2px solid white;
 }
 
-/* Chế độ danh sách */
 #dashboard {
-    margin-top: 29px;
-    width: 52px;
-    height: 52px;
+    margin-top: 23px;
+    width: 42px;
+    height: 42px;
     background-color: #1b8573;
-    border-radius: 18px;
+    border-radius: 14px;
 }
 
 #target {
-    margin-top: 21px;
+    margin-top: 17px;
 }
 
 #statistics {
-    margin-top: 30px;
+    margin-top: 24px;
 }
 
 #flag {
-    margin-top: 26px;
+    margin-top: 21px;
 }
 
-/* Chế độ lưới */
 .grid #dashboard {
-    margin-top: 30px;
-    width: 44px;
-    height: 44px;
+    margin-top: 24px;
+    width: 35px;
+    height: 35px;
     background-color: #1fa187;
-    border-radius: 12px;
+    border-radius: 10px;
 }
 
 .grid #target {
-    margin-top: 28px;
+    margin-top: 22px;
 }
 
-/* Đầu trang */
 main {
-    margin-left: 76px;
-    padding: 26px 32px 0 36px;
+    margin-left: 61px;
+    padding: 21px 26px 72px 29px;
 }
 
 .header-row,
@@ -112,47 +137,47 @@ main {
 .task-header button,
 .task-header select {
     font: inherit;
-    line-height: 18px;
+    line-height: 14px;
 }
 
 .week-info h1 {
-    font-size: 30px;
-    line-height: 41px;
+    font-size: 24px;
+    line-height: 33px;
 }
 
 .week-info p {
     margin-top: 1px;
     color: #68776f;
     font-weight: 500;
-    line-height: 19px;
+    line-height: 15px;
 }
 
-/* Tìm kiếm và chế độ hiển thị */
 .view-tools {
     display: flex;
     align-items: center;
-    gap: 48px;
-    margin-top: 5px;
+    gap: 38px;
+    margin-top: 4px;
 }
 
 #search,
 .filter select {
-    height: 36px;
+    height: 29px;
     border: 1px solid #dce5df;
-    border-radius: 18px;
+    border-radius: 14px;
     background-color: white;
     color: #35544a;
 }
 
 #search {
-    width: 380px;
+    width: 304px;
     margin-top: 2px;
-    padding: 0 15px 0 51px;
-    font-size: 16px;
-    line-height: 20px;
+    padding: 0 12px 0 41px;
+    font-size: 13px;
+    line-height: 16px;
     background-image: url("../assets/icons/search-short.svg");
     background-repeat: no-repeat;
-    background-position: 17px 8px;
+    background-size: 22px;
+    background-position: 14px 6px;
 }
 
 #search::placeholder {
@@ -165,29 +190,30 @@ main {
 
 .view-switch {
     display: flex;
-    width: 180px;
-    padding: 3px;
+    width: 144px;
+    padding: 2px;
     border: 1px solid #d5dfd8;
-    border-radius: 22px;
+    border-radius: 18px;
     background-color: white;
 }
 
 .view-switch button {
-    width: 84px;
-    height: 36px;
+    width: 67px;
+    height: 29px;
     border: none;
-    border-radius: 18px;
+    border-radius: 14px;
     background-color: transparent;
     background-repeat: no-repeat;
 }
 
 .view-switch button[aria-pressed="true"] {
-    width: 88px;
+    width: 70px;
     background-color: #0c6b5d;
 }
 
 #list {
-    background-position: 22px 9px;
+    background-size: 22px;
+    background-position: 18px 7px;
     background-image: url("../assets/icons/list-view.svg");
 }
 
@@ -196,74 +222,73 @@ main {
 }
 
 #grid {
-    background-position: 26px 9px;
+    background-size: 17px;
+    background-position: 21px 7px;
     background-image: url("../assets/icons/grid-view.svg");
 }
 
 #grid[aria-pressed="true"] {
-    background-position: 30px 9px;
+    background-position: 24px 7px;
     background-image: url("../assets/icons/grid-view-active.svg");
 }
 
-/* Tạo danh sách và lọc công việc */
 .toolbar {
     align-items: center;
-    margin-top: 13px;
-    padding-right: 184px;
+    margin-top: 4px;
+    margin-bottom: 10px;
+    padding-right: 147px;
 }
 
 #newGroup {
-    width: 172px;
-    height: 38px;
+    width: 138px;
+    height: 30px;
     border: 1px solid #a9bfb2;
-    border-radius: 18px;
+    border-radius: 14px;
     background-color: #dcefe7;
     color: #0c6b5d;
 }
 
 .filters {
     display: flex;
-    gap: 12px;
+    gap: 10px;
 }
 
 .filter {
     position: relative;
-    width: 190px;
+    width: 160px;
 }
 
 .filter select {
     appearance: none;
     width: 100%;
-    padding: 0 25px 0 15px;
+    padding: 0 20px 0 12px;
     cursor: pointer;
 }
 
-/* mở bộ lọc */
 .filter::after {
     content: "";
     position: absolute;
-    top: 12px;
+    top: 14px;
     right: 12px;
-    width: 6px;
-    height: 6px;
-    border-right: 2px solid #35544a;
-    border-bottom: 2px solid #35544a;
+    width: 3px;
+    height: 3px;
+    border-right: 1px solid #35544a;
+    border-bottom: 1px solid #35544a;
     transform: rotate(45deg);
     pointer-events: none;
 }
 
-/* Cho các cụm công cụ xuống dòng khi thiếu chỗ */
-@media (max-width: 1300px) {
+@media (max-width: 1040px) {
     .header-row,
     .view-tools,
     .toolbar,
     .filters {
         flex-wrap: wrap;
-        gap: 12px;
+        gap: 10px;
     }
 
     .toolbar {
-        margin-top: 16px;
+        margin-top: 13px;
         padding-right: 0;
     }
 
@@ -274,9 +299,9 @@ main {
     }
 }
 
-@media (max-width: 600px) {
+@media (max-width: 480px) {
     main {
-        padding: 16px 12px;
+        padding: 13px 10px 72px;
     }
 
     .filters,
@@ -285,21 +310,85 @@ main {
     }
 }
 
-/* ví dụ */
-.task-list {
-    margin-top: 36px;
-    padding: 0 20px;
-    list-style: none;
+.task-group {
+    margin-bottom: 13px;
     background-color: white;
-    border-radius: 16px;
+    border-radius: 13px;
     box-shadow: inset 0 0 0 1px #d5dfd8;
+}
+
+.group-header {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 12px;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 36.8px;
+    padding: 0 19px 0 16px;
+    border-radius: 13px 13px 0 0;
+    border-bottom: 1px solid #d5dfd8;
+}
+
+.group-header h2 {
+    font-size: 13px;
+}
+
+.group-header span {
+    font-size: 10.4px;
+    font-weight: 600;
+    color: #68776f;
+}
+
+.urgent .group-header {
+    background-color: #fdeceb;
+}
+
+.planned .group-header {
+    background-color: #e3f1ec;
+}
+
+.delegated .group-header {
+    background-color: #fff3df;
+}
+
+.discarded .group-header {
+    background-color: #e7ece9;
+}
+
+.add-task {
+    position: fixed;
+    left: calc(50% + 30px);
+    bottom: 16px;
+    transform: translateX(-50%);
+    width: 134px;
+    height: 38px;
+    border: none;
+    border-radius: 19px;
+    background-color: #0c6b5d;
+    color: white;
+    font: inherit;
+    font-size: 12px;
+    font-weight: 700;
+    box-shadow: 0 5px 11px #143b354d;
+}
+
+.task-list {
+    padding: 0 16px;
+    list-style: none;
+}
+
+.task-toggle {
+    align-self: center;
+    border: none;
+    border-radius: 50%;
+    background-color: transparent;
 }
 
 .task-item {
     display: flex;
-    gap: 16px;
-    min-height: 72px;
-    padding: 10px 4px 10px 0;
+    gap: 13px;
+    min-height: 57.6px;
+    padding: 7px 3px 8px 0;
 }
 
 .task-item + .task-item {
@@ -307,9 +396,9 @@ main {
 }
 
 .task-icon {
-    align-self: center;
-    width: 28px;
-    height: 28px;
+    display: block;
+    width: 22px;
+    height: 22px;
 }
 
 .task-info {
@@ -319,9 +408,9 @@ main {
 }
 
 .task-title {
-    font-size: 15px;
+    font-size: 12px;
     font-weight: 600;
-    line-height: 20px;
+    line-height: 16px;
 }
 
 .completed .task-title {
@@ -332,29 +421,36 @@ main {
 .task-meta,
 .task-status {
     color: #68776f;
-    font-size: 13px;
-    line-height: 18px;
+    font-size: 10.4px;
+    line-height: 14px;
 }
 
 .task-meta {
     display: flex;
     align-items: center;
     flex-wrap: wrap;
-    gap: 6px 12px;
-    margin-top: 6px;
+    gap: 5px 10px;
+    margin-top: 5px;
 }
 
-/* Nhãn co giãn theo tên mục tiêu */
 .task-goal {
-    min-width: 76px;
-    padding: 0 10px;
-    border-radius: 12px;
+    min-width: 68px;
+    padding: 0 8px;
+    border-radius: 10px;
     background-color: #0c6b5d;
     color: white;
     text-align: center;
-    font-size: 11px;
+    font-size: 9px;
     font-weight: 700;
-    line-height: 24px;
+    line-height: 19px;
+}
+
+.goal-two {
+    background-color: #2563eb;
+}
+
+.goal-three {
+    background-color: #df7c28;
 }
 
 .no-goal {
@@ -362,8 +458,8 @@ main {
 }
 
 .task-status {
-    width: 112px;
-    margin-left: 4px;
+    width: 90px;
+    margin-left: 3px;
     text-align: right;
     font-weight: 500;
     white-space: nowrap;
@@ -371,20 +467,19 @@ main {
 
 .task-status strong {
     display: block;
-    margin-top: 6px;
-    font-size: 12.5px;
-    line-height: 17px;
+    margin-top: 5px;
+    font-size: 10px;
+    line-height: 14px;
 }
 
-@media (max-width: 600px) {
+@media (max-width: 480px) {
     .task-list {
-        margin-top: 16px;
-        padding: 0 10px;
+        padding: 0 8px;
     }
 
     .task-item {
         flex-wrap: wrap;
-        gap: 8px;
+        gap: 6px;
         padding-right: 0;
     }
 
@@ -393,7 +488,7 @@ main {
         justify-content: space-between;
         width: 100%;
         margin-left: 0;
-        padding-left: 36px;
+        padding-left: 29px;
     }
 
     .task-status strong {
