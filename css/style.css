@@ -238,7 +238,7 @@ main {
     cursor: pointer;
 }
 
-/* Mũi tên không chặn thao tác mở bộ lọc */
+/* mở bộ lọc */
 .filter::after {
     content: "";
     position: absolute;
@@ -282,5 +282,121 @@ main {
     .filters,
     .filter {
         width: 100%;
+    }
+}
+
+/* ví dụ */
+.task-list {
+    margin-top: 36px;
+    padding: 0 20px;
+    list-style: none;
+    background-color: white;
+    border-radius: 16px;
+    box-shadow: inset 0 0 0 1px #d5dfd8;
+}
+
+.task-item {
+    display: flex;
+    gap: 16px;
+    min-height: 72px;
+    padding: 10px 4px 10px 0;
+}
+
+.task-item + .task-item {
+    box-shadow: inset 0 1px #e6ece8;
+}
+
+.task-icon {
+    align-self: center;
+    width: 28px;
+    height: 28px;
+}
+
+.task-info {
+    flex: 1;
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+.task-title {
+    font-size: 15px;
+    font-weight: 600;
+    line-height: 20px;
+}
+
+.completed .task-title {
+    text-decoration: line-through;
+    color: #68776f;
+}
+
+.task-meta,
+.task-status {
+    color: #68776f;
+    font-size: 13px;
+    line-height: 18px;
+}
+
+.task-meta {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 6px 12px;
+    margin-top: 6px;
+}
+
+/* Nhãn co giãn theo tên mục tiêu */
+.task-goal {
+    min-width: 76px;
+    padding: 0 10px;
+    border-radius: 12px;
+    background-color: #0c6b5d;
+    color: white;
+    text-align: center;
+    font-size: 11px;
+    font-weight: 700;
+    line-height: 24px;
+}
+
+.no-goal {
+    background-color: #93a89c;
+}
+
+.task-status {
+    width: 112px;
+    margin-left: 4px;
+    text-align: right;
+    font-weight: 500;
+    white-space: nowrap;
+}
+
+.task-status strong {
+    display: block;
+    margin-top: 6px;
+    font-size: 12.5px;
+    line-height: 17px;
+}
+
+@media (max-width: 600px) {
+    .task-list {
+        margin-top: 16px;
+        padding: 0 10px;
+    }
+
+    .task-item {
+        flex-wrap: wrap;
+        gap: 8px;
+        padding-right: 0;
+    }
+
+    .task-status {
+        display: flex;
+        justify-content: space-between;
+        width: 100%;
+        margin-left: 0;
+        padding-left: 36px;
+    }
+
+    .task-status strong {
+        margin-top: 0;
     }
 }
