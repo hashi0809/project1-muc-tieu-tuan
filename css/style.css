@@ -91,3 +91,196 @@ body {
 .grid #target {
     margin-top: 28px;
 }
+
+/* Đầu trang */
+main {
+    margin-left: 76px;
+    padding: 26px 32px 0 36px;
+}
+
+.header-row,
+.toolbar {
+    display: flex;
+    justify-content: space-between;
+}
+
+.header-row {
+    align-items: flex-start;
+}
+
+.task-header input,
+.task-header button,
+.task-header select {
+    font: inherit;
+    line-height: 18px;
+}
+
+.week-info h1 {
+    font-size: 30px;
+    line-height: 41px;
+}
+
+.week-info p {
+    margin-top: 1px;
+    color: #68776f;
+    font-weight: 500;
+    line-height: 19px;
+}
+
+/* Tìm kiếm và chế độ hiển thị */
+.view-tools {
+    display: flex;
+    align-items: center;
+    gap: 48px;
+    margin-top: 5px;
+}
+
+#search,
+.filter select {
+    height: 36px;
+    border: 1px solid #dce5df;
+    border-radius: 18px;
+    background-color: white;
+    color: #35544a;
+}
+
+#search {
+    width: 380px;
+    margin-top: 2px;
+    padding: 0 15px 0 51px;
+    font-size: 16px;
+    line-height: 20px;
+    background-image: url("../assets/icons/search-short.svg");
+    background-repeat: no-repeat;
+    background-position: 17px 8px;
+}
+
+#search::placeholder {
+    color: #6b7a72;
+}
+
+.grid #search {
+    background-image: url("../assets/icons/search.svg");
+}
+
+.view-switch {
+    display: flex;
+    width: 180px;
+    padding: 3px;
+    border: 1px solid #d5dfd8;
+    border-radius: 22px;
+    background-color: white;
+}
+
+.view-switch button {
+    width: 84px;
+    height: 36px;
+    border: none;
+    border-radius: 18px;
+    background-color: transparent;
+    background-repeat: no-repeat;
+}
+
+.view-switch button[aria-pressed="true"] {
+    width: 88px;
+    background-color: #0c6b5d;
+}
+
+#list {
+    background-position: 22px 9px;
+    background-image: url("../assets/icons/list-view.svg");
+}
+
+#list[aria-pressed="true"] {
+    background-image: url("../assets/icons/list-view-active.svg");
+}
+
+#grid {
+    background-position: 26px 9px;
+    background-image: url("../assets/icons/grid-view.svg");
+}
+
+#grid[aria-pressed="true"] {
+    background-position: 30px 9px;
+    background-image: url("../assets/icons/grid-view-active.svg");
+}
+
+/* Tạo danh sách và lọc công việc */
+.toolbar {
+    align-items: center;
+    margin-top: 13px;
+    padding-right: 184px;
+}
+
+#newGroup {
+    width: 172px;
+    height: 38px;
+    border: 1px solid #a9bfb2;
+    border-radius: 18px;
+    background-color: #dcefe7;
+    color: #0c6b5d;
+}
+
+.filters {
+    display: flex;
+    gap: 12px;
+}
+
+.filter {
+    position: relative;
+    width: 190px;
+}
+
+.filter select {
+    appearance: none;
+    width: 100%;
+    padding: 0 25px 0 15px;
+    cursor: pointer;
+}
+
+/* Mũi tên không chặn thao tác mở bộ lọc */
+.filter::after {
+    content: "";
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    width: 6px;
+    height: 6px;
+    border-right: 2px solid #35544a;
+    border-bottom: 2px solid #35544a;
+    transform: rotate(45deg);
+    pointer-events: none;
+}
+
+/* Cho các cụm công cụ xuống dòng khi thiếu chỗ */
+@media (max-width: 1300px) {
+    .header-row,
+    .view-tools,
+    .toolbar,
+    .filters {
+        flex-wrap: wrap;
+        gap: 12px;
+    }
+
+    .toolbar {
+        margin-top: 16px;
+        padding-right: 0;
+    }
+
+    .view-tools,
+    .filters,
+    #search {
+        max-width: 100%;
+    }
+}
+
+@media (max-width: 600px) {
+    main {
+        padding: 16px 12px;
+    }
+
+    .filters,
+    .filter {
+        width: 100%;
+    }
+}
