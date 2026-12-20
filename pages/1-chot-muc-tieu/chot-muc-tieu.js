@@ -220,7 +220,7 @@
         }
         S.saveGoals(draftGoals);
         window.RVToast.show("Đã chốt mục tiêu tuần!");
-        window.location.href = "../lich/index.html";
+        window.location.href = "../2-lich/index.html";
       });
 
     document
@@ -232,14 +232,15 @@
         window.RVToast.show("Đã chuyển sang tuần mới (bản trắng).");
       });
 
-    document
-      .getElementById("mt-btn-sample")
-      .addEventListener("click", function () {
+    var sampleBtn = document.getElementById("mt-btn-sample");
+    if (sampleBtn) {
+      sampleBtn.addEventListener("click", function () {
         S.resetToSampleW49();
         loadDraftFromState();
         goToStep(1);
         window.RVToast.show("Đã khôi phục dữ liệu mẫu W49.");
       });
+    }
   });
 })();
 console.log("js nhan roi");

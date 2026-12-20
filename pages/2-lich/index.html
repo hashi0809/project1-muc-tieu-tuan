@@ -23,28 +23,28 @@
  <aside class="sidebar rv-sidebar">
   <div class="logo-row">
     <div class="logo">R</div>
-    <span class="rv-nav-label logo-text">Rhythm</span>
+    <span class="rv-nav-label logo-text">Rõ Việc</span>
   </div>
   <nav class="nav">
-    <button class="nav-btn active">
+    <button type="button" class="nav-btn active" data-nav="lich" aria-current="page">
       <img src="../../assets/icon/calender.svg" alt="Lịch">
-      <span class="rv-nav-label">Lịch tuần</span>
+      <span class="rv-nav-label">Lịch</span>
     </button>
-    <button class="nav-btn">
-      <img src="../../assets/icon/layout.svg" alt="Tổng quan">
-      <span class="rv-nav-label">Tổng quan</span>
+    <button type="button" class="nav-btn" data-nav="to-do-list">
+      <img src="../../assets/icon/layout.svg" alt="To-do list">
+      <span class="rv-nav-label">To-do list</span>
     </button>
-    <button class="nav-btn">
-      <img src="../../assets/icon/target.svg" alt="Mục tiêu">
-      <span class="rv-nav-label">Mục tiêu</span>
+    <button type="button" class="nav-btn" data-nav="focus-time">
+      <img src="../../assets/icon/target.svg" alt="Focus time">
+      <span class="rv-nav-label">Focus time</span>
     </button>
-    <button class="nav-btn">
+    <button type="button" class="nav-btn" data-nav="thong-ke">
       <img src="../../assets/icon/chart.svg" alt="Thống kê">
       <span class="rv-nav-label">Thống kê</span>
     </button>
-    <button class="nav-btn">
-      <img src="../../assets/icon/flat.svg" alt="Cờ">
-      <span class="rv-nav-label">Ưu tiên</span>
+    <button type="button" class="nav-btn" data-nav="chot-muc-tieu">
+      <img src="../../assets/icon/flat.svg" alt="Mục tiêu">
+      <span class="rv-nav-label">Mục tiêu</span>
     </button>
   </nav>
 </aside>
@@ -384,8 +384,12 @@
     </main>
   </div> 
   <script src="../../shared/state.js"></script>
+  <script src="../../shared/sidebar.js"></script>
   <script src="../../shared/modal-them-viec/script.js"></script>
   <script src="index.js"></script>
-  <script>document.querySelectorAll(".btn-add").forEach(function(b){b.addEventListener("click",function(){window.RVModals.openTaskModal();});});</script>
+  <script>
+    window.RVSidebar.render("lich");
+    document.querySelectorAll(".btn-add").forEach(function(b){b.addEventListener("click",function(){window.RVModals.openTaskModal();});});
+  </script>
 </body>
 </html>

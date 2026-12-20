@@ -9,6 +9,14 @@
     "chot-muc-tieu": "../1-chot-muc-tieu/index.html",
   };
 
+  var INDEX_TO_KEY = [
+    "lich",
+    "to-do-list",
+    "focus-time",
+    "thong-ke",
+    "chot-muc-tieu",
+  ];
+
   var LABEL_TO_KEY = {
     "lịch": "lich",
     "lịch tuần": "lich",
@@ -20,21 +28,31 @@
     "ưu tiên": "chot-muc-tieu",
   };
 
+  function detectActiveKey() {
+    var path = String(window.location.pathname || "").toLowerCase();
+    if (path.indexOf("4-focus-time") !== -1) return "focus-time";
+    if (path.indexOf("5-thong-ke") !== -1) return "thong-ke";
+    if (path.indexOf("2-lich") !== -1) return "lich";
+    if (path.indexOf("1-chot-muc-tieu") !== -1) return "chot-muc-tieu";
+    return "";
+  }
+
   function bindNavigation(activeKey) {
+    var resolvedActive = activeKey || detectActiveKey();
     var buttons = document.querySelectorAll(".sidebar .nav-btn");
     if (!buttons.length) return;
 
-    buttons.forEach(function (btn) {
+    buttons.forEach(function (btn, idx) {
       var key = btn.dataset.nav;
       if (!key) {
         var labelEl = btn.querySelector(".rv-nav-label");
         var labelText = labelEl ? labelEl.textContent.trim().toLowerCase() : "";
-        key = LABEL_TO_KEY[labelText] || "";
+        key = INDEX_TO_KEY[idx] || LABEL_TO_KEY[labelText] || "";
       }
 
-      if (activeKey && key) {
-        btn.classList.toggle("active", key === activeKey);
-        if (key === activeKey) {
+      if (resolvedActive && key) {
+        btn.classList.toggle("active", key === resolvedActive);
+        if (key === resolvedActive) {
           btn.setAttribute("aria-current", "page");
         } else {
           btn.removeAttribute("aria-current");
@@ -45,7 +63,7 @@
       btn.dataset.rvNavBound = "1";
 
       btn.addEventListener("click", function () {
-        if (!key || key === activeKey) return;
+        if (!key || key === resolvedActive) return;
         var target = ROUTES[key];
         if (target) {
           window.location.href = target;
@@ -61,4 +79,12 @@
       bindNavigation(activeKey);
     },
   };
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", function () {
+      bindNavigation();
+    });
+  } else {
+    bindNavigation();
+  }
 })(window);
