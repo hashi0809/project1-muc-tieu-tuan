@@ -1,4 +1,3 @@
-/* Dùng font Inter từ thư mục dự án để trang chạy được khi ngoại tuyến */
 @font-face {
     font-family: "Inter";
     src: url("../assets/fonts/Inter.ttf") format("truetype");
@@ -6,7 +5,6 @@
     font-display: swap;
 }
 
-/* Bỏ khoảng cách mặc định của trình duyệt */
 * {
     margin: 0;
     padding: 0;
@@ -20,4 +18,76 @@ body {
     font-family: "Inter", sans-serif;
     font-size: 14px;
     line-height: 1.4;
+}
+
+/* Thanh bên */
+.sidebar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 76px;
+    height: 100vh;
+    padding-top: 20px;
+    background-color: #0c6b5d;
+    overflow-y: auto;
+}
+
+.sidebar-logo {
+    display: block;
+    margin: 0 auto;
+}
+
+.sidebar-menu {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-top: 34px;
+}
+
+.sidebar-menu button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    border: none;
+    background-color: transparent;
+}
+
+.sidebar-menu button:focus-visible {
+    outline: 2px solid white;
+}
+
+/* Chế độ danh sách */
+#dashboard {
+    margin-top: 29px;
+    width: 52px;
+    height: 52px;
+    background-color: #1b8573;
+    border-radius: 18px;
+}
+
+#target {
+    margin-top: 21px;
+}
+
+#statistics {
+    margin-top: 30px;
+}
+
+#flag {
+    margin-top: 26px;
+}
+
+/* Chế độ lưới */
+.grid #dashboard {
+    margin-top: 30px;
+    width: 44px;
+    height: 44px;
+    background-color: #1fa187;
+    border-radius: 12px;
+}
+
+.grid #target {
+    margin-top: 28px;
 }
