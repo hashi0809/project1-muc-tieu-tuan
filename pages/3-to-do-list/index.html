@@ -6,29 +6,32 @@
     <title>To-do list | Rõ Việc</title>
     <link rel="icon" href="../../assets/images/logo-r.svg">
     <link rel="stylesheet" href="style.css">
+    <script src="../../shared/state.js" defer></script>
+    <script src="../../shared/sidebar.js" defer></script>
     <script src="js/tasks.js" defer></script>
     <script src="js/projects.js" defer></script>
     <script src="js/view.js" defer></script>
+    <script src="js/state-sync.js" defer></script>
 </head>
 <body>
     <aside class="sidebar">
         <img class="sidebar-logo" src="../../assets/images/logo-r.svg" alt="Rõ Việc">
 
         <nav class="sidebar-menu" aria-label="Điều hướng chính">
-            <button type="button" id="calendar">
-                <img src="../../assets/icons/calendar.svg" alt="Lịch tuần">
+            <button type="button" id="calendar" data-nav="lich" title="Lịch">
+                <img src="../../assets/icons/calendar.svg" alt="Lịch">
             </button>
-            <button type="button" id="dashboard" aria-current="page">
+            <button type="button" id="dashboard" data-nav="to-do-list" title="To-do list" aria-current="page">
                 <img src="../../assets/icons/dashboard.svg" alt="To-do list">
             </button>
-            <button type="button" id="target">
-                <img src="../../assets/icons/target.svg" alt="Mục tiêu">
+            <button type="button" id="target" data-nav="focus-time" title="Focus time">
+                <img src="../../assets/icons/target.svg" alt="Focus time">
             </button>
-            <button type="button" id="statistics">
+            <button type="button" id="statistics" data-nav="thong-ke" title="Thống kê">
                 <img src="../../assets/icons/statistics.svg" alt="Thống kê">
             </button>
-            <button type="button" id="flag">
-                <img src="../../assets/icons/flag.svg" alt="Cột mốc">
+            <button type="button" id="flag" data-nav="chot-muc-tieu" title="Mục tiêu">
+                <img src="../../assets/icons/flag.svg" alt="Mục tiêu">
             </button>
         </nav>
     </aside>

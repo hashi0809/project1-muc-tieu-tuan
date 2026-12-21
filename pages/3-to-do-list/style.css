@@ -79,7 +79,14 @@ body {
     width: 35px;
     height: 35px;
     border: none;
+    border-radius: 12px;
     background-color: transparent;
+    cursor: pointer;
+    transition: background-color 0.15s ease;
+}
+
+.sidebar-menu button:hover {
+    background-color: rgba(255, 255, 255, 0.16);
 }
 
 .sidebar-menu button:focus-visible {
