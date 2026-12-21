@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Chốt mục tiêu tuần - Rõ Việc</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="../../shared/tokens.css" />
+    <link rel="stylesheet" href="../../shared/common.css" />
+    <link rel="stylesheet" href="../../shared/sidebar.css" />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="rv-app">
+      <aside class="sidebar rv-sidebar">
+        <div class="logo-row">
+          <div class="logo">R</div>
+          <span class="logo-text rv-nav-label">Rõ Việc</span>
+        </div>
+        <nav class="nav">
+          <button type="button" class="nav-btn" data-nav="lich">
+            <img src="../../assets/svg/calendar.svg" alt="" />
+            <span class="rv-nav-label">Lịch</span>
+          </button>
+          <button type="button" class="nav-btn" data-nav="to-do-list">
+            <img src="../../assets/svg/layout-grid.svg" alt="" />
+            <span class="rv-nav-label">To-do list</span>
+          </button>
+          <button type="button" class="nav-btn" data-nav="focus-time">
+            <img src="../../assets/svg/target.svg" alt="" />
+            <span class="rv-nav-label">Focus time</span>
+          </button>
+          <button type="button" class="nav-btn" data-nav="thong-ke">
+            <img src="../../assets/svg/chart-column.svg" alt="" />
+            <span class="rv-nav-label">Thống kê</span>
+          </button>
+          <button type="button" class="nav-btn active" data-nav="chot-muc-tieu" aria-current="page">
+            <img src="../../assets/svg/flag.svg" alt="" />
+            <span class="rv-nav-label">Mục tiêu</span>
+          </button>
+        </nav>
+      </aside>
+      <div id="rv-main" class="main">
+        <header class="mt-header">
+          <div>
+            <h1 class="rv-page-title">Chốt mục tiêu tuần</h1>
+            <p class="rv-page-subtitle">Tối đa 3 mục tiêu mỗi tuần</p>
+          </div>
+          <div class="mt-header-tools">
+            <button type="button" class="rv-btn-secondary" id="mt-btn-blank">
+              Tuần mới
+            </button>
+          </div>
+        </header>
+        <section class="mt-wizard-wrap">
+          <div class="mt-wizard-card">
+            <div
+              class="mt-steps-bar"
+              role="tablist"
+              aria-label="Các bước chốt mục tiêu"
+            >
+              <button
+                type="button"
+                class="mt-step-dot"
+                data-step="1"
+                aria-label="Bước 1-Chọn mục tiêu"
+              ></button>
+              <button
+                type="button"
+                class="mt-step-dot"
+                data-step="2"
+                aria-label="Bước 2-Quỹ thời gian"
+              ></button>
+              <button
+                type="button"
+                class="mt-step-dot"
+                data-step="3"
+                aria-label="Bước 3-Xác nhận"
+              ></button>
+            </div>
+            <div class="rv-form-error" id="mt-error" hidden></div>
+            <!-- Bước 1 -->
+            <div class="mt-step-body" id="mt-step-1">
+              <h2 class="mt-step-title">Bước 1 — Chọn mục tiêu</h2>
+              <div class="mt-fields">
+                <div class="rv-field">
+                  <label class="rv-label" for="mt-input-1">Mục tiêu 1</label>
+                  <input
+                    class="rv-input"
+                    id="mt-input-1"
+                    type="text"
+                    placeholder="Ví dụ: Hoàn thành đề cương Xác suất"
+                    maxlength="100"
+                  />
+                </div>
+                <div class="rv-field">
+                  <label class="rv-label" for="mt-input-2">Mục tiêu 2</label>
+                  <input
+                    class="rv-input"
+                    id="mt-input-2"
+                    type="text"
+                    placeholder="Ví dụ: Gửi bản nháp portfolio"
+                    maxlength="100"
+                  />
+                </div>
+                <div class="rv-field">
+                  <label class="rv-label" for="mt-input-3">Mục tiêu 3</label>
+                  <input
+                    class="rv-input"
+                    id="mt-input-3"
+                    type="text"
+                    placeholder="Ví dụ: Duy trì luyện IELTS"
+                    maxlength="100"
+                  />
+                </div>
+              </div>
+              <div class="mt-step-footer">
+                <button
+                  type="button"
+                  class="rv-btn-primary mt-btn-wide"
+                  id="mt-next-1"
+                >
+                  Tiếp tục
+                </button>
+              </div>
+            </div>
+
+            <!-- Bước 2 -->
+            <div class="mt-step-body" id="mt-step-2" hidden>
+              <h2 class="mt-step-title">Bước 2 — Quỹ thời gian</h2>
+              <p class="mt-step-desc" id="mt-budget-summary">
+                Mỗi mục tiêu có quỹ phút riêng trong tuần. Tổng quỹ: 1.000 phút.
+              </p>
+              <div class="mt-fields" id="mt-budget-fields"></div>
+              <div class="mt-step-footer">
+                <button
+                  type="button"
+                  class="rv-btn-secondary mt-btn-back"
+                  id="mt-back-2"
+                >
+                  Quay lại
+                </button>
+                <button
+                  type="button"
+                  class="rv-btn-primary mt-btn-wide"
+                  id="mt-next-2"
+                >
+                  Tiếp tục
+                </button>
+              </div>
+            </div>
+
+            <!-- Bước 3 -->
+            <div class="mt-step-body" id="mt-step-3" hidden>
+              <h2 class="mt-step-title">Bước 3 — Xác nhận</h2>
+              <p class="mt-step-desc" id="mt-confirm-summary"></p>
+              <div class="mt-confirm-list" id="mt-confirm-list"></div>
+              <div class="mt-step-footer">
+                <button
+                  type="button"
+                  class="rv-btn-secondary mt-btn-back"
+                  id="mt-back-3"
+                >
+                  Quay lại
+                </button>
+                <button
+                  type="button"
+                  class="rv-btn-primary mt-btn-wide"
+                  id="mt-confirm-btn"
+                >
+                  Chốt mục tiêu
+                </button>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+    </div>
+    <script src="../../shared/state.js"></script>
+    <script src="../../shared/sidebar.js"></script>
+    <script src="chot-muc-tieu.js"></script>
+  </body>
+</html>
