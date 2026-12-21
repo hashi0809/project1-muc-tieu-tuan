@@ -1,11 +1,24 @@
 const searchInput = document.querySelector("#search");
+const quadrantFilter = document.querySelector("#quadrantFilter");
 const statusFilter = document.querySelector("#statusFilter");
+const goalFilter = document.querySelector("#goalFilter");
 const taskGroups = document.querySelectorAll(".task-group");
 const noResults = document.querySelector("#noResults");
+const taskDialog = document.querySelector("#taskDialog");
+const taskForm = document.querySelector("#taskForm");
+const taskName = document.querySelector("#taskName");
+const taskQuadrant = document.querySelector("#taskQuadrant");
+const taskProject = document.querySelector("#taskProject");
+const taskGoal = document.querySelector("#taskGoal");
+const taskNotice = document.querySelector("#taskNotice");
+const taskTemplate = document.querySelector(".task-item").cloneNode(true);
+const matrixTasks = {};
+const goalNames = {};
+let lastAddedTask = null;
 
 function filterTasks() {
     const keyword = searchInput.value.trim().toLowerCase();
-    const selectedStatus = statusFilter.value;
+    taskNotice.hidden = true;
     let totalVisible = 0;
 
     for (const group of taskGroups) {
@@ -13,11 +26,18 @@ function filterTasks() {
 
         for (const task of group.querySelectorAll(".task-item")) {
             const title = task.querySelector(".task-title").textContent;
-            const status = task.classList.contains("completed") ? "done" : "pending";
-            const matchesName = title.toLowerCase().includes(keyword);
-            const matchesStatus = selectedStatus === "" || selectedStatus === status;
+            const goal = task.querySelector(".task-goal").dataset.goal;
+            let status = "pending";
+            if (task.classList.contains("completed")) {
+                status = "done";
+            }
 
-            task.hidden = !matchesName || !matchesStatus;
+            const matchesName = title.toLowerCase().includes(keyword);
+            const matchesStatus = statusFilter.value === "" || statusFilter.value === status;
+            const matchesQuadrant = quadrantFilter.value === "" || quadrantFilter.value === task.dataset.quadrant;
+            const matchesGoal = goalFilter.value === "" || goalFilter.value === goal;
+
+            task.hidden = !matchesName || !matchesStatus || !matchesQuadrant || !matchesGoal;
 
             if (!task.hidden) {
                 visibleCount++;
@@ -55,10 +75,130 @@ function toggleTask(event) {
     filterTasks();
 }
 
-for (const button of document.querySelectorAll(".task-toggle")) {
+function createTask(title, details, date, quadrant, goal, completed) {
+    const task = taskTemplate.cloneNode(true);
+    const button = task.querySelector(".task-toggle");
+    const label = task.querySelector(".task-goal");
+    const time = task.querySelector("time");
+
+    task.removeAttribute("id");
+    task.dataset.quadrant = quadrant;
+    task.querySelector(".task-title").textContent = title;
+    label.dataset.goal = goal;
+    label.textContent = goalNames[goal];
+    task.querySelector(".task-meta span:last-child").textContent = details;
+    time.dateTime = date;
+    time.textContent = date.slice(3) + "/" + date.slice(0, 2);
+
+    button.setAttribute("aria-label", "Hoàn thành: " + title);
     button.addEventListener("click", toggleTask);
+    setTaskStatus(task, completed);
+    return task;
 }
 
+function openTaskForm(projectName) {
+    taskForm.reset();
+    taskName.setCustomValidity("");
+    taskQuadrant.value = quadrantFilter.value || "lam-ngay";
+    taskGoal.value = goalFilter.value || "none";
+    const inProject = document.body.classList.contains("project");
+    taskProject.options[0].disabled = inProject;
+    if (inProject) {
+        taskProject.value = projectName || projects[0].name;
+    } else {
+        taskProject.value = "";
+    }
+    taskDialog.showModal();
+}
+
+function addTask(event) {
+    event.preventDefault();
+    const title = taskName.value.trim();
+    if (!title) {
+        taskName.setCustomValidity("Vui lòng nhập tên công việc.");
+        taskName.reportValidity();
+        return;
+    }
+
+    const category = document.querySelector("#taskCategory").value.trim() || "Chung";
+    const minutes = document.querySelector("#taskMinutes").value;
+    const date = document.querySelector("#taskDate").value;
+    const details = category + " · " + minutes + " phút";
+    const quadrant = taskQuadrant.value;
+    const task = createTask(title, details, date, quadrant, taskGoal.value, false);
+
+    matrixTasks[quadrant].unshift(task);
+    for (const project of projects) {
+        if (project.name === taskProject.value) {
+            project.tasks.unshift(task);
+        }
+    }
+
+    taskDialog.close();
+    renderTaskGroups();
+    if (task.hidden) {
+        lastAddedTask = task;
+        taskNotice.hidden = false;
+        taskNotice.scrollIntoView({ block: "nearest" });
+    } else {
+        task.scrollIntoView({ block: "center" });
+    }
+}
+
+function showAddedTask() {
+    searchInput.value = "";
+    statusFilter.value = "";
+    quadrantFilter.value = "";
+    goalFilter.value = "";
+    filterTasks();
+    lastAddedTask.scrollIntoView({ block: "center" });
+}
+
+for (const option of quadrantFilter.options) {
+    if (option.value) {
+        taskQuadrant.add(option.cloneNode(true));
+    }
+}
+
+for (const option of goalFilter.options) {
+    if (option.value) {
+        taskGoal.add(option.cloneNode(true));
+        goalNames[option.value] = option.textContent;
+    }
+}
+
+for (const group of taskGroups) {
+    const quadrant = group.dataset.quadrant;
+    matrixTasks[quadrant] = [];
+    for (const task of group.querySelectorAll(".task-item")) {
+        task.dataset.quadrant = quadrant;
+        matrixTasks[quadrant].push(task);
+        const label = task.querySelector(".task-goal");
+        label.textContent = goalNames[label.dataset.goal];
+        task.querySelector(".task-toggle").addEventListener("click", toggleTask);
+    }
+}
+
+document.querySelector(".add-task").addEventListener("click", function () {
+    openTaskForm("");
+});
+
+document.querySelector("#cancelTask").addEventListener("click", function () {
+    taskDialog.close();
+});
+
+taskName.addEventListener("input", function () {
+    taskName.setCustomValidity("");
+});
+
+taskName.addEventListener("invalid", function () {
+    taskName.setCustomValidity("Vui lòng nhập tên công việc.");
+});
+
+taskForm.addEventListener("submit", addTask);
+document.querySelector("#showAddedTask").addEventListener("click", showAddedTask);
 searchInput.addEventListener("input", filterTasks);
+quadrantFilter.addEventListener("change", filterTasks);
 statusFilter.addEventListener("change", filterTasks);
+goalFilter.addEventListener("change", filterTasks);
 filterTasks();

@@ -1,24 +1,5 @@
 const projects = [];
 
-function createProjectTask(title, details, date, completed, goalClass = "no-goal") {
-    const task = document.querySelector(".task-item").cloneNode(true);
-    const button = task.querySelector(".task-toggle");
-    const goal = document.querySelector(".task-goal." + goalClass);
-    const time = task.querySelector("time");
-
-    task.removeAttribute("id");
-    task.querySelector(".task-title").textContent = title;
-    task.querySelector(".task-goal").replaceWith(goal.cloneNode(true));
-    task.querySelector(".task-meta span:last-child").textContent = details;
-    time.dateTime = date;
-    time.textContent = date.slice(3) + "/" + date.slice(0, 2);
-
-    button.setAttribute("aria-label", "Hoàn thành: " + title);
-    button.addEventListener("click", toggleTask);
-    setTaskStatus(task, completed);
-    return task;
-}
-
 function prepareProject(selector, name, tasks) {
     const group = document.querySelector(selector);
     const titlePrefix = group.querySelector("h2").firstChild;
@@ -29,8 +10,12 @@ function prepareProject(selector, name, tasks) {
     addButton.type = "button";
     addButton.className = "project-add-task";
     addButton.textContent = "+ Thêm việc";
-    addButton.disabled = true;
+    addButton.setAttribute("aria-label", "Thêm việc vào " + name);
+    addButton.addEventListener("click", function () {
+        openTaskForm(name);
+    });
     group.append(addButton);
+    taskProject.add(new Option(name, name));
 
     projects.push({
         titlePrefix: titlePrefix,
@@ -40,7 +25,7 @@ function prepareProject(selector, name, tasks) {
         tasks: tasks,
         originalPrefix: titlePrefix.textContent,
         originalDescription: description.textContent,
-        originalTasks: list.querySelectorAll(".task-item")
+        originalTasks: matrixTasks[group.dataset.quadrant]
     });
 }
 
@@ -55,19 +40,19 @@ prepareProject(".planned", "CLB", [
     document.getElementById("probabilityReading"),
     document.getElementById("ieltsListening"),
     document.getElementById("nextWeekPlan"),
-    createProjectTask("Gửi nháp portfolio cho bạn góp ý", "Học tập · 30 phút", "12-03", true, "goal-two")
+    createTask("Gửi nháp portfolio cho bạn góp ý", "Học tập · 30 phút", "12-03", "len-lich", "MT2", true)
 ]);
 
 prepareProject(".delegated", "Cá nhân", [
-    createProjectTask("Dọn hộp thư", "Hành chính · 40 phút", "11-30", true),
-    createProjectTask("Trả lời tin nhắn CLB gấp", "CLB · 55 phút", "12-01", true),
+    createTask("Dọn hộp thư", "Hành chính · 40 phút", "11-30", "nho-nguoi-khac", "none", true),
+    createTask("Trả lời tin nhắn CLB gấp", "CLB · 55 phút", "12-01", "nho-nguoi-khac", "none", true),
     document.getElementById("clubMeeting")
 ]);
 
 prepareProject(".discarded", "Giải trí", [
-    createProjectTask("Lướt mạng xã hội", "Giải trí · 50 phút", "11-30", false),
-    createProjectTask("Sắp xếp lại mẫu nhãn trong Notion", "Hành chính · 42 phút", "12-01", true),
-    createProjectTask("Tìm mẫu icon mới", "Giải trí · 21 phút", "12-02", true)
+    createTask("Lướt mạng xã hội", "Giải trí · 50 phút", "11-30", "loai-bo", "none", false),
+    createTask("Sắp xếp lại mẫu nhãn trong Notion", "Hành chính · 42 phút", "12-01", "loai-bo", "none", true),
+    createTask("Tìm mẫu icon mới", "Giải trí · 21 phút", "12-02", "loai-bo", "none", true)
 ]);
 
 function setProjectView(isProjectView) {
@@ -77,6 +62,11 @@ function setProjectView(isProjectView) {
 
     document.body.classList.toggle("project", isProjectView);
 
+    renderTaskGroups();
+}
+
+function renderTaskGroups() {
+    const isProjectView = document.body.classList.contains("project");
     for (const project of projects) {
         let tasks;
 
