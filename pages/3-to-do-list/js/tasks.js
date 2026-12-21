@@ -72,6 +72,9 @@ function setTaskStatus(task, completed) {
 function toggleTask(event) {
     const task = event.currentTarget.closest(".task-item");
     setTaskStatus(task, !task.classList.contains("completed"));
+    if (typeof window.rvTodoSyncToggle === "function") {
+        window.rvTodoSyncToggle(task);
+    }
     filterTasks();
 }
 
@@ -130,6 +133,18 @@ function addTask(event) {
         if (project.name === taskProject.value) {
             project.tasks.unshift(task);
         }
+    }
+
+    if (typeof window.rvTodoSyncAdd === "function") {
+        window.rvTodoSyncAdd(task, {
+            name: taskName.value,
+            group: category,
+            minutes: minutes,
+            date: date,
+            quadrant: quadrant,
+            goalCode: taskGoal.value,
+            projectName: taskProject.value
+        });
     }
 
     taskDialog.close();
