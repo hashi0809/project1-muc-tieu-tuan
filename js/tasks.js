@@ -32,13 +32,12 @@ function filterTasks() {
     noResults.hidden = totalVisible > 0;
 }
 
-function toggleTask(event) {
-    const button = event.currentTarget;
-    const task = button.closest(".task-item");
+function setTaskStatus(task, completed) {
+    const button = task.querySelector(".task-toggle");
     const icon = button.querySelector(".task-icon");
     const statusText = task.querySelector(".task-status strong");
-    const completed = task.classList.toggle("completed");
 
+    task.classList.toggle("completed", completed);
     button.setAttribute("aria-pressed", completed);
 
     if (completed) {
@@ -48,7 +47,11 @@ function toggleTask(event) {
         icon.src = "assets/icons/task-pending.svg";
         statusText.textContent = "Chưa xong";
     }
+}
 
+function toggleTask(event) {
+    const task = event.currentTarget.closest(".task-item");
+    setTaskStatus(task, !task.classList.contains("completed"));
     filterTasks();
 }
 

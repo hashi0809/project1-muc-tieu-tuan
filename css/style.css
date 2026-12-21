@@ -241,6 +241,7 @@ main {
 }
 
 #newGroup {
+    cursor: pointer;
     width: 138px;
     height: 30px;
     border: 1px solid #a9bfb2;
@@ -529,11 +530,74 @@ main {
     scrollbar-color: #c9d8cf transparent;
 }
 
+.project-add-task {
+    display: none;
+}
+
+.project .task-group {
+    padding-bottom: 4px;
+}
+
+.project .urgent .group-header {
+    background-color: #fdecec;
+}
+
+.project .planned .group-header {
+    background-color: #e2f1ec;
+}
+
+.project .delegated .group-header {
+    background-color: #fbf0dc;
+}
+
+.project .discarded .group-header {
+    background-color: #eef1ef;
+}
+
+.project .task-item {
+    min-height: 53px;
+    padding-top: 6px;
+    padding-bottom: 6px;
+}
+
+.project .project-add-task {
+    display: block;
+    align-self: flex-start;
+    flex-shrink: 0;
+    margin-left: 16px;
+    padding: 3px 0;
+    border: none;
+    background-color: transparent;
+    color: #0c6b5d;
+    font-family: inherit;
+    font-size: 10.4px;
+    font-weight: 600;
+    line-height: 14px;
+}
+
+@media (max-width: 1040px) {
+    .project .task-group {
+        height: auto;
+    }
+}
+
+@media (max-width: 1040px), (max-height: 680px) {
+    .project .add-task {
+        position: static;
+        transform: none;
+        margin: 0 auto;
+    }
+}
+
 @media (max-width: 840px) {
     .grid .task-group {
         width: 100%;
         height: auto;
         max-height: 350px;
+    }
+
+    .project .task-group {
+        max-height: none;
     }
 }
 

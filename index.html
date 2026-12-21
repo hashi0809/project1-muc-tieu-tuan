@@ -7,6 +7,7 @@
     <link rel="icon" href="assets/images/logo-r.svg">
     <link rel="stylesheet" href="./css/style.css">
     <script src="js/tasks.js" defer></script>
+    <script src="js/projects.js" defer></script>
     <script src="js/view.js" defer></script>
 </head>
 <body>
@@ -51,7 +52,7 @@
             </div>
 
             <div class="toolbar">
-                <button type="button" id="newGroup">+ Tạo danh sách mới</button>
+                <button type="button" id="newGroup" title="Xem danh sách mẫu">+ Tạo danh sách mới</button>
 
                 <div class="filters">
                     <label class="filter">
@@ -93,7 +94,7 @@
             </header>
 
             <ul class="task-list">
-                <li class="task-item completed">
+                <li id="probabilityExercise" class="task-item completed">
                     <button type="button" class="task-toggle" aria-label="Hoàn thành: Làm bài tập Xác suất" aria-pressed="true">
                         <img class="task-icon" src="assets/icons/task-completed.svg" alt="">
                     </button>
@@ -110,7 +111,7 @@
                     </div>
                 </li>
 
-                <li class="task-item completed">
+                <li id="chapterOutline" class="task-item completed">
                     <button type="button" class="task-toggle" aria-label="Hoàn thành: Viết đề cương chương 2" aria-pressed="true">
                         <img class="task-icon" src="assets/icons/task-completed.svg" alt="">
                     </button>
@@ -127,7 +128,7 @@
                     </div>
                 </li>
 
-                <li class="task-item completed">
+                <li id="portfolioCV" class="task-item completed">
                     <button type="button" class="task-toggle" aria-label="Hoàn thành: Chỉnh CV gửi kèm portfolio" aria-pressed="true">
                         <img class="task-icon" src="assets/icons/task-completed.svg" alt="">
                     </button>
@@ -144,7 +145,7 @@
                     </div>
                 </li>
 
-                <li class="task-item completed">
+                <li id="portfolioSlides" class="task-item completed">
                     <button type="button" class="task-toggle" aria-label="Hoàn thành: Soạn slide portfolio" aria-pressed="true">
                         <img class="task-icon" src="assets/icons/task-completed.svg" alt="">
                     </button>
@@ -204,7 +205,7 @@
             </header>
 
             <ul class="task-list">
-                <li class="task-item completed">
+                <li id="probabilityReading" class="task-item completed">
                     <button type="button" class="task-toggle" aria-label="Hoàn thành: Đọc tài liệu Xác suất" aria-pressed="true">
                         <img class="task-icon" src="assets/icons/task-completed.svg" alt="">
                     </button>
@@ -221,7 +222,7 @@
                     </div>
                 </li>
 
-                <li class="task-item completed">
+                <li id="ieltsListening" class="task-item completed">
                     <button type="button" class="task-toggle" aria-label="Hoàn thành: Luyện IELTS Listening 30p" aria-pressed="true">
                         <img class="task-icon" src="assets/icons/task-completed.svg" alt="">
                     </button>
@@ -238,7 +239,7 @@
                     </div>
                 </li>
 
-                <li class="task-item completed">
+                <li id="nextWeekPlan" class="task-item completed">
                     <button type="button" class="task-toggle" aria-label="Hoàn thành: Lên lịch ôn tuần sau" aria-pressed="true">
                         <img class="task-icon" src="assets/icons/task-completed.svg" alt="">
                     </button>
@@ -341,7 +342,7 @@
             </header>
 
             <ul class="task-list">
-                <li class="task-item">
+                <li id="clubMeeting" class="task-item">
                     <button type="button" class="task-toggle" aria-label="Hoàn thành: Họp CLB không lịch" aria-pressed="false">
                         <img class="task-icon" src="assets/icons/task-pending.svg" alt="">
                     </button>
