@@ -1,27 +1,27 @@
 @font-face {
     font-family: "Be Vietnam Pro";
-    src: url("../assets/fonts/be-vietnam-pro/BeVietnamPro-Regular.ttf") format("truetype");
+    src: url("../../assets/fonts/be-vietnam-pro/BeVietnamPro-Regular.ttf") format("truetype");
     font-weight: 400;
     font-display: swap;
 }
 
 @font-face {
     font-family: "Be Vietnam Pro";
-    src: url("../assets/fonts/be-vietnam-pro/BeVietnamPro-Medium.ttf") format("truetype");
+    src: url("../../assets/fonts/be-vietnam-pro/BeVietnamPro-Medium.ttf") format("truetype");
     font-weight: 500;
     font-display: swap;
 }
 
 @font-face {
     font-family: "Be Vietnam Pro";
-    src: url("../assets/fonts/be-vietnam-pro/BeVietnamPro-SemiBold.ttf") format("truetype");
+    src: url("../../assets/fonts/be-vietnam-pro/BeVietnamPro-SemiBold.ttf") format("truetype");
     font-weight: 600;
     font-display: swap;
 }
 
 @font-face {
     font-family: "Be Vietnam Pro";
-    src: url("../assets/fonts/be-vietnam-pro/BeVietnamPro-Bold.ttf") format("truetype");
+    src: url("../../assets/fonts/be-vietnam-pro/BeVietnamPro-Bold.ttf") format("truetype");
     font-weight: 700;
     font-display: swap;
 }
@@ -164,7 +164,7 @@ main {
     padding: 0 12px 0 41px;
     font-size: 13px;
     line-height: 16px;
-    background-image: url("../assets/icons/search-short.svg");
+    background-image: url("../../assets/icons/search-short.svg");
     background-repeat: no-repeat;
     background-size: 22px;
     background-position: 14px 6px;
@@ -201,26 +201,26 @@ main {
 #list {
     background-size: 22px;
     background-position: 18px 7px;
-    background-image: url("../assets/icons/list-view-active.svg");
+    background-image: url("../../assets/icons/list-view-active.svg");
 }
 
 #grid {
     background-size: 17px;
     background-position: 21px 7px;
-    background-image: url("../assets/icons/grid-view.svg");
+    background-image: url("../../assets/icons/grid-view.svg");
 }
 
 .grid #list {
-    background-image: url("../assets/icons/list-view.svg");
+    background-image: url("../../assets/icons/list-view.svg");
 }
 
 .grid #grid {
-    background-image: url("../assets/icons/grid-view-active.svg");
+    background-image: url("../../assets/icons/grid-view-active.svg");
     background-position: 24px 7px;
 }
 
 .grid #search {
-    background-image: url("../assets/icons/search.svg");
+    background-image: url("../../assets/icons/search.svg");
 }
 
 .grid #dashboard {

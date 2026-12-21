@@ -61,10 +61,10 @@ function setTaskStatus(task, completed) {
     button.setAttribute("aria-pressed", completed);
 
     if (completed) {
-        icon.src = "assets/icons/task-completed.svg";
+        icon.src = "../../assets/icons/task-completed.svg";
         statusText.textContent = "Đã xong";
     } else {
-        icon.src = "assets/icons/task-pending.svg";
+        icon.src = "../../assets/icons/task-pending.svg";
         statusText.textContent = "Chưa xong";
     }
 }

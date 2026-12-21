@@ -7,7 +7,7 @@ Nhánh `Hoang` chứa trang To-do List của Rõ Việc. Sinh viên có thể xe
 ## Cách chạy website
 
 1. Tải mã nguồn nhánh `Hoang`. Nếu tải tệp ZIP, hãy giải nén và giữ nguyên cấu trúc thư mục.
-2. Mở [index.html](index.html) bằng trình duyệt hiện đại. Trong VS Code, bạn cũng có thể nhấp chuột phải vào tệp này và chọn **Open with Live Server** nếu đã cài tiện ích.
+2. Mở [pages/3-to-do-list/index.html](pages/3-to-do-list/index.html) bằng trình duyệt hiện đại. Nếu dùng Live Server, mở thư mục gốc `project1-muc-tieu-tuan` trong VS Code để truy cập được `assets/`, sau đó nhấp chuột phải vào tệp HTML này và chọn **Open with Live Server**.
 3. Trang mở ở chế độ List với dữ liệu mẫu tuần W49. Không cần cài thư viện hay chạy lệnh build.
 
 ## Chức năng đã hoàn thành
@@ -38,17 +38,18 @@ Nhánh `Hoang` chứa trang To-do List của Rõ Việc. Sinh viên có thể xe
 
 ```text
 project1-muc-tieu-tuan/
-├── index.html                Trang chính, công việc mẫu và biểu mẫu
-├── css/
-│   └── style.css             Giao diện và bố cục responsive
-├── js/
-│   ├── tasks.js              Tìm kiếm, lọc, thêm việc và đổi trạng thái
-│   ├── projects.js           Nhóm Project và công việc dùng chung
-│   └── view.js               Chuyển giữa List, Grid và Project
 ├── assets/
 │   ├── fonts/be-vietnam-pro/ Phông chữ và giấy phép OFL
 │   ├── icons/                Biểu tượng SVG
 │   └── images/               Logo Rõ Việc
+├── pages/
+│   └── 3-to-do-list/
+│       ├── index.html        Trang To-do List, công việc mẫu và biểu mẫu
+│       ├── style.css         Giao diện và bố cục responsive
+│       └── js/
+│           ├── tasks.js      Tìm kiếm, lọc, thêm việc và đổi trạng thái
+│           ├── projects.js   Nhóm Project và công việc dùng chung
+│           └── view.js       Chuyển giữa List, Grid và Project
 └── README.md
 ```
 
