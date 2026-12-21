@@ -108,7 +108,9 @@ body {
 
 main {
     margin-left: 61px;
-    padding: 21px 26px 72px 29px;
+    height: calc(100dvh - 64px);
+    padding: 21px 26px 0 29px;
+    overflow-y: auto;
 }
 
 .header-row,
@@ -303,7 +305,7 @@ main {
 
 @media (max-width: 480px) {
     main {
-        padding: 13px 10px 72px;
+        padding: 13px 10px 0;
     }
 
     .filters,
@@ -342,19 +344,19 @@ main {
 }
 
 .urgent .group-header {
-    background-color: #fdeceb;
+    background-color: #fdecec;
 }
 
 .planned .group-header {
-    background-color: #e3f1ec;
+    background-color: #e2f1ec;
 }
 
 .delegated .group-header {
-    background-color: #fff3df;
+    background-color: #fbf0dc;
 }
 
 .discarded .group-header {
-    background-color: #e7ece9;
+    background-color: #eef1ef;
 }
 
 .add-task {
@@ -372,7 +374,7 @@ main {
     font: inherit;
     font-size: 12px;
     font-weight: 700;
-    box-shadow: 0 5px 11px #143b354d;
+    box-shadow: 0 5px 13px #05403359;
 }
 
 .task-list {
@@ -457,7 +459,7 @@ main {
 }
 
 .task-goal[data-goal="MT3"] {
-    background-color: #df7c28;
+    background-color: #e07b2a;
 }
 
 .task-goal[data-goal="none"] {
@@ -506,6 +508,7 @@ main {
 .grid main {
     display: flex;
     flex-wrap: wrap;
+    align-content: flex-start;
     column-gap: 20px;
 }
 
@@ -539,22 +542,6 @@ main {
     padding-bottom: 4px;
 }
 
-.project .urgent .group-header {
-    background-color: #fdecec;
-}
-
-.project .planned .group-header {
-    background-color: #e2f1ec;
-}
-
-.project .delegated .group-header {
-    background-color: #fbf0dc;
-}
-
-.project .discarded .group-header {
-    background-color: #eef1ef;
-}
-
 .project .task-item {
     min-height: 53px;
     padding-top: 6px;
@@ -577,17 +564,17 @@ main {
     line-height: 14px;
 }
 
-@media (max-width: 1040px) {
-    .project .task-group {
+@media (min-width: 1041px) and (max-height: 740px) {
+    .grid .task-group {
         height: auto;
+        min-height: 220px;
+        max-height: 275px;
     }
 }
 
-@media (max-width: 1040px), (max-height: 680px) {
-    .project .add-task {
-        position: static;
-        transform: none;
-        margin: 0 auto;
+@media (max-width: 1040px) {
+    .project .task-group {
+        height: auto;
     }
 }
 

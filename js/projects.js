@@ -2,7 +2,7 @@ const projects = [];
 
 function prepareProject(selector, name, tasks) {
     const group = document.querySelector(selector);
-    const titlePrefix = group.querySelector("h2").firstChild;
+    const groupName = group.querySelector(".group-name");
     const description = group.querySelector(".group-header > span");
     const list = group.querySelector(".task-list");
     const addButton = document.createElement("button");
@@ -18,12 +18,12 @@ function prepareProject(selector, name, tasks) {
     taskProject.add(new Option(name, name));
 
     projects.push({
-        titlePrefix: titlePrefix,
+        groupName: groupName,
         description: description,
         list: list,
         name: name,
         tasks: tasks,
-        originalPrefix: titlePrefix.textContent,
+        originalName: groupName.textContent,
         originalDescription: description.textContent,
         originalTasks: matrixTasks[group.dataset.quadrant]
     });
@@ -71,11 +71,11 @@ function renderTaskGroups() {
         let tasks;
 
         if (isProjectView) {
-            project.titlePrefix.textContent = project.name + " (";
+            project.groupName.textContent = project.name;
             project.description.textContent = "Danh sách tự tạo";
             tasks = project.tasks;
         } else {
-            project.titlePrefix.textContent = project.originalPrefix;
+            project.groupName.textContent = project.originalName;
             project.description.textContent = project.originalDescription;
             tasks = project.originalTasks;
         }

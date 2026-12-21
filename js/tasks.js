@@ -113,19 +113,17 @@ function openTaskForm(projectName) {
 
 function addTask(event) {
     event.preventDefault();
-    const title = taskName.value.trim();
-    if (!title) {
-        taskName.setCustomValidity("Vui lòng nhập tên công việc.");
-        taskName.reportValidity();
+    taskName.value = taskName.value.replaceAll("\u200B", "").trim();
+    if (!taskName.reportValidity()) {
         return;
     }
 
     const category = document.querySelector("#taskCategory").value.trim() || "Chung";
-    const minutes = document.querySelector("#taskMinutes").value;
+    const minutes = document.querySelector("#taskMinutes").valueAsNumber;
     const date = document.querySelector("#taskDate").value;
     const details = category + " · " + minutes + " phút";
     const quadrant = taskQuadrant.value;
-    const task = createTask(title, details, date, quadrant, taskGoal.value, false);
+    const task = createTask(taskName.value, details, date, quadrant, taskGoal.value, false);
 
     matrixTasks[quadrant].unshift(task);
     for (const project of projects) {
