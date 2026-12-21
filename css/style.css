@@ -182,6 +182,7 @@ main {
 }
 
 .view-switch button {
+    cursor: pointer;
     width: 67px;
     height: 29px;
     border: none;
@@ -205,6 +206,31 @@ main {
     background-size: 17px;
     background-position: 21px 7px;
     background-image: url("../assets/icons/grid-view.svg");
+}
+
+.grid #list {
+    background-image: url("../assets/icons/list-view.svg");
+}
+
+.grid #grid {
+    background-image: url("../assets/icons/grid-view-active.svg");
+    background-position: 24px 7px;
+}
+
+.grid #search {
+    background-image: url("../assets/icons/search.svg");
+}
+
+.grid #dashboard {
+    width: 35px;
+    height: 35px;
+    margin-top: 24px;
+    background-color: #1fa187;
+    border-radius: 10px;
+}
+
+.grid #target {
+    margin-top: 23px;
 }
 
 .toolbar {
@@ -475,6 +501,43 @@ main {
     }
 }
 
+.grid main {
+    display: flex;
+    flex-wrap: wrap;
+    column-gap: 20px;
+}
+
+.grid .task-header {
+    width: 100%;
+}
+
+.grid .task-group {
+    display: flex;
+    flex-direction: column;
+    width: calc(50% - 10px);
+    height: 275px;
+    padding-bottom: 8px;
+}
+
+.grid .group-header {
+    flex-shrink: 0;
+}
+
+.grid .task-list {
+    overflow-y: auto;
+    scrollbar-width: thin;
+    scrollbar-color: #c9d8cf transparent;
+}
+
+@media (max-width: 840px) {
+    .grid .task-group {
+        width: 100%;
+        height: auto;
+        max-height: 350px;
+    }
+}
+
+.grid .task-group[hidden],
 .task-item[hidden] {
     display: none;
 }
