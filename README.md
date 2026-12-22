@@ -1,4 +1,4 @@
-# Rõ Việc — phần của Phúc, khung repo anh Hiếu, code mức Notion
+# Rõ Việc — 
 
 Chạy 2 terminal: `npm run api` rồi `npm run web`, mở http://127.0.0.1:5500
 
