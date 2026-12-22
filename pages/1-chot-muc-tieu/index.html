@@ -10,9 +10,10 @@
       href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="../../shared/tokens.css" />
-    <link rel="stylesheet" href="../../shared/common.css" />
-    <link rel="stylesheet" href="../../shared/sidebar.css" />
+    <link rel="stylesheet" href="../../shared/css/tokens.css" />
+    <link rel="stylesheet" href="../../shared/css/common.css" />
+    <link rel="stylesheet" href="../../shared/css/sidebar.css" />
+    <link rel="stylesheet" href="../../shared/css/modal.css" />
     <link rel="stylesheet" href="style.css" />
   </head>
   <body>
@@ -23,27 +24,27 @@
           <span class="logo-text rv-nav-label">Rõ Việc</span>
         </div>
         <nav class="nav">
-          <button type="button" class="nav-btn">
-            <img src="../../assets/svg/calendar.svg" alt="" />
-            <span class="rv-nav-label">Lịch</span>
-          </button>
-          <button type="button" class="nav-btn">
-            <img src="../../assets/svg/layout-grid.svg" alt="" />
-            <span class="rv-nav-label">To-do list</span>
-          </button>
-          <button type="button" class="nav-btn">
-            <img src="../../assets/svg/target.svg" alt="" />
-            <span class="rv-nav-label">Focus time</span>
-          </button>
-          <button type="button" class="nav-btn">
-            <img src="../../assets/svg/chart-column.svg" alt="" />
-            <span class="rv-nav-label">Thống kê</span>
-          </button>
-          <button type="button" class="nav-btn active">
-            <img src="../../assets/svg/flag.svg" alt="" />
-            <span class="rv-nav-label">Mục tiêu</span>
-          </button>
-        </nav>
+    <a class="nav-btn" href="../2-lich/index.html">
+      <img src="../../assets/icon/calender.svg" alt="Lịch">
+      <span class="rv-nav-label">Lịch</span>
+    </a>
+    <button type="button" class="nav-btn" disabled title="Chờ hợp nhất với phần của nhóm">
+      <img src="../../assets/icon/layout.svg" alt="To-do list">
+      <span class="rv-nav-label">To-do list</span>
+    </button>
+    <button type="button" class="nav-btn" disabled title="Chờ hợp nhất với phần của nhóm">
+      <img src="../../assets/icon/target.svg" alt="Focus time">
+      <span class="rv-nav-label">Focus time</span>
+    </button>
+    <button type="button" class="nav-btn" disabled title="Chờ hợp nhất với phần của nhóm">
+      <img src="../../assets/icon/chart.svg" alt="Thống kê">
+      <span class="rv-nav-label">Thống kê</span>
+    </button>
+    <a class="nav-btn active" href="../1-chot-muc-tieu/index.html">
+      <img src="../../assets/icon/flat.svg" alt="Mục tiêu">
+      <span class="rv-nav-label">Mục tiêu</span>
+    </a>
+  </nav>
       </aside>
       <div id="rv-main" class="main">
         <header class="mt-header">
@@ -84,7 +85,7 @@
               ></button>
             </div>
             <div class="rv-form-error" id="mt-error" hidden></div>
-            <!-- Bước 1 -->
+            
             <div class="mt-step-body" id="mt-step-1">
               <h2 class="mt-step-title">Bước 1 — Chọn mục tiêu</h2>
               <div class="mt-fields">
@@ -130,7 +131,7 @@
               </div>
             </div>
 
-            <!-- Bước 2 -->
+            
             <div class="mt-step-body" id="mt-step-2" hidden>
               <h2 class="mt-step-title">Bước 2 — Quỹ thời gian</h2>
               <p class="mt-step-desc" id="mt-budget-summary">
@@ -155,7 +156,7 @@
               </div>
             </div>
 
-            <!-- Bước 3 -->
+            
             <div class="mt-step-body" id="mt-step-3" hidden>
               <h2 class="mt-step-title">Bước 3 — Xác nhận</h2>
               <p class="mt-step-desc" id="mt-confirm-summary"></p>
@@ -181,8 +182,8 @@
         </section>
       </div>
     </div>
-    <script src="../../shared/state.js"></script>
-    <script src="../../shared/sidebar.js"></script>
-    <script src="chot-muc-tieu.js"></script>
+    <script src="../../shared/js/state.js"></script>
+    <script src="../../shared/js/sidebar.js"></script>
+    <script src="script.js"></script>
   </body>
 </html>

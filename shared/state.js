@@ -1,28 +1,43 @@
 window.RVState = {
   key: "ro-viec-state-v1",
+
   init: function () {
-    if (!localStorage.getItem(this.key)) {
-      localStorage.setItem(this.key, JSON.stringify({ goals: [], tasks: [] }));
+    var savedText = localStorage.getItem(window.RVState.key);
+    if (!savedText) {
+      var emptyState = { goals: [], tasks: [] };
+      localStorage.setItem(window.RVState.key, JSON.stringify(emptyState));
     }
   },
+
   load: function () {
-    this.init();
-    return JSON.parse(localStorage.getItem(this.key));
+    window.RVState.init();
+    var savedText = localStorage.getItem(window.RVState.key);
+    return JSON.parse(savedText);
   },
+
+  save: function (state) {
+    localStorage.setItem(window.RVState.key, JSON.stringify(state));
+    return state;
+  },
+
   saveGoals: function (goals) {
-    var state = this.load();
+    var state = window.RVState.load();
     state.goals = goals;
-    localStorage.setItem(this.key, JSON.stringify(state));
+    window.RVState.save(state);
   },
+
   resetToBlankWeek: function () {
-    localStorage.setItem(this.key, JSON.stringify({ goals: [], tasks: [] }));
+    var emptyState = { goals: [], tasks: [] };
+    window.RVState.save(emptyState);
   },
+
   resetToSampleW49: function () {
-    this.resetToBlankWeek();
-  },
+    window.RVState.resetToBlankWeek();
+  }
 };
+
 window.RVToast = {
   show: function (message) {
     console.log(message);
-  },
+  }
 };

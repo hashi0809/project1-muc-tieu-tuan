@@ -1,4 +1,4 @@
-/* SIDEBAR */
+
 .sidebar.rv-sidebar {
   position: fixed;
   top: 0;
@@ -28,7 +28,7 @@
   display: flex;
   align-items: center;
   gap: 16px;
-  padding-left: 5px; /* (76 - 28 padding - 38 logo) / 2 = 5px -> Căn giữa tuyệt đối */
+  padding-left: 5px; 
   width: 100%;
 }
 
@@ -63,7 +63,7 @@
 .nav-btn {
   width: 100%;
   height: 44px;
-  padding: 0 14px; /* (76 - 28 padding - 20 icon) / 2 = 14px -> Căn giữa tuyệt đối */
+  padding: 0 14px; 
   border: none;
   background: transparent;
   border-radius: var(--rv-radius-pill);

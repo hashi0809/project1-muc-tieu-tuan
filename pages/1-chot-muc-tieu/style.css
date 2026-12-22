@@ -170,7 +170,7 @@
   }
 }
 
-/* ===== Responsive mobile Muc tieu ===== */
+
 @media (max-width: 768px) {
   .mt-header {
     flex-direction: column;

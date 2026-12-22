@@ -9,48 +9,46 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="../../shared/tokens.css">
-  <link rel="stylesheet" href="../../shared/common.css">
-  <link rel="stylesheet" href="../../shared/sidebar.css">
-  <link rel="stylesheet" href="../../shared/modal-them-viec/style.css">
-  <link rel="stylesheet" href="../../shared/modal-chi-tiet/style.css">
-  <link rel="stylesheet" href="../../shared/modal-ngay/style.css">
+  <link rel="stylesheet" href="../../shared/css/tokens.css">
+  <link rel="stylesheet" href="../../shared/css/common.css">
+  <link rel="stylesheet" href="../../shared/css/sidebar.css">
+  <link rel="stylesheet" href="../../shared/css/modal.css">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
   <div class="app">
-    <!-- SIDEBAR (Điền đường dẫn ảnh vào src="") -->
+    
  <aside class="sidebar rv-sidebar">
   <div class="logo-row">
     <div class="logo">R</div>
-    <span class="rv-nav-label logo-text">Rhythm</span>
+    <span class="rv-nav-label logo-text">Rõ Việc</span>
   </div>
   <nav class="nav">
-    <button class="nav-btn active">
+    <a class="nav-btn active" href="../2-lich/index.html">
       <img src="../../assets/icon/calender.svg" alt="Lịch">
-      <span class="rv-nav-label">Lịch tuần</span>
+      <span class="rv-nav-label">Lịch</span>
+    </a>
+    <button type="button" class="nav-btn" disabled title="Chờ hợp nhất với phần của nhóm">
+      <img src="../../assets/icon/layout.svg" alt="To-do list">
+      <span class="rv-nav-label">To-do list</span>
     </button>
-    <button class="nav-btn">
-      <img src="../../assets/icon/layout.svg" alt="Tổng quan">
-      <span class="rv-nav-label">Tổng quan</span>
+    <button type="button" class="nav-btn" disabled title="Chờ hợp nhất với phần của nhóm">
+      <img src="../../assets/icon/target.svg" alt="Focus time">
+      <span class="rv-nav-label">Focus time</span>
     </button>
-    <button class="nav-btn">
-      <img src="../../assets/icon/target.svg" alt="Mục tiêu">
-      <span class="rv-nav-label">Mục tiêu</span>
-    </button>
-    <button class="nav-btn">
+    <button type="button" class="nav-btn" disabled title="Chờ hợp nhất với phần của nhóm">
       <img src="../../assets/icon/chart.svg" alt="Thống kê">
       <span class="rv-nav-label">Thống kê</span>
     </button>
-    <button class="nav-btn">
-      <img src="../../assets/icon/flat.svg" alt="Cờ">
-      <span class="rv-nav-label">Ưu tiên</span>
-    </button>
+    <a class="nav-btn" href="../1-chot-muc-tieu/index.html">
+      <img src="../../assets/icon/flat.svg" alt="Mục tiêu">
+      <span class="rv-nav-label">Mục tiêu</span>
+    </a>
   </nav>
 </aside>
 
 
-    <!-- NỘI DUNG CHÍNH -->
+    
     <main class="main">
       <header class="header">
         <div>
@@ -76,7 +74,7 @@
 
 
       <div class="grid" id="weekView">
-        <!-- CỘT TRÁI -->
+        
         <div class="left-col">
           <section class="card">
             <div class="card-top">
@@ -133,7 +131,7 @@
             <p class="note">Bấm vào ngày để xem chi tiết • Bấm vào việc để mở chi tiết</p>
           </section>
         </div>
-        <!-- CỘT PHẢI -->
+        
         <div class="right-col">
           <div class="days-row">
             <div class="day-box">
@@ -272,14 +270,14 @@
         </div>
 
         <div class="day-layout">
-          <!-- CỘT TRÁI: CHI TIẾT NGÀY -->
+          
           <section class="card detail">
             <div class="detail-top">
               <span class="badge">Thứ Năm, 03/12</span>
               <span class="red bold">257 phút • Quá tải</span>
             </div>
 
-            <!-- 4 ô thống kê nhanh -->
+            
             <div class="stats-row">
               <div class="stat-box">
                 <span class="stat-label">Tổng thời gian</span>
@@ -304,7 +302,7 @@
 
             <p class="estimate-note">Ước lượng ban đầu 220 phút • Thực tế 257 phút</p>
 
-            <!-- Danh sách việc chi tiết -->
+            
             <div class="todo-list">
               <div class="todo done">
                 <div class="todo-left">
@@ -360,7 +358,7 @@
             <button class="btn-add">+ Thêm việc</button>
           </section>
 
-          <!-- CỘT PHẢI: LỊCH THÁNG THU GỌN -->
+          
           <section class="card day-cal-card">
             <div class="card-top">
               <h2>Tháng 12/2026</h2>
@@ -383,9 +381,8 @@
       </div>
     </main>
   </div> 
-  <script src="../../shared/state.js"></script>
-  <script src="../../shared/modal-them-viec/script.js"></script>
-  <script src="index.js"></script>
-  <script>document.querySelectorAll(".btn-add").forEach(function(b){b.addEventListener("click",function(){window.RVModals.openTaskModal();});});</script>
+  <script src="../../shared/js/state.js"></script>
+  <script src="../../shared/js/modal.js"></script>
+  <script src="script.js"></script>
 </body>
 </html>

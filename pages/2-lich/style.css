@@ -16,7 +16,7 @@ body {
   min-height: 100vh;
 }
 
-/* SIDEBAR */
+
 .sidebar {
   width: var(--rv-sidebar-width);
   background: var(--rv-teal);
@@ -72,7 +72,7 @@ body {
   object-fit: contain;
 }
 
-/* MAIN & HEADER */
+
 .main {
   flex: 1;
   padding: 24px 32px 36px;
@@ -160,7 +160,7 @@ body {
   color: var(--rv-card);
 }
 
-/* GRID & CARD */
+
 .grid {
   display: grid;
   grid-template-columns: 300px 1fr;
@@ -217,7 +217,7 @@ body {
   object-fit: contain;
 }
 
-/* MINI CALENDAR */
+
 .cal {
   display: grid;
   grid-template-columns: repeat(7, 1fr);
@@ -259,7 +259,7 @@ body {
   font-weight: 700;
 }
 
-/* SẮP TỚI */
+
 .upcoming {
   flex: 1;
   display: flex;
@@ -314,7 +314,7 @@ body {
 .tag.green { background: var(--rv-tint); color: var(--rv-teal); }
 .tag.gray { background: var(--rv-q4-bg); color: var(--rv-muted); }
 .tag.orange { background: var(--rv-orange-bg); color: var(--rv-orange); }
-/* CỘT PHẢI */
+
 .right-col {
   display: flex;
   flex-direction: column;
@@ -408,7 +408,7 @@ body {
   color: var(--rv-muted-light);
 }
 
-/* CHI TIẾT NGÀY */
+
 .detail {
   position: relative;
   padding-bottom: 36px;
@@ -524,7 +524,7 @@ body {
   margin: 18px 0 14px;
 }
 
-/* TIẾN ĐỘ MỤC TIÊU */
+
 .goals h3 {
   font-size: 14px;
   font-weight: 700;
@@ -568,7 +568,7 @@ body {
   font-weight: 500;
 }
 
-/* NÚT THÊM VIỆC */
+
 .btn-add {
   position: absolute;
   bottom: -18px;
@@ -588,7 +588,7 @@ body {
 .btn-add:hover {
   background: var(--rv-teal-hover);
 }
-/* --- CHẾ ĐỘ XEM: LỊCH NGÀY --- */
+
 [hidden] {
   display: none !important;
 }

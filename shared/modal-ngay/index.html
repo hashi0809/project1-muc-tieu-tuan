@@ -19,7 +19,11 @@
     <script src="../state.js"></script>
     <script src="script.js"></script>
     <script>
-      document.getElementById("btn-open").addEventListener("click", function () { window.RVModals.openDayPopupModal(new Date().toISOString().slice(0,10)); });
+      function openTodayPopup() {
+        var state = window.RVState.load();
+        window.RVModals.openDayPopupModal(state.todayDate);
+      }
+      document.getElementById("btn-open").addEventListener("click", openTodayPopup);
     </script>
   </body>
 </html>

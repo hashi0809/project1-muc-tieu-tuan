@@ -43,7 +43,7 @@ a {
   text-decoration: none;
 }
 
-/* Router placeholder */
+
 .rv-router-shell {
   min-height: 100vh;
   display: flex;
@@ -86,7 +86,7 @@ a {
   color: var(--rv-muted);
 }
 
-/* App Shell & Sidebar */
+
 .rv-app {
   display: flex;
   min-height: 100vh;
@@ -219,7 +219,7 @@ a {
   opacity: 1;
 }
 
-/* Main Content Wrapper */
+
 .rv-main {
   flex: 1;
   min-width: 0;
@@ -257,7 +257,7 @@ a {
   gap: 10px;
 }
 
-/* Buttons & Pills */
+
 .rv-btn-primary {
   height: var(--rv-btn-primary-h);
   padding: 0 20px;
@@ -390,7 +390,7 @@ a {
   transform: translateX(-50%) translateY(-1px);
 }
 
-/* Goal & Status Chips */
+
 .rv-goal-chip {
   display: inline-flex;
   align-items: center;
@@ -467,7 +467,7 @@ a {
   color: #96660f;
 }
 
-/* Custom Checkbox */
+
 .rv-check-circle {
   width: 26px;
   height: 26px;
@@ -518,7 +518,7 @@ a {
   color: #ffffff;
 }
 
-/* Progress Bars */
+
 .rv-goal-row {
   display: grid;
   grid-template-columns: 52px 1fr 140px;
@@ -575,7 +575,7 @@ a {
   white-space: nowrap;
 }
 
-/* Modal Backdrop & Shell */
+
 .rv-modal-backdrop {
   position: fixed;
   inset: 0;
@@ -659,7 +659,7 @@ a {
   justify-content: space-between;
 }
 
-/* Form Elements inside Modals */
+
 .rv-field {
   margin-bottom: 16px;
 }
@@ -764,7 +764,7 @@ a {
   display: none;
 }
 
-/* Detail Modal Table Rows */
+
 .rv-detail-list {
   border-top: 1px solid var(--rv-divider);
 }
@@ -791,7 +791,7 @@ a {
   word-break: break-word;
 }
 
-/* Swap List */
+
 .rv-swap-desc {
   font-size: 15px;
   color: var(--rv-muted);
@@ -860,7 +860,7 @@ a {
   white-space: nowrap;
 }
 
-/* Day Popup List */
+
 .rv-day-popup-sub {
   font-size: 15px;
   font-weight: 500;
@@ -973,7 +973,7 @@ a {
   font-size: 14px;
 }
 
-/* Toast Notification */
+
 .rv-toast {
   position: fixed;
   right: 24px;
@@ -999,7 +999,7 @@ a {
   transform: translateY(0);
 }
 
-/* Text Utility */
+
 .rv-truncate {
   overflow: hidden;
   text-overflow: ellipsis;
@@ -1041,7 +1041,7 @@ a {
   display: none !important;
 }
 
-/* ===== Responsive mobile (<=768px): bottom nav, 1 cot ===== */
+
 @media (max-width: 768px) {
   html,
   body {

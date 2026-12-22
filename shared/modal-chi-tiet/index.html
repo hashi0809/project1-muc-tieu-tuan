@@ -19,7 +19,15 @@
     <script src="../state.js"></script>
     <script src="script.js"></script>
     <script>
-      document.getElementById("btn-open").addEventListener("click", function () { window.RVModals.openTaskDetailModal('task-1'); });
+      function openFirstTaskDetail() {
+        var state = window.RVState.load();
+        if (state.tasks.length === 0) {
+          window.RVToast.show("Chưa có việc nào, thêm việc trước đã.");
+          return;
+        }
+        window.RVModals.openTaskDetailModal(state.tasks[0].id);
+      }
+      document.getElementById("btn-open").addEventListener("click", openFirstTaskDetail);
     </script>
   </body>
 </html>

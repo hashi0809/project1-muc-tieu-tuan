@@ -1,4 +1,4 @@
-/* Modal Backdrop & Shell */
+
 .rv-modal-backdrop {
   position: fixed;
   inset: 0;
@@ -82,7 +82,7 @@
   justify-content: space-between;
 }
 
-/* Form Elements inside Modals */
+
 .rv-field {
   margin-bottom: 16px;
 }
@@ -185,7 +185,7 @@
   display: none;
 }
 
-/* Detail Modal Table Rows */
+
 .rv-detail-list {
   border-top: 1px solid var(--rv-divider);
 }
@@ -212,7 +212,7 @@
   word-break: break-word;
 }
 
-/* Swap List */
+
 .rv-swap-desc {
   font-size: 15px;
   color: var(--rv-muted);
@@ -281,7 +281,7 @@
   white-space: nowrap;
 }
 
-/* Day Popup List */
+
 .rv-day-popup-sub {
   font-size: 15px;
   font-weight: 500;
@@ -384,7 +384,7 @@
   font-size: 14px;
 }
 
-/* Toast Notification */
+
 .rv-toast {
   position: fixed;
   right: 24px;
@@ -408,7 +408,7 @@
   transform: translateY(0);
 }
 
-/* Text Utility */
+
 .rv-truncate {
   overflow: hidden;
   text-overflow: ellipsis;
