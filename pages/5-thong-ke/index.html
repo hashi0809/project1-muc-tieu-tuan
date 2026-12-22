@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Thống kê tuần - Rõ Việc</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="../../shared/tokens.css" />
+    <link rel="stylesheet" href="../../shared/common.css" />
+    <link rel="stylesheet" href="../../shared/sidebar.css" />
+    <link rel="stylesheet" href="../../shared/modal-them-viec/style.css" />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="rv-app">
+      <aside class="sidebar rv-sidebar" aria-label="Điều hướng chính">
+        <div class="logo-row">
+          <div class="logo">R</div>
+          <span class="logo-text rv-nav-label">Rõ Việc</span>
+        </div>
+        <nav class="nav">
+          <button type="button" class="nav-btn" data-nav="lich">
+            <img src="../../assets/svg/calendar.svg" alt="" />
+            <span class="rv-nav-label">Lịch</span>
+          </button>
+          <button type="button" class="nav-btn" data-nav="to-do-list">
+            <img src="../../assets/svg/layout-grid.svg" alt="" />
+            <span class="rv-nav-label">To-do list</span>
+          </button>
+          <button type="button" class="nav-btn" data-nav="focus-time">
+            <img src="../../assets/svg/target.svg" alt="" />
+            <span class="rv-nav-label">Focus time</span>
+          </button>
+          <button
+            type="button"
+            class="nav-btn active"
+            data-nav="thong-ke"
+            aria-current="page"
+          >
+            <img src="../../assets/svg/chart-column.svg" alt="" />
+            <span class="rv-nav-label">Thống kê</span>
+          </button>
+          <button type="button" class="nav-btn" data-nav="chot-muc-tieu">
+            <img src="../../assets/svg/flag.svg" alt="" />
+            <span class="rv-nav-label">Mục tiêu</span>
+          </button>
+        </nav>
+      </aside>
+
+      <main class="main tk-main">
+        <header class="tk-header">
+          <div>
+            <h1 class="rv-page-title">Thống kê tuần</h1>
+            <p class="rv-page-subtitle" id="tk-week-subtitle">
+              W49 · 30/11 – 04/12/2026
+            </p>
+          </div>
+        </header>
+
+        <!-- 4 KPI Cards -->
+        <section class="tk-kpi-grid" aria-label="Chỉ số tổng quan tuần">
+          <button
+            type="button"
+            class="tk-card tk-kpi-card is-interactive"
+            data-kpi-filter="important"
+          >
+            <strong class="tk-kpi-value" id="tk-important-val">0/0</strong>
+            <span class="tk-kpi-label">
+              Việc quan trọng đã xong
+              <span class="tk-chevron" aria-hidden="true">›</span>
+            </span>
+          </button>
+
+          <button
+            type="button"
+            class="tk-card tk-kpi-card is-interactive"
+            data-kpi-filter="non-important"
+          >
+            <strong class="tk-kpi-value" id="tk-non-important-val">0/0</strong>
+            <span class="tk-kpi-label">
+              Việc không quan trọng đã xong
+              <span class="tk-chevron" aria-hidden="true">›</span>
+            </span>
+          </button>
+
+          <button
+            type="button"
+            class="tk-card tk-kpi-card is-interactive"
+            data-kpi-filter="all"
+          >
+            <strong class="tk-kpi-value" id="tk-total-val">0/0</strong>
+            <span class="tk-kpi-label">
+              Tổng việc đã xong
+              <span class="tk-chevron" aria-hidden="true">›</span>
+            </span>
+          </button>
+
+          <div class="tk-card tk-kpi-card">
+            <strong class="tk-kpi-value" id="tk-ratio-val">0%</strong>
+            <span class="tk-kpi-label" id="tk-ratio-label">
+              Thời gian cho việc quan trọng (0/0 phút)
+            </span>
+          </div>
+        </section>
+
+        <!-- Middle Summary Card: Ngày quá tải + Tiến độ mục tiêu -->
+        <section class="tk-card tk-summary-card" aria-label="Chi tiết tiến độ tuần">
+          <div class="tk-section">
+            <h2 class="tk-section-title">Ngày quá tải</h2>
+            <p class="tk-overload-line" id="tk-overload-line"></p>
+          </div>
+
+          <div class="tk-section tk-goals-section">
+            <div class="tk-section-head">
+              <a
+                href="../1-chot-muc-tieu/index.html"
+                class="tk-section-title-link"
+                aria-label="Mở trang thiết lập mục tiêu tuần"
+              >
+                <h2>Tiến độ mục tiêu</h2>
+                <span class="tk-chevron" aria-hidden="true">›</span>
+              </a>
+            </div>
+            <div class="tk-goals-list" id="tk-goals-list"></div>
+          </div>
+        </section>
+
+        <!-- Bottom Callout Banner: Kiểm toán bận ảo -->
+        <section
+          class="tk-audit-banner"
+          id="tk-audit-banner"
+          role="status"
+          aria-live="polite"
+        >
+          <p class="tk-audit-text" id="tk-audit-text"></p>
+        </section>
+
+        <button type="button" class="rv-fab-add" id="tk-btn-add">
+          + Thêm việc
+        </button>
+      </main>
+    </div>
+
+    <!-- Modal xem danh sách việc khi bấm vào 3 thẻ KPI đầu -->
+    <div class="rv-modal-backdrop" id="tk-list-modal-backdrop" hidden>
+      <div
+        class="rv-modal"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="tk-list-modal-title"
+      >
+        <div class="rv-modal-header">
+          <h2 class="rv-modal-title" id="tk-list-modal-title">Danh sách việc</h2>
+          <button
+            type="button"
+            class="rv-modal-close"
+            id="tk-list-modal-close"
+            aria-label="Đóng"
+          >
+            ×
+          </button>
+        </div>
+        <div class="rv-modal-body">
+          <p class="rv-day-popup-sub" id="tk-list-modal-sub"></p>
+          <div class="rv-day-popup-list" id="tk-list-modal-items"></div>
+        </div>
+        <div class="rv-modal-footer">
+          <button
+            type="button"
+            class="rv-btn-secondary"
+            id="tk-list-modal-done"
+          >
+            Đóng
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <script src="../../shared/state.js"></script>
+    <script src="../../shared/sidebar.js"></script>
+    <script src="../../shared/modal-them-viec/script.js"></script>
+    <script src="thong-ke.js"></script>
+  </body>
+</html>
