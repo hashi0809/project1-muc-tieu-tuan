@@ -1,0 +1,8 @@
+{
+  "name": "ro-viec-phuc",
+  "private": true,
+  "scripts": {
+    "api": "npx json-server database.json --port 3000",
+    "web": "npx live-server . --port=5500"
+  }
+}

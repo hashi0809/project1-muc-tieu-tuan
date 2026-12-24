@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <title>Rõ Việc</title>
+  <script src="shared/js/state.js"></script>
+  <script>
+    var state = window.RVState.load();
+    var hasGoal = false;
+    for (var i = 0; i < state.goals.length; i++) {
+      hasGoal = true;
+    }
+    if (hasGoal) {
+      window.location.href = "pages/2-lich/index.html";
+    } else {
+      window.location.href = "pages/1-chot-muc-tieu/index.html";
+    }
+  </script>
+</head>
+<body></body>
+</html>

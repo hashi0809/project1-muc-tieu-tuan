@@ -1,0 +1,290 @@
+var S = window.RVState;
+var currentStep = 1;
+var draftGoals = [];
+
+function escapeHtml(text) {
+  var result = "";
+  if (text !== null && text !== undefined) {
+    result = String(text);
+  }
+  result = result.split("&").join("&amp;");
+  result = result.split("<").join("&lt;");
+  result = result.split(">").join("&gt;");
+  result = result.split('"').join("&quot;");
+  result = result.split("'").join("&#39;");
+  return result;
+}
+
+function formatNumberVi(number) {
+  var value = Number(number);
+  if (!value) {
+    value = 0;
+  }
+  return value.toLocaleString("vi-VN");
+}
+
+function loadDraftFromState() {
+  var state = S.load();
+  draftGoals = [];
+  for (var i = 0; i < 3; i++) {
+    var savedGoal = state.goals[i];
+    if (!savedGoal) {
+      savedGoal = {};
+    }
+    var budget = Number(savedGoal.budgetMinutes);
+    if (!budget) {
+      budget = 250;
+    }
+    var goal = {
+      id: "mt" + (i + 1),
+      code: "MT" + (i + 1),
+      name: savedGoal.name || "",
+      budgetMinutes: budget,
+      colorKey: "mt" + (i + 1)
+    };
+    draftGoals.push(goal);
+  }
+  document.getElementById("mt-input-1").value = draftGoals[0].name;
+  document.getElementById("mt-input-2").value = draftGoals[1].name;
+  document.getElementById("mt-input-3").value = draftGoals[2].name;
+}
+
+function syncStep1ToDraft() {
+  draftGoals[0].name = document.getElementById("mt-input-1").value.trim();
+  draftGoals[1].name = document.getElementById("mt-input-2").value.trim();
+  draftGoals[2].name = document.getElementById("mt-input-3").value.trim();
+}
+
+function getActiveDraftGoals() {
+  var activeGoals = [];
+  for (var i = 0; i < draftGoals.length; i++) {
+    if (draftGoals[i].name.length > 0) {
+      activeGoals.push(draftGoals[i]);
+    }
+  }
+  return activeGoals;
+}
+
+function showError(message) {
+  var errorBox = document.getElementById("mt-error");
+  if (!message) {
+    errorBox.hidden = true;
+    return;
+  }
+  errorBox.textContent = message;
+  errorBox.hidden = false;
+}
+
+function findDraftGoalById(id) {
+  for (var i = 0; i < draftGoals.length; i++) {
+    if (draftGoals[i].id === id) {
+      return draftGoals[i];
+    }
+  }
+  return null;
+}
+
+function updateBudgetTotal() {
+  var container = document.getElementById("mt-budget-fields");
+  var inputs = container.querySelectorAll("[data-budget-id]");
+  var total = 0;
+  for (var i = 0; i < inputs.length; i++) {
+    var value = Number(inputs[i].value);
+    if (!value || value < 0) {
+      value = 0;
+    }
+    total = total + value;
+    var goal = findDraftGoalById(inputs[i].dataset.budgetId);
+    if (goal) {
+      goal.budgetMinutes = value;
+    }
+  }
+  var summary = document.getElementById("mt-budget-summary");
+  summary.textContent =
+    "Tổng quỹ: " + formatNumberVi(total) + " / 10.080 phút trong tuần.";
+  if (total > 10080) {
+    summary.style.color = "#D64545";
+    summary.style.fontWeight = "700";
+  } else {
+    summary.style.color = "";
+    summary.style.fontWeight = "";
+  }
+}
+
+function renderStep2() {
+  var activeGoals = getActiveDraftGoals();
+  var container = document.getElementById("mt-budget-fields");
+  var html = "";
+  for (var i = 0; i < activeGoals.length; i++) {
+    var goal = activeGoals[i];
+    html = html + '<div class="rv-field">';
+    html = html + '<label class="rv-label" for="mt-budget-' + goal.id + '">';
+    html = html + escapeHtml(goal.code + " — " + goal.name);
+    html = html + "</label>";
+    html = html + '<div class="mt-budget-row">';
+    html = html + '<input class="rv-input" id="mt-budget-' + goal.id + '"';
+    html = html + ' data-budget-id="' + goal.id + '"';
+    html = html + ' type="number" min="10" max="10080" value="' + goal.budgetMinutes + '">';
+    html = html + '<span class="mt-budget-unit">phút</span>';
+    html = html + "</div>";
+    html = html + "</div>";
+  }
+  container.innerHTML = html;
+
+  var inputs = container.querySelectorAll("[data-budget-id]");
+  for (var j = 0; j < inputs.length; j++) {
+    inputs[j].addEventListener("input", updateBudgetTotal);
+  }
+  updateBudgetTotal();
+}
+
+function renderStep3() {
+  var activeGoals = getActiveDraftGoals();
+  var names = [];
+  for (var i = 0; i < activeGoals.length; i++) {
+    names.push(activeGoals[i].name);
+  }
+  var summaryText = activeGoals.length + " mục tiêu: " + names.join(" · ");
+  summaryText = summaryText + ". Việc gắn mục tiêu được tính tiến độ, ";
+  summaryText = summaryText + "việc lẻ nhiều quá sẽ bị cảnh báo bận ảo.";
+  document.getElementById("mt-confirm-summary").textContent = summaryText;
+
+  var html = "";
+  for (var j = 0; j < activeGoals.length; j++) {
+    var goal = activeGoals[j];
+    html = html + '<div class="mt-confirm-item">';
+    html = html + '<div class="mt-confirm-left">';
+    html = html + '<span class="rv-goal-chip is-' + goal.colorKey + '">';
+    html = html + escapeHtml(goal.code);
+    html = html + "</span>";
+    html = html + '<span class="mt-confirm-name">';
+    html = html + escapeHtml(goal.name);
+    html = html + "</span>";
+    html = html + "</div>";
+    html = html + '<span class="mt-confirm-mins">';
+    html = html + formatNumberVi(goal.budgetMinutes) + " phút";
+    html = html + "</span>";
+    html = html + "</div>";
+  }
+  document.getElementById("mt-confirm-list").innerHTML = html;
+}
+
+function getTotalBudget(activeGoals) {
+  var total = 0;
+  for (var i = 0; i < activeGoals.length; i++) {
+    var budget = Number(activeGoals[i].budgetMinutes);
+    if (budget) {
+      total = total + budget;
+    }
+  }
+  return total;
+}
+
+function goToStep(step) {
+  syncStep1ToDraft();
+  var activeGoals = getActiveDraftGoals();
+
+  if (step > 1 && activeGoals.length === 0) {
+    showError("Vui lòng nhập ít nhất 1 mục tiêu trước khi tiếp tục.");
+    return;
+  }
+  if (step === 3 && currentStep === 2) {
+    if (getTotalBudget(activeGoals) > 10080) {
+      showError("Tổng quỹ vượt quá 10.080 phút trong tuần, giảm lại đã.");
+      return;
+    }
+  }
+
+  showError(null);
+  currentStep = step;
+
+  var dots = document.querySelectorAll(".mt-step-dot");
+  for (var i = 0; i < dots.length; i++) {
+    var dotStep = Number(dots[i].dataset.step);
+    if (dotStep <= currentStep) {
+      dots[i].classList.add("is-active");
+    } else {
+      dots[i].classList.remove("is-active");
+    }
+  }
+
+  document.getElementById("mt-step-1").hidden = currentStep !== 1;
+  document.getElementById("mt-step-2").hidden = currentStep !== 2;
+  document.getElementById("mt-step-3").hidden = currentStep !== 3;
+
+  if (currentStep === 2) {
+    renderStep2();
+  }
+  if (currentStep === 3) {
+    renderStep3();
+  }
+}
+
+function confirmGoals() {
+  syncStep1ToDraft();
+  var activeGoals = getActiveDraftGoals();
+  if (activeGoals.length === 0) {
+    showError("Vui lòng nhập ít nhất 1 mục tiêu.");
+    goToStep(1);
+    return;
+  }
+  S.saveGoals(draftGoals);
+  window.RVToast.show("Đã chốt mục tiêu tuần!");
+  window.location.href = "../2-lich/index.html";
+}
+
+function resetToBlankWeek() {
+  S.resetToBlankWeek();
+  loadDraftFromState();
+  goToStep(1);
+  window.RVToast.show("Đã chuyển sang tuần mới (bản trắng).");
+}
+
+function resetToSampleW49() {
+  S.resetToSampleW49();
+  loadDraftFromState();
+  goToStep(1);
+  window.RVToast.show("Đã khôi phục dữ liệu mẫu W49.");
+}
+
+function startGoalPage() {
+  S.init();
+  window.RVSidebar.render("chot-muc-tieu");
+  loadDraftFromState();
+
+  var params = new URLSearchParams(window.location.search);
+  var stepFromUrl = Number(params.get("step"));
+  if (stepFromUrl === 2 || stepFromUrl === 3) {
+    goToStep(stepFromUrl);
+  } else {
+    goToStep(1);
+  }
+
+  var dots = document.querySelectorAll(".mt-step-dot");
+  for (var i = 0; i < dots.length; i++) {
+    dots[i].addEventListener("click", function () {
+      goToStep(Number(this.dataset.step));
+    });
+  }
+
+  document.getElementById("mt-next-1").addEventListener("click", function () {
+    goToStep(2);
+  });
+  document.getElementById("mt-back-2").addEventListener("click", function () {
+    goToStep(1);
+  });
+  document.getElementById("mt-next-2").addEventListener("click", function () {
+    goToStep(3);
+  });
+  document.getElementById("mt-back-3").addEventListener("click", function () {
+    goToStep(2);
+  });
+  document.getElementById("mt-confirm-btn").addEventListener("click", confirmGoals);
+  document.getElementById("mt-btn-blank").addEventListener("click", resetToBlankWeek);
+  var sampleButton = document.getElementById("mt-btn-sample");
+  if (sampleButton) {
+    sampleButton.addEventListener("click", resetToSampleW49);
+  }
+}
+
+document.addEventListener("DOMContentLoaded", startGoalPage);
