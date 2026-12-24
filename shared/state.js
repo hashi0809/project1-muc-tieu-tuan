@@ -3,320 +3,81 @@
 
   var STORAGE_KEY = "ro-viec-state-v1";
   var ACTIVE_FOCUS_KEY = "ro-viec-active-focus-v1";
+  var BLANK_MIGRATION_KEY = "ro-viec-blank-v2";
 
-  function buildSampleW49State() {
+  function pad2(n) {
+    return n < 10 ? "0" + n : String(n);
+  }
+
+  function formatDateYMD(d) {
+    return d.getFullYear() + "-" + pad2(d.getMonth() + 1) + "-" + pad2(d.getDate());
+  }
+
+  function getTodayString() {
+    return formatDateYMD(new Date());
+  }
+
+  function getMondayString(baseDate) {
+    var d = baseDate ? new Date(baseDate) : new Date();
+    var day = d.getDay();
+    if (day === 0) day = 7;
+    var monday = new Date(d.getFullYear(), d.getMonth(), d.getDate() - (day - 1));
+    return formatDateYMD(monday);
+  }
+
+  function getFridayString(baseDate) {
+    var mon = new Date(getMondayString(baseDate) + "T00:00:00");
+    mon.setDate(mon.getDate() + 4);
+    return formatDateYMD(mon);
+  }
+
+  function getWeekCode(baseDate) {
+    var d = baseDate ? new Date(baseDate) : new Date();
+    var thursday = new Date(d.getFullYear(), d.getMonth(), d.getDate());
+    var day = thursday.getDay();
+    if (day === 0) day = 7;
+    thursday.setDate(thursday.getDate() + 4 - day);
+    var yearStart = new Date(thursday.getFullYear(), 0, 1);
+    var diffDays = Math.floor((thursday - yearStart) / 86400000);
+    return "W" + (Math.floor(diffDays / 7) + 1);
+  }
+
+  function buildBlankState() {
+    var now = new Date();
+    var today = formatDateYMD(now);
     return {
-      weekCode: "W49",
-      weekStart: "2026-11-30",
-      weekEnd: "2026-12-04",
-      todayDate: "2026-12-03",
-      selectedDate: "2026-12-03",
+      weekCode: getWeekCode(now),
+      weekStart: getMondayString(now),
+      weekEnd: getFridayString(now),
+      todayDate: today,
+      selectedDate: today,
       groups: ["Học tập", "Công việc", "Cá nhân"],
       importanceLevels: ["Cao", "Rất cao", "Vừa", "Thấp"],
       swapCountByWeek: {},
-      goals: [
-        {
-          id: "mt1",
-          code: "MT1",
-          name: "Hoàn thành đề cương Xác suất",
-          budgetMinutes: 450,
-          colorKey: "mt1",
-        },
-        {
-          id: "mt2",
-          code: "MT2",
-          name: "Gửi bản nháp portfolio",
-          budgetMinutes: 300,
-          colorKey: "mt2",
-        },
-        {
-          id: "mt3",
-          code: "MT3",
-          name: "Duy trì luyện IELTS",
-          budgetMinutes: 250,
-          colorKey: "mt3",
-        },
-      ],
-      tasks: [
-        /* T2 - 30/11 (4 việc, 210 phút) */
-        {
-          id: "task-w49-1",
-          name: "Đọc tài liệu Xác suất",
-          group: "Học tập",
-          goalId: "mt1",
-          important: true,
-          urgent: false,
-          importanceLabel: "Cao",
-          minutes: 40,
-          date: "2026-11-30",
-          time: "08:30",
-          done: true,
-          notes: "Đọc chương 1 và 2 giáo trình",
-        },
-        {
-          id: "task-w49-2",
-          name: "Làm bài tập Xác suất",
-          group: "Học tập",
-          goalId: "mt1",
-          important: true,
-          urgent: true,
-          importanceLabel: "Cao",
-          minutes: 35,
-          date: "2026-11-30",
-          time: "10:00",
-          done: true,
-          notes: "",
-        },
-        {
-          id: "task-w49-3",
-          name: "Dọn hộp thư",
-          group: "Cá nhân",
-          goalId: null,
-          important: false,
-          urgent: false,
-          importanceLabel: "Thấp",
-          minutes: 45,
-          date: "2026-11-30",
-          time: "14:00",
-          done: true,
-          notes: "",
-        },
-        {
-          id: "task-w49-4",
-          name: "Luyện IELTS Reading đề 1",
-          group: "Học tập",
-          goalId: "mt3",
-          important: true,
-          urgent: false,
-          importanceLabel: "Cao",
-          minutes: 90,
-          date: "2026-11-30",
-          time: "19:30",
-          done: true,
-          notes: "",
-        },
-
-        /* T3 - 01/12 (4 việc, 245 phút - Quá tải) */
-        {
-          id: "task-w49-5",
-          name: "Viết đề cương chương 2",
-          group: "Học tập",
-          goalId: "mt1",
-          important: true,
-          urgent: true,
-          importanceLabel: "Rất cao",
-          minutes: 25,
-          date: "2026-12-01",
-          time: "08:30",
-          done: true,
-          notes: "",
-        },
-        {
-          id: "task-w49-6",
-          name: "Luyện IELTS Listening đề 2",
-          group: "Học tập",
-          goalId: "mt3",
-          important: true,
-          urgent: false,
-          importanceLabel: "Cao",
-          minutes: 46,
-          date: "2026-12-01",
-          time: "10:00",
-          done: true,
-          notes: "",
-        },
-        {
-          id: "task-w49-7",
-          name: "Trả lời tin nhắn CLB",
-          group: "Cá nhân",
-          goalId: null,
-          important: false,
-          urgent: true,
-          importanceLabel: "Thấp",
-          minutes: 74,
-          date: "2026-12-01",
-          time: "14:30",
-          done: true,
-          notes: "",
-        },
-        {
-          id: "task-w49-8",
-          name: "Thiết kế layout portfolio",
-          group: "Công việc",
-          goalId: "mt2",
-          important: true,
-          urgent: true,
-          importanceLabel: "Cao",
-          minutes: 100,
-          date: "2026-12-01",
-          time: "19:00",
-          done: true,
-          notes: "",
-        },
-
-        /* T4 - 02/12 (5 việc, 180 phút) */
-        {
-          id: "task-w49-9",
-          name: "Chỉnh CV gửi kèm portfolio",
-          group: "Công việc",
-          goalId: null,
-          important: false,
-          urgent: false,
-          importanceLabel: "Vừa",
-          minutes: 38,
-          date: "2026-12-02",
-          time: "09:00",
-          done: true,
-          notes: "",
-        },
-        {
-          id: "task-w49-10",
-          name: "Soạn slide portfolio",
-          group: "Công việc",
-          goalId: "mt2",
-          important: true,
-          urgent: true,
-          importanceLabel: "Cao",
-          minutes: 52,
-          date: "2026-12-02",
-          time: "10:30",
-          done: true,
-          notes: "",
-        },
-        {
-          id: "task-w49-11",
-          name: "Lên lịch ôn tuần sau",
-          group: "Cá nhân",
-          goalId: null,
-          important: false,
-          urgent: false,
-          importanceLabel: "Thấp",
-          minutes: 30,
-          date: "2026-12-02",
-          time: "14:00",
-          done: true,
-          notes: "",
-        },
-        {
-          id: "task-w49-12",
-          name: "Mua văn phòng phẩm",
-          group: "Cá nhân",
-          goalId: null,
-          important: false,
-          urgent: false,
-          importanceLabel: "Thấp",
-          minutes: 35,
-          date: "2026-12-02",
-          time: "16:30",
-          done: false,
-          notes: "",
-        },
-        {
-          id: "task-w49-13",
-          name: "Sắp xếp thư mục bài giảng",
-          group: "Cá nhân",
-          goalId: null,
-          important: false,
-          urgent: false,
-          importanceLabel: "Thấp",
-          minutes: 25,
-          date: "2026-12-02",
-          time: "20:00",
-          done: false,
-          notes: "",
-        },
-
-        /* T5 - 03/12 (4 việc, 257 phút - Quá tải - Hôm nay) */
-        {
-          id: "task-w49-14",
-          name: "Làm đề thử Xác suất số 1",
-          group: "Học tập",
-          goalId: "mt1",
-          important: true,
-          urgent: true,
-          importanceLabel: "Cao",
-          minutes: 145,
-          estimateMinutes: 120,
-          date: "2026-12-03",
-          time: "08:00",
-          done: true,
-          notes: "Làm trọn đề và chấm lại đáp án",
-        },
-        {
-          id: "task-w49-15",
-          name: "Hoàn thiện đề cương",
-          group: "Học tập",
-          goalId: "mt1",
-          important: true,
-          urgent: true,
-          importanceLabel: "Rất cao",
-          minutes: 65,
-          date: "2026-12-03",
-          time: "13:30",
-          done: false,
-          notes: "Rà soát mục lục và tài liệu tham khảo",
-        },
-        {
-          id: "task-w49-16",
-          name: "Gửi nháp portfolio cho bạn góp ý",
-          group: "Công việc",
-          goalId: "mt2",
-          important: true,
-          urgent: false,
-          importanceLabel: "Cao",
-          minutes: 30,
-          date: "2026-12-03",
-          time: "15:30",
-          done: true,
-          notes: "",
-        },
-        {
-          id: "task-w49-17",
-          name: "Ôn từ vựng IELTS",
-          group: "Học tập",
-          goalId: "mt3",
-          important: true,
-          urgent: false,
-          importanceLabel: "Vừa",
-          minutes: 17,
-          date: "2026-12-03",
-          time: "20:30",
-          done: false,
-          notes: "Chủ đề Education & Technology",
-        },
-      ],
-      focusSessions: [
-        {
-          id: "fs-w49-1",
-          taskId: "task-w49-14",
-          taskName: "Làm đề thử Xác suất số 1",
-          goalId: "mt1",
-          targetMinutes: 45,
-          actualMinutes: 45,
-          date: "2026-12-03",
-          leaveCount: 0,
-          achieved: true,
-          completedAt: "2026-12-03T10:30:00",
-        },
-      ],
+      customProjects: [],
+      goals: [],
+      tasks: [],
+      focusSessions: [],
     };
   }
 
   function normalizeState(raw) {
     var state = raw && typeof raw === "object" ? raw : {};
+    var now = new Date();
     if (!Array.isArray(state.goals)) state.goals = [];
     if (!Array.isArray(state.tasks)) state.tasks = [];
     if (!Array.isArray(state.focusSessions)) state.focusSessions = [];
+    if (!Array.isArray(state.customProjects)) state.customProjects = [];
     if (!Array.isArray(state.groups) || !state.groups.length) {
       state.groups = ["Học tập", "Công việc", "Cá nhân"];
     }
     if (!Array.isArray(state.importanceLevels) || !state.importanceLevels.length) {
       state.importanceLevels = ["Cao", "Rất cao", "Vừa", "Thấp"];
     }
-    if (!state.weekCode) state.weekCode = "W49";
-    if (!state.weekStart) state.weekStart = "2026-11-30";
-    if (!state.weekEnd) state.weekEnd = "2026-12-04";
-    if (!state.todayDate) state.todayDate = "2026-12-03";
+    if (!state.weekCode) state.weekCode = getWeekCode(now);
+    if (!state.weekStart) state.weekStart = getMondayString(now);
+    if (!state.weekEnd) state.weekEnd = getFridayString(now);
+    if (!state.todayDate) state.todayDate = formatDateYMD(now);
     if (!state.selectedDate) state.selectedDate = state.todayDate;
     if (!state.swapCountByWeek) state.swapCountByWeek = {};
     return state;
@@ -325,6 +86,17 @@
   function persist(state) {
     localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
     return state;
+  }
+
+  function isLegacySampleState(state) {
+    if (!state || typeof state !== "object") return false;
+    var hasSampleTasks = Array.isArray(state.tasks) && state.tasks.some(function (t) {
+      return t && String(t.id || "").indexOf("task-w49-") === 0;
+    });
+    var hasSampleSessions = Array.isArray(state.focusSessions) && state.focusSessions.some(function (fs) {
+      return fs && String(fs.id || "").indexOf("fs-w49-") === 0;
+    });
+    return hasSampleTasks || hasSampleSessions || state.weekStart === "2026-11-30";
   }
 
   global.RVState = {
@@ -340,9 +112,31 @@
         .replace(/'/g, "&#39;");
     },
 
+    formatDateYMD: formatDateYMD,
+    getMondayString: getMondayString,
+    getWeekCode: getWeekCode,
+
     init: function () {
-      if (!localStorage.getItem(this.key)) {
-        persist(buildSampleW49State());
+      var rawText = localStorage.getItem(this.key);
+      if (!localStorage.getItem(BLANK_MIGRATION_KEY)) {
+        localStorage.setItem(BLANK_MIGRATION_KEY, "1");
+        if (rawText) {
+          try {
+            var parsed = JSON.parse(rawText);
+            if (isLegacySampleState(parsed)) {
+              localStorage.removeItem(ACTIVE_FOCUS_KEY);
+              persist(buildBlankState());
+              return;
+            }
+          } catch (e) {
+            localStorage.removeItem(ACTIVE_FOCUS_KEY);
+            persist(buildBlankState());
+            return;
+          }
+        }
+      }
+      if (!rawText) {
+        persist(buildBlankState());
       }
     },
 
@@ -351,7 +145,7 @@
       try {
         return normalizeState(JSON.parse(localStorage.getItem(this.key)));
       } catch (e) {
-        return persist(buildSampleW49State());
+        return persist(buildBlankState());
       }
     },
 
@@ -430,18 +224,13 @@
     },
 
     resetToBlankWeek: function () {
-      var blank = normalizeState({
-        goals: [],
-        tasks: [],
-        focusSessions: [],
-      });
+      var blank = buildBlankState();
       this.saveActiveFocus(null);
       return persist(blank);
     },
 
     resetToSampleW49: function () {
-      this.saveActiveFocus(null);
-      return persist(buildSampleW49State());
+      return this.resetToBlankWeek();
     },
   };
 

@@ -2,6 +2,7 @@ const projects = [];
 
 function prepareProject(selector, name, tasks) {
     const group = document.querySelector(selector);
+    if (!group) return;
     const groupName = group.querySelector(".group-name");
     const description = group.querySelector(".group-header > span");
     const list = group.querySelector(".task-list");
@@ -29,31 +30,8 @@ function prepareProject(selector, name, tasks) {
     });
 }
 
-prepareProject(".urgent", "Học tập — Project 1", [
-    document.getElementById("probabilityExercise"),
-    document.getElementById("chapterOutline"),
-    document.getElementById("portfolioCV"),
-    document.getElementById("portfolioSlides")
-]);
-
-prepareProject(".planned", "CLB", [
-    document.getElementById("probabilityReading"),
-    document.getElementById("ieltsListening"),
-    document.getElementById("nextWeekPlan"),
-    createTask("Gửi nháp portfolio cho bạn góp ý", "Học tập · 30 phút", "12-03", "len-lich", "MT2", true)
-]);
-
-prepareProject(".delegated", "Cá nhân", [
-    createTask("Dọn hộp thư", "Hành chính · 40 phút", "11-30", "nho-nguoi-khac", "none", true),
-    createTask("Trả lời tin nhắn CLB gấp", "CLB · 55 phút", "12-01", "nho-nguoi-khac", "none", true),
-    document.getElementById("clubMeeting")
-]);
-
-prepareProject(".discarded", "Giải trí", [
-    createTask("Lướt mạng xã hội", "Giải trí · 50 phút", "11-30", "loai-bo", "none", false),
-    createTask("Sắp xếp lại mẫu nhãn trong Notion", "Hành chính · 42 phút", "12-01", "loai-bo", "none", true),
-    createTask("Tìm mẫu icon mới", "Giải trí · 21 phút", "12-02", "loai-bo", "none", true)
-]);
+// Projects will be created dynamically from localStorage or user input
+// For now, we keep the structure ready but empty
 
 function setProjectView(isProjectView) {
     if (document.body.classList.contains("project") === isProjectView) {

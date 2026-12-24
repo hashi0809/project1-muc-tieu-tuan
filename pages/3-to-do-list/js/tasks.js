@@ -183,13 +183,7 @@ for (const option of goalFilter.options) {
 for (const group of taskGroups) {
     const quadrant = group.dataset.quadrant;
     matrixTasks[quadrant] = [];
-    for (const task of group.querySelectorAll(".task-item")) {
-        task.dataset.quadrant = quadrant;
-        matrixTasks[quadrant].push(task);
-        const label = task.querySelector(".task-goal");
-        label.textContent = goalNames[label.dataset.goal];
-        task.querySelector(".task-toggle").addEventListener("click", toggleTask);
-    }
+    // No initial tasks from HTML anymore
 }
 
 document.querySelector(".add-task").addEventListener("click", function () {

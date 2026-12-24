@@ -147,7 +147,7 @@
 
     // Tiêu đề phụ tuần hiện tại
     var subtitleEl = document.getElementById("tk-week-subtitle");
-    subtitleEl.textContent = `${state.weekCode || "W49"} · ${formatShortDate(state.weekStart)} – ${formatFullDate(state.weekEnd)}`;
+    subtitleEl.textContent = `${state.weekCode || ""} · ${formatShortDate(state.weekStart)} – ${formatFullDate(state.weekEnd)}`;
 
     // 4 thẻ KPI
     document.getElementById("tk-important-val").textContent =
@@ -320,7 +320,7 @@
     document.getElementById("tk-list-modal-backdrop").hidden = true;
   }
 
-  // Khởi tạo trang Thống kê tuần: nạp dữ liệu W49 và gắn sự kiện lọc KPI / thêm việc
+  // Khởi tạo trang Thống kê tuần: nạp dữ liệu từ localStorage và gắn sự kiện lọc KPI / thêm việc
   document.addEventListener("DOMContentLoaded", function () {
     S.init();
     if (window.RVSidebar) {

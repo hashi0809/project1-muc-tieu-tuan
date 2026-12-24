@@ -55,11 +55,11 @@
       <header class="header">
         <div>
           <h1 id="pageTitle">Lịch tuần</h1>
-          <p class="subtitle">30/11–04/12/2026 • W49</p>
+          <p class="subtitle"></p>
         </div>
 
         <div class="header-right">
-          <div class="budget">Quỹ thời gian: <strong>còn 352/892 phút</strong></div>
+          <div class="budget" id="lich-budget-hint"></div>
           <div class="controls">
             <div class="week-nav" id="weekNav">
               <button class="btn-week">&lt; Tuần trước</button>
@@ -87,7 +87,7 @@
               </div>
             </div>
 
-            <div class="cal">
+            <div class="cal" id="lich-mini-cal-grid">
               <span class="cname">T2</span>
               <span class="cname">T3</span>
               <span class="cname">T4</span>
@@ -95,163 +95,39 @@
               <span class="cname">T6</span>
               <span class="cname red">T7</span>
               <span class="cname red">CN</span>
-
-              <span class="cday week start">30</span>
-              <span class="cday week">1</span>
-              <span class="cday week">2</span>
-              <span class="cday week today"><span>3</span></span>
-              <span class="cday week">4</span>
-              <span class="cday week">5</span>
-              <span class="cday week end">6</span>
-
-              <span class="cday">7</span><span class="cday">8</span><span class="cday">9</span><span class="cday">10</span><span class="cday">11</span><span class="cday">12</span><span class="cday">13</span>
-              <span class="cday">14</span><span class="cday">15</span><span class="cday">16</span><span class="cday">17</span><span class="cday">18</span><span class="cday">19</span><span class="cday">20</span>
-              <span class="cday">21</span><span class="cday">22</span><span class="cday">23</span><span class="cday">24</span><span class="cday">25</span><span class="cday">26</span><span class="cday">27</span>
-              <span class="cday">28</span><span class="cday">29</span><span class="cday">30</span><span class="cday">31</span><span class="cday muted">1</span><span class="cday muted">2</span><span class="cday muted">3</span>
+              <!-- Rendered by JS -->
             </div>
           </section>
 
           <section class="card upcoming">
             <h2>Sắp tới ▾</h2>
-            <div class="up-list">
-              <div class="up-item">
-                <span class="tag green">MT1</span>
-                <p class="up-title">Nộp đề cương môn học</p>
-                <span class="up-date">Thứ Sáu<br>04/12</span>
-              </div>
-              <div class="up-item">
-                <span class="tag gray">Việc lẻ</span>
-                <p class="up-title">Họp CLB lúc 15:00</p>
-                <span class="up-date">Thứ Sáu<br>04/12</span>
-              </div>
-              <div class="up-item">
-                <span class="tag orange">MT3</span>
-                <p class="up-title">Làm bài kiểm tra IELTS thử</p>
-                <span class="up-date">Thứ Bảy<br>05/12</span>
-              </div>
+            <div class="up-list" id="lich-upcoming-list">
+              <!-- Rendered by JS -->
             </div>
             <p class="note">Bấm vào ngày để xem chi tiết • Bấm vào việc để mở chi tiết</p>
           </section>
         </div>
         <!-- CỘT PHẢI -->
         <div class="right-col">
-          <div class="days-row">
-            <div class="day-box">
-              <div class="day-head">
-                <div class="day-title"><strong>T2</strong><span>30/11</span></div>
-                <p class="meta">4 việc • 210 phút</p>
-              </div>
-              <ul class="tasks">
-                <li>Đọc tài liệu Xác suất</li>
-                <li>Làm bài tập Xác suất</li>
-                <li>Dọn hộp thư</li>
-              </ul>
-              <span class="more">+1 việc nữa</span>
-            </div>
-
-            <div class="day-box">
-              <div class="day-head">
-                <div class="day-title"><strong>T3</strong><span>01/12</span></div>
-                <p class="meta">4 việc • 245 phút • <span class="red">Quá tải</span></p>
-              </div>
-              <ul class="tasks">
-                <li>Viết đề cương chương...</li>
-                <li>Luyện IELTS Listening...</li>
-                <li>Trả lời tin nhắn CLB...</li>
-              </ul>
-              <span class="more">+1 việc nữa</span>
-            </div>
-
-            <div class="day-box">
-              <div class="day-head">
-                <div class="day-title"><strong>T4</strong><span>02/12</span></div>
-                <p class="meta">5 việc • 180 phút</p>
-              </div>
-              <ul class="tasks">
-                <li>Chỉnh CV gửi kèm po...</li>
-                <li>Soạn slide portfolio</li>
-                <li>Lên lịch ôn tuần sau</li>
-              </ul>
-              <span class="more">+2 việc nữa</span>
-            </div>
-
-            <div class="day-box active">
-              <div class="day-head">
-                <div class="day-title"><strong>T5</strong><span>03/12</span></div>
-                <p class="meta">4 việc • 257 phút • <span class="red">Quá tải</span></p>
-              </div>
-              <ul class="tasks">
-                <li>Làm đề thử Xác suất...</li>
-                <li>Hoàn thiện đề cương</li>
-                <li>Gửi nháp portfolio ch...</li>
-              </ul>
-              <span class="more">+1 việc nữa</span>
-            </div>
-
-            <div class="day-box">
-              <div class="day-head">
-                <div class="day-title"><strong>T6</strong><span>04/12</span></div>
-                <p class="meta">0 việc • 0 phút</p>
-              </div>
-              <div class="empty">Chưa có việc</div>
-            </div>
+          <div class="days-row" id="lich-days-row">
+            <!-- Rendered by JS -->
           </div>
 
-          <section class="card detail">
+          <section class="card detail" id="lich-detail-card">
             <div class="detail-top">
-              <span class="badge">Thứ Năm, 03/12</span>
-              <span class="red bold">257 phút • Quá tải</span>
+              <span class="badge" id="lich-detail-date"></span>
+              <span class="red bold" id="lich-detail-overload" hidden></span>
             </div>
 
-            <div class="todo-list">
-              <div class="todo done">
-                <div class="todo-left">
-                  <input type="checkbox" checked>
-                  <div>
-                    <p class="todo-name">Làm đề thử Xác suất số 1</p>
-                    <div class="todo-sub">
-                      <span>145 phút</span>
-                      <span class="tag green">MT1</span>
-                    </div>
-                  </div>
-                </div>
-                <span class="pill green">Đã xong</span>
-              </div>
-
-              <div class="todo">
-                <div class="todo-left">
-                  <input type="checkbox">
-                  <div>
-                    <p class="todo-name">Hoàn thiện đề cương</p>
-                    <div class="todo-sub">
-                      <span>60 phút</span>
-                      <span class="tag green">MT1</span>
-                    </div>
-                  </div>
-                </div>
-                <span class="pill orange">Chưa xong</span>
-              </div>
+            <div class="todo-list" id="lich-todo-list">
+              <!-- Rendered by JS -->
             </div>
 
-            <p class="summary">Đã xong 2/4 việc hôm nay</p>
+            <p class="summary" id="lich-summary" hidden></p>
 
-            <div class="goals">
+            <div class="goals" id="lich-goals-section" hidden>
               <h3>Tiến độ mục tiêu tuần ›</h3>
-              <div class="goal-row">
-                <span class="gname">MT1</span>
-                <div class="bar"><div class="fill green" style="width: 68%;"></div></div>
-                <span class="gstat">310/450 • 68%</span>
-              </div>
-              <div class="goal-row">
-                <span class="gname">MT2</span>
-                <div class="bar"><div class="fill blue" style="width: 61%;"></div></div>
-                <span class="gstat">182/300 • 61%</span>
-              </div>
-              <div class="goal-row">
-                <span class="gname">MT3</span>
-                <div class="bar"><div class="fill orange" style="width: 61%;"></div></div>
-                <span class="gstat">153/250 • 61%</span>
-              </div>
+              <div id="lich-goals-list"></div>
             </div>
 
             <button class="btn-add">+ Thêm việc</button>
@@ -264,7 +140,7 @@
             <img src="../../assets/icon/arrow_right.svg" alt="Ngày trước">
             <span>Ngày trước</span>
           </button>
-          <span class="current-day-text">Thứ Năm, 03/12/2026</span>
+          <span class="current-day-text" id="day-view-current-text">...</span>
           <button class="btn-day-step">
             <span>Ngày sau</span>
             <img src="../../assets/icon/arrow_left.svg" alt="Ngày sau">
@@ -275,86 +151,45 @@
           <!-- CỘT TRÁI: CHI TIẾT NGÀY -->
           <section class="card detail">
             <div class="detail-top">
-              <span class="badge">Thứ Năm, 03/12</span>
-              <span class="red bold">257 phút • Quá tải</span>
+              <span class="badge" id="day-detail-date">...</span>
+              <span class="red bold" id="day-detail-overload" hidden></span>
             </div>
 
             <!-- 4 ô thống kê nhanh -->
-            <div class="stats-row">
+            <div class="stats-row" id="day-stats-row">
               <div class="stat-box">
                 <span class="stat-label">Tổng thời gian</span>
-                <strong class="stat-val">257 phút</strong>
+                <strong class="stat-val" id="day-total-min">0 phút</strong>
               </div>
               <div class="stat-box">
                 <span class="stat-label">Việc trong ngày</span>
                 <div class="stat-inline">
-                  <strong class="stat-val">2/4</strong>
+                  <strong class="stat-val" id="day-done-count">0/0</strong>
                   <span class="stat-sub">đã xong</span>
                 </div>
               </div>
               <div class="stat-box">
                 <span class="stat-label">Gắn mục tiêu</span>
-                <strong class="stat-val">257 phút</strong>
+                <strong class="stat-val" id="day-goal-min">0 phút</strong>
               </div>
-              <div class="stat-box overload">
+              <div class="stat-box overload" id="day-overload-box" hidden>
                 <span class="stat-label red">So với ngưỡng 240 phút</span>
-                <strong class="stat-val red">Quá tải +17</strong>
+                <strong class="stat-val red" id="day-overload-val">Quá tải +0</strong>
               </div>
             </div>
 
-            <p class="estimate-note">Ước lượng ban đầu 220 phút • Thực tế 257 phút</p>
+            <p class="estimate-note" id="day-estimate-note" hidden></p>
 
             <!-- Danh sách việc chi tiết -->
-            <div class="todo-list">
-              <div class="todo done">
-                <div class="todo-left">
-                  <input type="checkbox" checked>
-                  <div>
-                    <p class="todo-name">Làm đề thử Xác suất số 1</p>
-                    <p class="todo-sub">145 phút • MT1 • Học tập • Làm ngay • Ưu tiên Cao • Đã xong</p>
-                  </div>
-                </div>
-              </div>
-
-              <div class="todo">
-                <div class="todo-left">
-                  <input type="checkbox">
-                  <div>
-                    <p class="todo-name">Hoàn thiện đề cương</p>
-                    <p class="todo-sub">60 phút • MT1 • Chưa xong</p>
-                  </div>
-                </div>
-              </div>
-
-              <div class="todo">
-                <div class="todo-left">
-                  <input type="checkbox">
-                  <div>
-                    <p class="todo-name">Gửi nháp portfolio cho bạn góp ý</p>
-                  </div>
-                </div>
-              </div>
+            <div class="todo-list" id="day-todo-list">
+              <!-- Rendered by JS -->
             </div>
 
-            <p class="summary">Đã xong 2/4 việc hôm nay</p>
+            <p class="summary" id="day-summary" hidden></p>
 
-            <div class="goals">
+            <div class="goals" id="day-goals-section" hidden>
               <h3>Tiến độ mục tiêu tuần ›</h3>
-              <div class="goal-row">
-                <span class="gname">MT1</span>
-                <div class="bar"><div class="fill green" style="width: 68%;"></div></div>
-                <span class="gstat">310/450 • 68%</span>
-              </div>
-              <div class="goal-row">
-                <span class="gname">MT2</span>
-                <div class="bar"><div class="fill blue" style="width: 61%;"></div></div>
-                <span class="gstat">182/300 • 61%</span>
-              </div>
-              <div class="goal-row">
-                <span class="gname">MT3</span>
-                <div class="bar"><div class="fill orange" style="width: 61%;"></div></div>
-                <span class="gstat">153/250 • 61%</span>
-              </div>
+              <div id="day-goals-list"></div>
             </div>
 
             <button class="btn-add">+ Thêm việc</button>
@@ -363,20 +198,15 @@
           <!-- CỘT PHẢI: LỊCH THÁNG THU GỌN -->
           <section class="card day-cal-card">
             <div class="card-top">
-              <h2>Tháng 12/2026</h2>
+              <h2 id="month-title">Tháng ...</h2>
               <div class="arrows">
                 <button><img src="../../assets/icon/arrow_left.svg" alt="Trước"></button>
                 <button><img src="../../assets/icon/arrow_right.svg" alt="Sau"></button>
               </div>
             </div>
 
-            <div class="cal">
-              <span class="cname">T2</span><span class="cname">T3</span><span class="cname">T4</span><span class="cname">T5</span><span class="cname">T6</span><span class="cname red">T7</span><span class="cname red">CN</span>
-              <span class="cday week start">30</span><span class="cday week">1</span><span class="cday week">2</span><span class="cday week today"><span>3</span></span><span class="cday week">4</span><span class="cday week">5</span><span class="cday week end">6</span>
-              <span class="cday">7</span><span class="cday">8</span><span class="cday">9</span><span class="cday">10</span><span class="cday">11</span><span class="cday">12</span><span class="cday">13</span>
-              <span class="cday">14</span><span class="cday">15</span><span class="cday">16</span><span class="cday">17</span><span class="cday">18</span><span class="cday">19</span><span class="cday">20</span>
-              <span class="cday">21</span><span class="cday">22</span><span class="cday">23</span><span class="cday">24</span><span class="cday">25</span><span class="cday">26</span><span class="cday">27</span>
-              <span class="cday">28</span><span class="cday">29</span><span class="cday">30</span><span class="cday">31</span><span class="cday muted">1</span><span class="cday muted">2</span><span class="cday muted">3</span>
+            <div class="cal" id="mini-calendar">
+              <!-- Rendered by JS -->
             </div>
           </section>
         </div>

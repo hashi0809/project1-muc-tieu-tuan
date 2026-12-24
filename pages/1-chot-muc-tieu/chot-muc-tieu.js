@@ -243,4 +243,3 @@
     }
   });
 })();
-console.log("js nhan roi");
