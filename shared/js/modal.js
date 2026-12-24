@@ -38,6 +38,9 @@ function todayStr() {
 }
 
 function saveState(state) {
+  if (S && typeof S.save === "function") {
+    return S.save(state);
+  }
   var key = S.key;
   if (!key) {
     key = "ro-viec-state-v1";
@@ -632,8 +635,12 @@ function populateDropdowns(state) {
   var optionsHtml = "";
   for (var i = 0; i < activeGoals.length; i++) {
     var goal = activeGoals[i];
+    var goalLabel = String(goal.name || "");
+    if (goal.code) {
+      goalLabel = goal.code + " — " + goalLabel;
+    }
     optionsHtml = optionsHtml + '<option value="' + escapeHtml(goal.id) + '">';
-    optionsHtml = optionsHtml + escapeHtml(goal.code + " — " + goal.name);
+    optionsHtml = optionsHtml + escapeHtml(goalLabel);
     optionsHtml = optionsHtml + "</option>";
   }
   optionsHtml = optionsHtml + '<option value="">Không gắn mục tiêu (Việc lẻ)</option>';
@@ -824,7 +831,7 @@ function openTaskModal(options) {
   if (!options) {
     options = {};
   }
-  if (options.task) {
+  if (options.task && options.task.id) {
     currentFormMode = "edit";
     currentEditTaskId = options.task.id;
   } else {
@@ -856,7 +863,7 @@ function openTaskModal(options) {
   document.getElementById("rv-input-group").value = groupValue;
 
   var defaultGoalId = "";
-  if (options.task) {
+  if (options.task && options.task.id) {
     defaultGoalId = options.task.goalId || "";
   } else if (draft && draft.goalId !== undefined) {
     defaultGoalId = draft.goalId;
@@ -935,7 +942,12 @@ function openTaskDetailModal(taskId) {
   var goal = S.getGoalById(state, task.goalId);
   var goalText = "Không gắn mục tiêu (Việc lẻ)";
   if (goal) {
-    goalText = goal.code + " — " + goal.name;
+    var goalName = String(goal.name || "");
+    if (goal.code) {
+      goalText = goal.code + " — " + goalName;
+    } else {
+      goalText = goalName || "Mục tiêu";
+    }
   }
   var quadrantLabel = S.getQuadrantLabel(S.getQuadrant(task));
   var timeLabel = task.minutes + " phút";
