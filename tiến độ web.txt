@@ -1,0 +1,60 @@
+tiến độ web
+
+-Từng thành viên thực hiện phần việc được phân công
+
+Nhiệm vụ:
+ 
+  Toàn ( trang lịch và trang sidebar )
+  Hoàng( trang to-do list )
+  Phúc ( trang mục tiêu và modal thêm việc )
+  Quân ( trang focus time và thống kê )
+
+tiến độ
+
+  Toàn 
+[Hoàn thành]: trang lịch (chủ), lịch ngày
+[NO]: lịch tháng, sidebar
+
+  Hoàng
+[No]: to-do list
+
+  Phúc
+[Hoàn thành]: Trang mục tiêu và modal thêm việc
+        (cs chức năng)
+
+  Quân
+[Hoàn thành]: trang focus time and thống kê 
+	      (cs chức năng)
+
+
+- Push code lên git 
+
+ + Nhánh Phuc: Mục tiêu + popup Lịch, mới nhất tối 19/12.
+ + Nhánh Toan: Lịch demo 1 từ 18/12, chưa sửa thêm.
+ + Nhánh Quan: hôm nay 20/12 đẩy Thống kê, mở PR #1 Focus + Thống kê vô main, đang chờ duyệt.
+ + Nhánh Hoang: hôm nay đẩy To-do header với task items.
+
+
+Các chức năng hiện tại:
+
+
+1. thanh menu liên kết đc 4 trang
+   (lịch, focus time, thống kê, mục tiêu)
+
+2. Có thêm việc (Tên việc, Nhóm việc, Mục tiêu,Quan trọng, Gấp?, Mức quan trọng, Ngày và giờ làm và ghi chú )
+ 
+3. Trang lịch có chuyển qua lịch ngày
+
+4. trang tập trung thời gian cs thể nhập thời gian và điếm thời gian tập trung công việc
+
+5. trang thống kê cs thể coi việc mik đã hoàn thành và tiến độ công 
+
+6. trang mục tiêu nhập 3 mục tiêu trong tuần 
+
+
+
+Chx hoàn thành
+
+- thiếu Lịch tháng tại trang tháng ( chx js )
+- Chx hoàn thành trang to-do list
+- Thiếu các dòng thông báo 

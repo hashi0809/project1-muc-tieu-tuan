@@ -1,0 +1,109 @@
+/* SIDEBAR */
+.sidebar.rv-sidebar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  bottom: 0;
+  width: var(--rv-sidebar-width);
+  background: var(--rv-teal);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 20px 14px;
+  gap: 28px;
+  overflow: hidden;
+  transition:
+    width 0.22s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.22s ease;
+  z-index: 100;
+}
+
+.sidebar.rv-sidebar:hover,
+.sidebar.rv-sidebar:focus-within {
+  width: var(--rv-sidebar-expanded);
+  box-shadow: 6px 0 24px rgba(10, 79, 71, 0.22);
+}
+
+.logo-row {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding-left: 5px; /* (76 - 28 padding - 38 logo) / 2 = 5px -> Căn giữa tuyệt đối */
+  width: 100%;
+}
+
+.logo {
+  width: 38px;
+  height: 38px;
+  background: var(--rv-card);
+  color: var(--rv-teal);
+  font-weight: 800;
+  font-size: 18px;
+  border-radius: var(--rv-radius-btn);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.logo-text {
+  color: var(--rv-card);
+  font-weight: 700;
+  font-size: 17px;
+  white-space: nowrap;
+}
+
+.nav {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  width: 100%;
+}
+
+.nav-btn {
+  width: 100%;
+  height: 44px;
+  padding: 0 14px; /* (76 - 28 padding - 20 icon) / 2 = 14px -> Căn giữa tuyệt đối */
+  border: none;
+  background: transparent;
+  border-radius: var(--rv-radius-pill);
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 18px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.nav-btn.active {
+  background: rgba(255, 255, 255, 0.2);
+}
+
+.nav-btn img {
+  width: 20px;
+  height: 20px;
+  object-fit: contain;
+  display: block;
+  flex-shrink: 0;
+  filter: brightness(0) invert(1);
+}
+
+.sidebar.rv-sidebar .rv-nav-label {
+  color: var(--rv-card);
+  font-size: 14px;
+  font-weight: 600;
+  opacity: 0;
+  transition: opacity 0.16s ease;
+}
+
+.sidebar.rv-sidebar:hover .rv-nav-label,
+.sidebar.rv-sidebar:focus-within .rv-nav-label {
+  opacity: 1;
+}
+.main {
+  flex: 1;
+  margin-left: var(--rv-sidebar-width);
+  padding: 24px 32px 36px;
+  display: flex;
+  flex-direction: column;
+}

@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Focus time - Rõ Việc</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="../../shared/tokens.css" />
+    <link rel="stylesheet" href="../../shared/common.css" />
+    <link rel="stylesheet" href="../../shared/sidebar.css" />
+    <link rel="stylesheet" href="../../shared/modal-them-viec/style.css" />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="rv-app">
+      <aside class="sidebar rv-sidebar" aria-label="Điều hướng chính">
+        <div class="logo-row">
+          <div class="logo">R</div>
+          <span class="logo-text rv-nav-label">Rõ Việc</span>
+        </div>
+        <nav class="nav">
+          <button type="button" class="nav-btn" data-nav="lich">
+            <img src="../../assets/svg/calendar.svg" alt="" />
+            <span class="rv-nav-label">Lịch</span>
+          </button>
+          <button type="button" class="nav-btn" data-nav="to-do-list">
+            <img src="../../assets/svg/layout-grid.svg" alt="" />
+            <span class="rv-nav-label">To-do list</span>
+          </button>
+          <button
+            type="button"
+            class="nav-btn active"
+            data-nav="focus-time"
+            aria-current="page"
+          >
+            <img src="../../assets/svg/target.svg" alt="" />
+            <span class="rv-nav-label">Focus time</span>
+          </button>
+          <button type="button" class="nav-btn" data-nav="thong-ke">
+            <img src="../../assets/svg/chart-column.svg" alt="" />
+            <span class="rv-nav-label">Thống kê</span>
+          </button>
+          <button type="button" class="nav-btn" data-nav="chot-muc-tieu">
+            <img src="../../assets/svg/flag.svg" alt="" />
+            <span class="rv-nav-label">Mục tiêu</span>
+          </button>
+        </nav>
+      </aside>
+
+      <main class="main ft-main">
+        <header class="ft-header">
+          <div>
+            <h1 class="rv-page-title">Focus time</h1>
+            <p class="rv-page-subtitle">
+              Chỉ đếm giờ tập trung, không ràng buộc
+            </p>
+          </div>
+        </header>
+
+  
+        <section
+          class="ft-card ft-timer-card"
+          id="ft-timer-card"
+          aria-label="Khung tập trung"
+        >
+  
+          <div class="ft-timer-state" id="ft-idle-view">
+            <h2 class="ft-timer-heading">Khung tập trung</h2>
+            <p class="ft-timer-sub">
+              Nhập số phút tuỳ chỉnh rồi bắt đầu. Không cần chọn việc.
+            </p>
+
+            <form class="ft-timer-form" id="ft-timer-form" novalidate>
+              <div class="ft-duration-box">
+                <input
+                  id="ft-duration-input"
+                  class="ft-duration-input"
+                  type="number"
+                  min="1"
+                  max="240"
+                  step="1"
+                  value="25"
+                  list="ft-duration-presets"
+                  inputmode="numeric"
+                  aria-label="Số phút tập trung"
+                />
+                <span class="ft-duration-hint" aria-hidden="true">
+                  (nhập phút)
+                </span>
+                <datalist id="ft-duration-presets">
+                  <option value="15"></option>
+                  <option value="25"></option>
+                  <option value="30"></option>
+                  <option value="45"></option>
+                  <option value="60"></option>
+                  <option value="90"></option>
+                </datalist>
+              </div>
+              <p
+                class="ft-input-error"
+                id="ft-duration-error"
+                role="alert"
+                hidden
+              ></p>
+              <button
+                type="submit"
+                class="rv-btn-primary ft-btn-start"
+                id="ft-start-btn"
+              >
+                Bắt đầu
+              </button>
+            </form>
+          </div>
+
+  
+          <div class="ft-timer-state" id="ft-running-view" hidden>
+            <h2 class="ft-running-label">Đang tập trung</h2>
+            <div
+              class="ft-clock"
+              id="ft-clock"
+              role="timer"
+              aria-live="off"
+              aria-atomic="true"
+            >
+              00:00
+            </div>
+            <p
+              class="ft-running-progress"
+              id="ft-running-progress"
+              aria-live="polite"
+            >
+              Đã tập trung 0/25 phút
+            </p>
+            <button
+              type="button"
+              class="rv-btn-danger ft-btn-stop"
+              id="ft-stop-btn"
+            >
+              Kết thúc phiên
+            </button>
+          </div>
+        </section>
+
+   
+        <section class="ft-bottom-grid" aria-label="Việc hôm nay và phiên đã làm">
+          <div class="ft-card ft-panel">
+            <div class="ft-panel-head">
+              <a
+                href="../2-lich/index.html"
+                class="ft-panel-title-link"
+                aria-label="Xem tất cả việc hôm nay trên trang Lịch"
+              >
+                <h2>Việc hôm nay</h2>
+                <span class="ft-chevron" aria-hidden="true">›</span>
+              </a>
+            </div>
+            <div class="ft-task-list" id="ft-today-list"></div>
+          </div>
+
+          <div class="ft-card ft-panel">
+            <div class="ft-panel-head">
+              <h2 class="ft-panel-title">Phiên đã làm</h2>
+            </div>
+            <div class="ft-session-list" id="ft-sessions-list"></div>
+          </div>
+        </section>
+
+        <button type="button" class="rv-fab-add" id="ft-btn-add">
+          + Thêm việc
+        </button>
+      </main>
+    </div>
+
+    <script src="../../shared/state.js"></script>
+    <script src="../../shared/sidebar.js"></script>
+    <script src="../../shared/modal-them-viec/script.js"></script>
+    <script src="focus-time.js"></script>
+  </body>
+</html>

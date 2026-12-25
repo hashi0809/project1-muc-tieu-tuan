@@ -1,0 +1,59 @@
+:root {
+  color-scheme: light;
+
+
+  --rv-teal: #0D655B;
+  --rv-teal-dark: #0A4F47;
+  --rv-teal-hover: #0B5950;
+  --rv-teal-active-pill: #1B8573;
+  --rv-bg: #F5F7F4;
+  --rv-card: #FFFFFF;
+  --rv-card-muted: #FBFCFB;
+
+ 
+  --rv-text: #17352F;
+  --rv-muted: #5E736C;
+  --rv-muted-light: #93A89E;
+  --rv-border: #93A89E;
+  --rv-border-soft: #C9D6CE;
+  --rv-divider: #E3EAE5;
+
+
+  --rv-tint: #E3F0ED;
+  --rv-tint-strong: #D3E8E1;
+
+ 
+  --rv-danger: #D64545;
+  --rv-danger-bg: #FDECEC;
+  --rv-danger-border: #F0B9B9;
+  --rv-blue: #2563EB;
+  --rv-orange: #D97706;
+  --rv-orange-bg: #FBEEDD;
+  --rv-gray-chip: #93A89E;
+
+
+  --rv-q1-bg: #FDECEC;
+  --rv-q2-bg: #E3F0ED;
+  --rv-q3-bg: #FBF0DC;
+  --rv-q4-bg: #EEF1EF;
+
+
+  --rv-font: 'Be Vietnam Pro', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --rv-radius-panel: 14px;
+  --rv-radius-card: 16px;
+  --rv-radius-modal: 18px;
+  --rv-radius-btn: 10px;
+  --rv-radius-btn-lg: 12px;
+  --rv-radius-pill: 999px;
+
+ 
+  --rv-shadow-card: 0 2px 8px rgba(13, 31, 26, 0.06);
+  --rv-shadow-fab: 0 6px 16px rgba(5, 64, 51, 0.35);
+  --rv-shadow-modal: 0 12px 32px rgba(0, 0, 0, 0.28);
+
+
+  --rv-sidebar-width: 76px;
+  --rv-sidebar-expanded: 240px;
+  --rv-btn-primary-h: 40px;
+  --rv-btn-secondary-h: 38px;
+}
