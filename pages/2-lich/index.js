@@ -1,36 +1,32 @@
-var btnDay = document.getElementById("btnDay");
-var btnWeek = document.getElementById("btnWeek");
-var weekView = document.getElementById("weekView");
-var dayView = document.getElementById("dayView");
-var weekNav = document.getElementById("weekNav");
-var pageTitle = document.getElementById("pageTitle");
+const btnDay = document.getElementById("btnDay");
+const btnWeek = document.getElementById("btnWeek");
+const weekView = document.getElementById("weekView");
+const dayView = document.getElementById("dayView");
+const weekNav = document.getElementById("weekNav");
+const pageTitle = document.getElementById("pageTitle");
 
-function showDayView() {
+
+btnDay.addEventListener("click", () => {
   btnDay.classList.add("active");
   btnWeek.classList.remove("active");
+
   weekView.hidden = true;
   weekNav.hidden = true;
   dayView.hidden = false;
   pageTitle.textContent = "Lịch ngày";
-}
+});
 
-function showWeekView() {
+
+btnWeek.addEventListener("click", () => {
   btnWeek.classList.add("active");
   btnDay.classList.remove("active");
+
   dayView.hidden = true;
   weekView.hidden = false;
   weekNav.hidden = false;
   pageTitle.textContent = "Lịch tuần";
-}
-
-function openAddTaskPopup() {
-  window.RVModals.openTaskModal();
-}
-
-btnDay.addEventListener("click", showDayView);
-btnWeek.addEventListener("click", showWeekView);
-
-var addButtons = document.querySelectorAll(".btn-add");
-for (var i = 0; i < addButtons.length; i++) {
-  addButtons[i].addEventListener("click", openAddTaskPopup);
-}
+});
+document.addEventListener("DOMContentLoaded", () => {
+  if (window.RVState) window.RVState.init();
+  if (window.RVSidebar) window.RVSidebar.render("lich");
+});

@@ -1,439 +1,136 @@
 <!DOCTYPE html>
 <html lang="vi">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>To-do list | Rõ Việc</title>
-    <link rel="icon" href="../../assets/images/logo-r.svg">
-    <link rel="stylesheet" href="../../shared/tokens.css">
-    <link rel="stylesheet" href="../../shared/common.css">
-    <link rel="stylesheet" href="../../shared/sidebar.css">
-    <link rel="stylesheet" href="style.css">
-    <script src="../../shared/state.js" defer></script>
-    <script src="../../shared/sidebar.js" defer></script>
-    <script src="js/tasks.js" defer></script>
-    <script src="js/projects.js" defer></script>
-    <script src="js/view.js" defer></script>
-    <script src="js/state-sync.js" defer></script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>To-do list - Rõ Việc</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../shared/css/tokens.css">
+  <link rel="stylesheet" href="../../shared/css/common.css">
+  <link rel="stylesheet" href="../../shared/css/sidebar.css">
+  <link rel="stylesheet" href="../../shared/css/modal.css">
+  <link rel="stylesheet" href="style.css">
 </head>
-<body class="rv-app">
+<body>
+  <div class="rv-app">
     <aside class="sidebar rv-sidebar">
-        <div class="logo-row">
-            <div class="logo">R</div>
-            <span class="logo-text rv-nav-label">Rõ Việc</span>
-        </div>
-
-        <nav class="nav" aria-label="Điều hướng chính">
-            <button type="button" class="nav-btn" data-nav="lich">
-                <img src="../../assets/svg/calendar.svg" alt="">
-                <span class="rv-nav-label">Lịch</span>
-            </button>
-            <button type="button" class="nav-btn active" data-nav="to-do-list" aria-current="page">
-                <img src="../../assets/svg/layout-grid.svg" alt="">
-                <span class="rv-nav-label">To-do list</span>
-            </button>
-            <button type="button" class="nav-btn" data-nav="focus-time">
-                <img src="../../assets/svg/target.svg" alt="">
-                <span class="rv-nav-label">Focus time</span>
-            </button>
-            <button type="button" class="nav-btn" data-nav="thong-ke">
-                <img src="../../assets/svg/chart-column.svg" alt="">
-                <span class="rv-nav-label">Thống kê</span>
-            </button>
-            <button type="button" class="nav-btn" data-nav="chot-muc-tieu">
-                <img src="../../assets/svg/flag.svg" alt="">
-                <span class="rv-nav-label">Mục tiêu</span>
-            </button>
-        </nav>
+      <div class="logo-row">
+        <div class="logo">R</div>
+        <span class="logo-text rv-nav-label">Rõ Việc</span>
+      </div>
+      <nav class="nav">
+        <a class="nav-btn" href="../2-lich/index.html" data-nav="lich">
+          <img src="../../assets/icon/calender.svg" alt="Lịch">
+          <span class="rv-nav-label">Lịch</span>
+        </a>
+        <a class="nav-btn active" href="../3-to-do-list/index.html" data-nav="to-do-list" aria-current="page">
+          <img src="../../assets/icon/layout.svg" alt="To-do list">
+          <span class="rv-nav-label">To-do list</span>
+        </a>
+        <a class="nav-btn" href="../4-focus-time/index.html" data-nav="focus-time">
+          <img src="../../assets/icon/target.svg" alt="Focus time">
+          <span class="rv-nav-label">Focus time</span>
+        </a>
+        <a class="nav-btn" href="../5-thong-ke/index.html" data-nav="thong-ke">
+          <img src="../../assets/icon/chart.svg" alt="Thống kê">
+          <span class="rv-nav-label">Thống kê</span>
+        </a>
+        <a class="nav-btn" href="../1-chot-muc-tieu/index.html" data-nav="chot-muc-tieu">
+          <img src="../../assets/icon/flat.svg" alt="Mục tiêu">
+          <span class="rv-nav-label">Mục tiêu</span>
+        </a>
+      </nav>
     </aside>
 
-    <main>
-        <header class="task-header">
-            <div class="header-row">
-                <div class="week-info">
-                    <h1>To-do list</h1>
-                    <p>Tuần W49 · bấm vòng tròn để đánh dấu đã xong hoặc chưa xong</p>
-                </div>
-
-                <div class="view-tools">
-                    <input type="search" id="search" placeholder="Tìm kiếm" aria-label="Tìm kiếm công việc">
-
-                    <div class="view-switch" role="group" aria-label="Chế độ hiển thị">
-                        <button type="button" id="list" aria-label="Danh sách" aria-pressed="true"></button>
-                        <button type="button" id="grid" aria-label="Lưới" aria-pressed="false"></button>
-                    </div>
-                </div>
-            </div>
-
-            <div class="toolbar">
-                <button type="button" id="newGroup" title="Xem danh sách mẫu">+ Tạo danh sách mới</button>
-
-                <div class="filters">
-                    <label class="filter">
-                        <select id="quadrantFilter" name="quadrant" autocomplete="off" aria-label="Phân loại">
-                            <option value="" selected>Phân loại · Tất cả</option>
-                            <option value="lam-ngay">Làm ngay</option>
-                            <option value="len-lich">Lên lịch</option>
-                            <option value="nho-nguoi-khac">Nhờ người khác</option>
-                            <option value="loai-bo">Loại bỏ</option>
-                        </select>
-                    </label>
-
-                    <label class="filter">
-                        <select id="statusFilter" autocomplete="off" aria-label="Trạng thái">
-                            <option value="" selected>Trạng thái · Tất cả</option>
-                            <option value="done">Đã xong</option>
-                            <option value="pending">Chưa xong</option>
-                        </select>
-                    </label>
-
-                    <label class="filter">
-                        <select id="goalFilter" autocomplete="off" aria-label="Mục tiêu">
-                            <option value="" selected>Mục tiêu · Tất cả</option>
-                            <option value="MT1">Mục tiêu 1</option>
-                            <option value="MT2">Mục tiêu 2</option>
-                            <option value="MT3">Mục tiêu 3</option>
-                            <option value="none">Không thuộc mục tiêu</option>
-                        </select>
-                    </label>
-                </div>
-            </div>
-        </header>
-
-        <div id="taskNotice" role="status" hidden>
-            Đã thêm việc. Công việc mới không khớp với bộ lọc hiện tại.
-            <button type="button" id="showAddedTask">Xóa bộ lọc để xem</button>
+    <main class="rv-main todo-page">
+      <header class="todo-head">
+        <div class="todo-heading">
+          <h1 class="todo-title">To-do list</h1>
+          <p class="todo-sub">Tìm, lọc và tạo danh sách mới</p>
         </div>
+        <div class="todo-toolbar">
+          <input
+            class="rv-input todo-search"
+            id="todo-search"
+            type="search"
+            placeholder="Tìm kiếm việc..."
+            aria-label="Tìm kiếm việc"
+          >
+          <div class="todo-view-switch" role="group" aria-label="Chuyển kiểu xem">
+            <button
+              type="button"
+              class="todo-view-btn is-active"
+              id="todo-view-list"
+              aria-pressed="true"
+            >Danh sách</button>
+            <button
+              type="button"
+              class="todo-view-btn"
+              id="todo-view-grid"
+              aria-pressed="false"
+            >2x2</button>
+          </div>
+        </div>
+      </header>
 
-        <section class="task-group urgent" aria-labelledby="urgent" data-quadrant="lam-ngay">
-            <header class="group-header">
-                <h2 id="urgent"><span class="group-name">Làm ngay</span> (<span class="task-count">6</span>)</h2>
-                <span>Quan trọng · Gấp</span>
-            </header>
+      <section class="todo-filters" aria-label="Bộ lọc công việc">
+        <div class="todo-filter-group">
+          <label class="todo-filter-label" for="todo-filter-quadrant">Phân loại</label>
+          <select class="rv-select todo-select" id="todo-filter-quadrant">
+            <option value="all">Tất cả</option>
+            <option value="lam-ngay">Làm ngay</option>
+            <option value="len-lich">Lên lịch</option>
+            <option value="nho-nguoi-khac">Nhờ người khác</option>
+            <option value="loai-bo">Loại bỏ</option>
+          </select>
+        </div>
+        <div class="todo-filter-group">
+          <label class="todo-filter-label" for="todo-filter-status">Trạng thái</label>
+          <select class="rv-select todo-select" id="todo-filter-status">
+            <option value="all">Tất cả</option>
+            <option value="open">Chưa xong</option>
+            <option value="done">Đã xong</option>
+          </select>
+        </div>
+        <div class="todo-filter-group">
+          <label class="todo-filter-label" for="todo-filter-goal">Mục tiêu</label>
+          <select class="rv-select todo-select" id="todo-filter-goal">
+            <option value="all">Tất cả</option>
+          </select>
+        </div>
+        <button type="button" class="todo-reset-btn" id="todo-reset-filters">Xóa bộ lọc</button>
+      </section>
 
-            <ul class="task-list">
-                <li id="probabilityExercise" class="task-item completed">
-                    <button type="button" class="task-toggle" aria-label="Hoàn thành: Làm bài tập Xác suất" aria-pressed="true">
-                        <img class="task-icon" src="../../assets/icons/task-completed.svg" alt="">
-                    </button>
-                    <div class="task-info">
-                        <h3 class="task-title">Làm bài tập Xác suất</h3>
-                        <div class="task-meta">
-                            <span class="task-goal" data-goal="MT1">Mục tiêu 1</span>
-                            <span>Học tập · 75 phút</span>
-                        </div>
-                    </div>
-                    <div class="task-status">
-                        <time datetime="11-30">30/11</time>
-                        <strong>Đã xong</strong>
-                    </div>
-                </li>
+      <section class="todo-card todo-create" aria-labelledby="todo-create-title">
+        <div class="todo-create-head">
+          <h2 class="todo-section-title" id="todo-create-title">Danh sách tự tạo</h2>
+          <div class="todo-create-row">
+            <input
+              class="rv-input todo-new-list-input"
+              id="todo-new-list"
+              type="text"
+              maxlength="60"
+              placeholder="Tên danh sách mới"
+              aria-label="Tên danh sách mới"
+            >
+            <button type="button" class="rv-btn-primary todo-create-btn" id="todo-create-list">+ Tạo danh sách mới</button>
+          </div>
+        </div>
+        <p class="todo-error" id="todo-list-error" role="alert" hidden></p>
+        <div class="todo-lists" id="todo-lists"></div>
+      </section>
 
-                <li id="chapterOutline" class="task-item completed">
-                    <button type="button" class="task-toggle" aria-label="Hoàn thành: Viết đề cương chương 2" aria-pressed="true">
-                        <img class="task-icon" src="../../assets/icons/task-completed.svg" alt="">
-                    </button>
-                    <div class="task-info">
-                        <h3 class="task-title">Viết đề cương chương 2</h3>
-                        <div class="task-meta">
-                            <span class="task-goal" data-goal="MT1">Mục tiêu 1</span>
-                            <span>Học tập · 118 phút</span>
-                        </div>
-                    </div>
-                    <div class="task-status">
-                        <time datetime="12-01">01/12</time>
-                        <strong>Đã xong</strong>
-                    </div>
-                </li>
+      <section class="todo-board todo-list-view" id="todo-board" aria-label="Bảng công việc theo 4 nhóm"></section>
 
-                <li id="portfolioCV" class="task-item completed">
-                    <button type="button" class="task-toggle" aria-label="Hoàn thành: Chỉnh CV gửi kèm portfolio" aria-pressed="true">
-                        <img class="task-icon" src="../../assets/icons/task-completed.svg" alt="">
-                    </button>
-                    <div class="task-info">
-                        <h3 class="task-title">Chỉnh CV gửi kèm portfolio</h3>
-                        <div class="task-meta">
-                            <span class="task-goal" data-goal="MT2">Mục tiêu 2</span>
-                            <span>Học tập · 60 phút</span>
-                        </div>
-                    </div>
-                    <div class="task-status">
-                        <time datetime="12-02">02/12</time>
-                        <strong>Đã xong</strong>
-                    </div>
-                </li>
-
-                <li id="portfolioSlides" class="task-item completed">
-                    <button type="button" class="task-toggle" aria-label="Hoàn thành: Soạn slide portfolio" aria-pressed="true">
-                        <img class="task-icon" src="../../assets/icons/task-completed.svg" alt="">
-                    </button>
-                    <div class="task-info">
-                        <h3 class="task-title">Soạn slide portfolio</h3>
-                        <div class="task-meta">
-                            <span class="task-goal" data-goal="MT2">Mục tiêu 2</span>
-                            <span>Học tập · 45 phút</span>
-                        </div>
-                    </div>
-                    <div class="task-status">
-                        <time datetime="12-02">02/12</time>
-                        <strong>Đã xong</strong>
-                    </div>
-                </li>
-
-                <li class="task-item completed">
-                    <button type="button" class="task-toggle" aria-label="Hoàn thành: Làm đề thử Xác suất số 1" aria-pressed="true">
-                        <img class="task-icon" src="../../assets/icons/task-completed.svg" alt="">
-                    </button>
-                    <div class="task-info">
-                        <h3 class="task-title">Làm đề thử Xác suất số 1</h3>
-                        <div class="task-meta">
-                            <span class="task-goal" data-goal="MT1">Mục tiêu 1</span>
-                            <span>Học tập · 145 phút</span>
-                        </div>
-                    </div>
-                    <div class="task-status">
-                        <time datetime="12-03">03/12</time>
-                        <strong>Đã xong</strong>
-                    </div>
-                </li>
-
-                <li class="task-item">
-                    <button type="button" class="task-toggle" aria-label="Hoàn thành: Hoàn thiện đề cương" aria-pressed="false">
-                        <img class="task-icon" src="../../assets/icons/task-pending.svg" alt="">
-                    </button>
-                    <div class="task-info">
-                        <h3 class="task-title">Hoàn thiện đề cương</h3>
-                        <div class="task-meta">
-                            <span class="task-goal" data-goal="MT1">Mục tiêu 1</span>
-                            <span>Học tập · 65 phút</span>
-                        </div>
-                    </div>
-                    <div class="task-status">
-                        <time datetime="12-03">03/12</time>
-                        <strong>Chưa xong</strong>
-                    </div>
-                </li>
-            </ul>
-        </section>
-
-        <section class="task-group planned" aria-labelledby="planned" data-quadrant="len-lich">
-            <header class="group-header">
-                <h2 id="planned"><span class="group-name">Lên lịch</span> (<span class="task-count">5</span>)</h2>
-                <span>Quan trọng · Chưa gấp</span>
-            </header>
-
-            <ul class="task-list">
-                <li id="probabilityReading" class="task-item completed">
-                    <button type="button" class="task-toggle" aria-label="Hoàn thành: Đọc tài liệu Xác suất" aria-pressed="true">
-                        <img class="task-icon" src="../../assets/icons/task-completed.svg" alt="">
-                    </button>
-                    <div class="task-info">
-                        <h3 class="task-title">Đọc tài liệu Xác suất</h3>
-                        <div class="task-meta">
-                            <span class="task-goal" data-goal="MT1">Mục tiêu 1</span>
-                            <span>Học tập · 45 phút</span>
-                        </div>
-                    </div>
-                    <div class="task-status">
-                        <time datetime="11-30">30/11</time>
-                        <strong>Đã xong</strong>
-                    </div>
-                </li>
-
-                <li id="ieltsListening" class="task-item completed">
-                    <button type="button" class="task-toggle" aria-label="Hoàn thành: Luyện IELTS Listening 30p" aria-pressed="true">
-                        <img class="task-icon" src="../../assets/icons/task-completed.svg" alt="">
-                    </button>
-                    <div class="task-info">
-                        <h3 class="task-title">Luyện IELTS Listening 30p</h3>
-                        <div class="task-meta">
-                            <span class="task-goal" data-goal="MT3">Mục tiêu 3</span>
-                            <span>Học tập · 30 phút</span>
-                        </div>
-                    </div>
-                    <div class="task-status">
-                        <time datetime="12-01">01/12</time>
-                        <strong>Đã xong</strong>
-                    </div>
-                </li>
-
-                <li id="nextWeekPlan" class="task-item completed">
-                    <button type="button" class="task-toggle" aria-label="Hoàn thành: Lên lịch ôn tuần sau" aria-pressed="true">
-                        <img class="task-icon" src="../../assets/icons/task-completed.svg" alt="">
-                    </button>
-                    <div class="task-info">
-                        <h3 class="task-title">Lên lịch ôn tuần sau</h3>
-                        <div class="task-meta">
-                            <span class="task-goal" data-goal="none">Không thuộc mục tiêu</span>
-                            <span>Cá nhân · 15 phút</span>
-                        </div>
-                    </div>
-                    <div class="task-status">
-                        <time datetime="12-02">02/12</time>
-                        <strong>Đã xong</strong>
-                    </div>
-                </li>
-
-                <li class="task-item">
-                    <button type="button" class="task-toggle" aria-label="Hoàn thành: Ôn từ vựng tiếng Anh" aria-pressed="false">
-                        <img class="task-icon" src="../../assets/icons/task-pending.svg" alt="">
-                    </button>
-                    <div class="task-info">
-                        <h3 class="task-title">Ôn từ vựng tiếng Anh</h3>
-                        <div class="task-meta">
-                            <span class="task-goal" data-goal="MT3">Mục tiêu 3</span>
-                            <span>Học tập · 30 phút</span>
-                        </div>
-                    </div>
-                    <div class="task-status">
-                        <time datetime="12-03">03/12</time>
-                        <strong>Chưa xong</strong>
-                    </div>
-                </li>
-
-                <li class="task-item">
-                    <button type="button" class="task-toggle" aria-label="Hoàn thành: Đọc tài liệu môn Lập trình" aria-pressed="false">
-                        <img class="task-icon" src="../../assets/icons/task-pending.svg" alt="">
-                    </button>
-                    <div class="task-info">
-                        <h3 class="task-title">Đọc tài liệu môn Lập trình</h3>
-                        <div class="task-meta">
-                            <span class="task-goal" data-goal="MT1">Mục tiêu 1</span>
-                            <span>Học tập · 50 phút</span>
-                        </div>
-                    </div>
-                    <div class="task-status">
-                        <time datetime="12-04">04/12</time>
-                        <strong>Chưa xong</strong>
-                    </div>
-                </li>
-            </ul>
-        </section>
-
-        <section class="task-group delegated" aria-labelledby="delegated" data-quadrant="nho-nguoi-khac">
-            <header class="group-header">
-                <h2 id="delegated"><span class="group-name">Nhờ người khác</span> (<span class="task-count">2</span>)</h2>
-                <span>Không quan trọng · Gấp</span>
-            </header>
-
-            <ul class="task-list">
-                <li class="task-item completed">
-                    <button type="button" class="task-toggle" aria-label="Hoàn thành: Nhờ bạn kiểm tra slide" aria-pressed="true">
-                        <img class="task-icon" src="../../assets/icons/task-completed.svg" alt="">
-                    </button>
-                    <div class="task-info">
-                        <h3 class="task-title">Nhờ bạn kiểm tra slide</h3>
-                        <div class="task-meta">
-                            <span class="task-goal" data-goal="MT2">Mục tiêu 2</span>
-                            <span>Dự án · 15 phút</span>
-                        </div>
-                    </div>
-                    <div class="task-status">
-                        <time datetime="12-02">02/12</time>
-                        <strong>Đã xong</strong>
-                    </div>
-                </li>
-
-                <li class="task-item">
-                    <button type="button" class="task-toggle" aria-label="Hoàn thành: Nhờ ban hậu cần đặt phòng" aria-pressed="false">
-                        <img class="task-icon" src="../../assets/icons/task-pending.svg" alt="">
-                    </button>
-                    <div class="task-info">
-                        <h3 class="task-title">Nhờ ban hậu cần đặt phòng</h3>
-                        <div class="task-meta">
-                            <span class="task-goal" data-goal="none">Không thuộc mục tiêu</span>
-                            <span>CLB · 20 phút</span>
-                        </div>
-                    </div>
-                    <div class="task-status">
-                        <time datetime="12-03">03/12</time>
-                        <strong>Chưa xong</strong>
-                    </div>
-                </li>
-            </ul>
-        </section>
-
-        <section class="task-group discarded" aria-labelledby="discarded" data-quadrant="loai-bo">
-            <header class="group-header">
-                <h2 id="discarded"><span class="group-name">Loại bỏ</span> (<span class="task-count">1</span>)</h2>
-                <span>Không quan trọng · Chưa gấp</span>
-            </header>
-
-            <ul class="task-list">
-                <li id="clubMeeting" class="task-item">
-                    <button type="button" class="task-toggle" aria-label="Hoàn thành: Họp CLB không lịch" aria-pressed="false">
-                        <img class="task-icon" src="../../assets/icons/task-pending.svg" alt="">
-                    </button>
-                    <div class="task-info">
-                        <h3 class="task-title">Họp CLB không lịch</h3>
-                        <div class="task-meta">
-                            <span class="task-goal" data-goal="none">Không thuộc mục tiêu</span>
-                            <span>CLB · 39 phút</span>
-                        </div>
-                    </div>
-                    <div class="task-status">
-                        <time datetime="12-02">02/12</time>
-                        <strong>Chưa xong</strong>
-                    </div>
-                </li>
-            </ul>
-        </section>
-
-        <p id="noResults" role="status" hidden>Không tìm thấy công việc phù hợp.</p>
-
-        <button type="button" class="add-task">+ Thêm việc</button>
+      <button type="button" class="rv-fab-add todo-fab-add" id="todo-add">+ Thêm việc</button>
     </main>
+  </div>
 
-    <dialog id="taskDialog" aria-labelledby="dialogTitle">
-        <form id="taskForm">
-            <h2 id="dialogTitle">Thêm việc</h2>
-
-            <label>Tên công việc
-                <input id="taskName" type="text" placeholder="Nhập tên công việc" required autofocus>
-            </label>
-
-            <div class="form-row">
-                <label>Phân loại
-                    <select id="taskQuadrant" required></select>
-                </label>
-                <label>Danh sách tự tạo
-                    <select id="taskProject">
-                        <option value="">Không chọn</option>
-                    </select>
-                </label>
-            </div>
-
-            <div class="form-row">
-                <label>Mục tiêu
-                    <select id="taskGoal"></select>
-                </label>
-                <label>Nhóm việc
-                    <input id="taskCategory" type="text" placeholder="Chung">
-                </label>
-            </div>
-
-            <div class="form-row">
-                <label>Ngày làm · Tuần W49
-                    <select id="taskDate">
-                        <option value="11-30">Thứ Hai · 30/11</option>
-                        <option value="12-01">Thứ Ba · 01/12</option>
-                        <option value="12-02">Thứ Tư · 02/12</option>
-                        <option value="12-03">Thứ Năm · 03/12</option>
-                        <option value="12-04">Thứ Sáu · 04/12</option>
-                        <option value="12-05">Thứ Bảy · 05/12</option>
-                        <option value="12-06">Chủ nhật · 06/12</option>
-                    </select>
-                </label>
-                <label>Thời gian (phút)
-                    <input id="taskMinutes" type="number" min="1" max="1440" value="30" required>
-                </label>
-            </div>
-
-            <div class="form-actions">
-                <button type="button" id="cancelTask">Hủy</button>
-                <button type="submit">Thêm việc</button>
-            </div>
-        </form>
-    </dialog>
+  <script src="../../shared/js/state.js"></script>
+  <script src="../../shared/sidebar.js"></script>
+  <script src="../../shared/js/modal.js"></script>
+  <script src="script.js"></script>
 </body>
 </html>

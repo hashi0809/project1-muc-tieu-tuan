@@ -9,54 +9,54 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="../../shared/css/tokens.css">
-  <link rel="stylesheet" href="../../shared/css/common.css">
-  <link rel="stylesheet" href="../../shared/css/sidebar.css">
-  <link rel="stylesheet" href="../../shared/css/modal.css">
+  <link rel="stylesheet" href="../../shared/tokens.css">
+  <link rel="stylesheet" href="../../shared/common.css">
+  <link rel="stylesheet" href="../../shared/sidebar.css">
+  <link rel="stylesheet" href="../../shared/modal-them-viec/style.css">
+  <link rel="stylesheet" href="../../shared/modal-chi-tiet/style.css">
+  <link rel="stylesheet" href="../../shared/modal-ngay/style.css">
   <link rel="stylesheet" href="style.css">
+   <script src="../../shared/sidebar.js"></script>
 </head>
 <body>
   <div class="app">
-    
+
  <aside class="sidebar rv-sidebar">
   <div class="logo-row">
     <div class="logo">R</div>
-    <span class="rv-nav-label logo-text">Rõ Việc</span>
+    <span class="rv-nav-label logo-text">Rõ việc</span>
   </div>
   <nav class="nav">
-    <a class="nav-btn active" href="../2-lich/index.html">
-      <img src="../../assets/icon/calender.svg" alt="Lịch">
+    <button class="nav-btn active">
+      <img src="../../assets/svg/calendar.svg" alt="Lịch">
       <span class="rv-nav-label">Lịch</span>
-    </a>
-    <button type="button" class="nav-btn" disabled title="Chờ hợp nhất với phần của nhóm">
-      <a href="../3-to-do-list/index.html" aria-label="To-do list" style="flex:0 0 20px;height:20px;margin-right:-38px;position:relative;z-index:2"></a>
-      <img src="../../assets/icon/layout.svg" alt="To-do list">
+    </button>
+    <button class="nav-btn">
+      <img src="../../assets/svg/layout-grid.svg" alt="Tổng quan">
       <span class="rv-nav-label">To-do list</span>
     </button>
-    <button type="button" class="nav-btn" disabled title="Chờ hợp nhất với phần của nhóm">
-      <a href="../4-focus-time/index.html" aria-label="Focus time" style="flex:0 0 20px;height:20px;margin-right:-38px;position:relative;z-index:2"></a>
-      <img src="../../assets/icon/target.svg" alt="Focus time">
+    <button class="nav-btn">
+      <img src="../../assets/svg/target.svg" alt="Mục tiêu">
       <span class="rv-nav-label">Focus time</span>
     </button>
-    <button type="button" class="nav-btn" disabled title="Chờ hợp nhất với phần của nhóm">
-      <a href="../5-thong-ke/index.html" aria-label="Thống kê" style="flex:0 0 20px;height:20px;margin-right:-38px;position:relative;z-index:2"></a>
-      <img src="../../assets/icon/chart.svg" alt="Thống kê">
+    <button class="nav-btn">
+      <img src="../../assets/svg/chart-column.svg" alt="Thống kê">
       <span class="rv-nav-label">Thống kê</span>
     </button>
-    <a class="nav-btn" href="../1-chot-muc-tieu/index.html">
-      <img src="../../assets/icon/flat.svg" alt="Mục tiêu">
+    <button class="nav-btn">
+      <img src="../../assets/svg/flag.svg" alt="Cờ">
       <span class="rv-nav-label">Mục tiêu</span>
-    </a>
+    </button>
   </nav>
 </aside>
 
 
-    
+  
     <main class="main">
       <header class="header">
         <div>
           <h1 id="pageTitle">Lịch tuần</h1>
-          <p class="subtitle">30/11–04/12/2026 • W49</p>
+          <p class="subtitle">30/11-04/12/2026 • W49</p>
         </div>
 
         <div class="header-right">
@@ -77,14 +77,14 @@
 
 
       <div class="grid" id="weekView">
-        
+      
         <div class="left-col">
           <section class="card">
             <div class="card-top">
               <h2>Tháng 12/2026</h2>
               <div class="arrows">
-                <button><img src="../../assets/icon/arrow_right.svg" alt="Trước"></button>
-                <button><img src="../../assets/icon/arrow_left.svg" alt="Sau"></button>
+                <button>&lt;</button>
+                <button>&gt;</button>
               </div>
             </div>
 
@@ -134,7 +134,7 @@
             <p class="note">Bấm vào ngày để xem chi tiết • Bấm vào việc để mở chi tiết</p>
           </section>
         </div>
-        
+   
         <div class="right-col">
           <div class="days-row">
             <div class="day-box">
@@ -262,25 +262,25 @@
       <div id="dayView" hidden>
         <div class="day-nav-bar">
           <button class="btn-day-step">
-            <img src="../../assets/icon/arrow_right.svg" alt="Ngày trước">
+            &lt;
             <span>Ngày trước</span>
           </button>
           <span class="current-day-text">Thứ Năm, 03/12/2026</span>
           <button class="btn-day-step">
             <span>Ngày sau</span>
-            <img src="../../assets/icon/arrow_left.svg" alt="Ngày sau">
+            &gt;
           </button>
         </div>
 
         <div class="day-layout">
-          
+       
           <section class="card detail">
             <div class="detail-top">
               <span class="badge">Thứ Năm, 03/12</span>
               <span class="red bold">257 phút • Quá tải</span>
             </div>
 
-            
+           
             <div class="stats-row">
               <div class="stat-box">
                 <span class="stat-label">Tổng thời gian</span>
@@ -305,7 +305,7 @@
 
             <p class="estimate-note">Ước lượng ban đầu 220 phút • Thực tế 257 phút</p>
 
-            
+     
             <div class="todo-list">
               <div class="todo done">
                 <div class="todo-left">
@@ -361,13 +361,13 @@
             <button class="btn-add">+ Thêm việc</button>
           </section>
 
-          
+
           <section class="card day-cal-card">
             <div class="card-top">
               <h2>Tháng 12/2026</h2>
               <div class="arrows">
-                <button><img src="../../assets/icon/arrow_left.svg" alt="Trước"></button>
-                <button><img src="../../assets/icon/arrow_right.svg" alt="Sau"></button>
+                <button>&lt;</button>
+                <button>&gt;</button>
               </div>
             </div>
 
@@ -384,8 +384,9 @@
       </div>
     </main>
   </div> 
-  <script src="../../shared/js/state.js"></script>
-  <script src="../../shared/js/modal.js"></script>
-  <script src="script.js"></script>
+  <script src="../../shared/state.js"></script>
+  <script src="../../shared/modal-them-viec/script.js"></script>
+  <script src="index.js"></script>
+  <script>document.querySelectorAll(".btn-add").forEach(function(b){b.addEventListener("click",function(){window.RVModals.openTaskModal();});});</script>
 </body>
 </html>
