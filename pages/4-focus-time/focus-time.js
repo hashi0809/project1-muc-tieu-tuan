@@ -111,7 +111,7 @@
       targetMinutes: targetMin,
       actualMinutes: actualMin,
       actualSeconds: elapsedSec,
-      date: state.todayDate,
+      date: state.selectedDate || state.todayDate,
       leaveCount: activeSession.leaveCount || 0,
       achieved: achieved,
     });
@@ -133,7 +133,7 @@
   function renderTodayTasks() {
     var state = S.load();
     var todayTasks = state.tasks.filter(function (t) {
-      return t.date === state.todayDate;
+      return t.date === (state.selectedDate || state.todayDate);
     });
     var listEl = document.getElementById("ft-today-list");
 
@@ -225,7 +225,7 @@
   function renderSessions() {
     var state = S.load();
     var sessions = (state.focusSessions || []).filter(function (fs) {
-      return !fs.date || fs.date === state.todayDate;
+      return !fs.date || fs.date === (state.selectedDate || state.todayDate);
     });
     var listEl = document.getElementById("ft-sessions-list");
 
@@ -328,7 +328,7 @@
       .addEventListener("click", function () {
         var state = S.load();
         if (window.RVModals && window.RVModals.openTaskModal) {
-          window.RVModals.openTaskModal({ date: state.todayDate });
+          window.RVModals.openTaskModal({ date: state.selectedDate || state.todayDate });
         }
       });
 

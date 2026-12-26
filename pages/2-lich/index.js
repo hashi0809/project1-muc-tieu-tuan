@@ -291,9 +291,26 @@ document.addEventListener("DOMContentLoaded", function () {
       var goalsBox = card.querySelector(".goals");
       if (goalsBox) {
         goalsBox.innerHTML = "<h3>Tiến độ mục tiêu tuần ›</h3>" + (state.goals || []).filter(function (g) { return g && g.name; }).map(function (g) {
-          var doneMins = (state.tasks || []).reduce(function (sum, t) { return t.goalId === g.id && t.done ? sum + Number(t.minutes) : sum; }, 0);
-          var pct = Math.min(100, Math.round((doneMins / (Number(g.budgetMinutes) || 1)) * 100));
-          return '<div class="goal-row"><span class="gname">' + g.code + '</span><div class="bar"><div class="fill ' + (fillColors[g.id] || "green") + '" style="width:' + pct + '%;"></div></div><span class="gstat">' + doneMins + '/' + g.budgetMinutes + ' • ' + pct + '%</span></div>';
+  
+          var doneMins = (state.tasks || []).reduce(function (sum, t) {
+            return t.goalId === g.id && t.done ? sum + Number(t.minutes) : sum;
+          }, 0);
+          var budget = Number(g.budgetMinutes) || 1;
+          var pct = Math.min(100, Math.round((doneMins / budget) * 100));
+          var colorCls = fillColors[g.id] || "green";
+
+          return (
+            '<div class="goal-card-item">' +
+              '<div class="goal-card-top">' +
+                '<div class="goal-card-left">' +
+                  '<span class="tag ' + colorCls + '">' + g.code + '</span>' +
+                  '<span class="goal-card-title">' + g.name + '</span>' +
+                '</div>' +
+                '<span class="goal-card-stat">' + doneMins + '/' + budget + ' phút (' + pct + '%)</span>' +
+              '</div>' +
+              '<div class="bar"><div class="fill ' + colorCls + '" style="width:' + pct + '%;"></div></div>' +
+            '</div>'
+          );
         }).join("");
       }
     }

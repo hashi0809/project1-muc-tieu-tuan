@@ -54,10 +54,10 @@
     }).length;
 
     var totalMinutes = tasks.reduce(function (sum, t) {
-      return sum + (Number(t.minutes) || 0);
+       return t.done ? sum + (Number(t.minutes) || 0) : sum;
     }, 0);
     var importantMinutes = importantTasks.reduce(function (sum, t) {
-      return sum + (Number(t.minutes) || 0);
+       return t.done ? sum + (Number(t.minutes) || 0) : sum;
     }, 0);
     var importantPct =
       totalMinutes > 0
@@ -88,7 +88,7 @@
     var goalStats = goals.map(function (g) {
       var used = tasks
         .filter(function (t) {
-          return t.goalId === g.id;
+          return t.goalId === g.id && !!t.done;
         })
         .reduce(function (sum, t) {
           return sum + (Number(t.minutes) || 0);
