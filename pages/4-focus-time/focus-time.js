@@ -228,6 +228,18 @@
       .join("");
   }
 
+  function renderGoalSubtitle() {
+    var el = document.getElementById("ft-goal-subtitle");
+    if (!el) return;
+    var state = S.load();
+    var names = (state.goals || [])
+      .filter(function (g) { return g && g.name && g.name.trim(); })
+      .map(function (g) { return g.code + " — " + g.name; });
+    if (names.length) {
+      el.textContent = "Mục tiêu tuần: " + names.join(" · ");
+    }
+  }
+
   // Khởi tạo trang Focus time: khôi phục phiên đang chạy (nếu có) và gắn các sự kiện người dùng
   document.addEventListener("DOMContentLoaded", function () {
     S.init();
@@ -250,6 +262,7 @@
       renderTimerView();
     }
 
+    renderGoalSubtitle();
     renderTodayTasks();
     renderSessions();
 
@@ -301,6 +314,7 @@
 
     // Đồng bộ lại danh sách khi modal thêm/sửa/xóa việc
     window.addEventListener("rv:data-changed", function () {
+      renderGoalSubtitle();
       renderTodayTasks();
       renderSessions();
     });

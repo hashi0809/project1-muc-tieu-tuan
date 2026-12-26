@@ -362,6 +362,13 @@ function confirmGoals() {
   state.weekCode = selectedWeek.code;
   state.weekStart = selectedWeek.start;
   state.weekEnd = selectedWeek.end;
+  var todayText = S.formatDateYMD(new Date());
+  state.todayDate = todayText;
+  if (todayText >= selectedWeek.start && todayText <= selectedWeek.end) {
+    state.selectedDate = todayText;
+  } else {
+    state.selectedDate = selectedWeek.start;
+  }
   S.save(state);
   window.RVToast.show("Đã chốt mục tiêu tuần!");
   window.location.href = "../2-lich/index.html";

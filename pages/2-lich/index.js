@@ -293,7 +293,7 @@ document.addEventListener("DOMContentLoaded", function () {
         goalsBox.innerHTML = "<h3>Tiến độ mục tiêu tuần ›</h3>" + (state.goals || []).filter(function (g) { return g && g.name; }).map(function (g) {
           var doneMins = (state.tasks || []).reduce(function (sum, t) { return t.goalId === g.id && t.done ? sum + Number(t.minutes) : sum; }, 0);
           var pct = Math.min(100, Math.round((doneMins / (Number(g.budgetMinutes) || 1)) * 100));
-          return '<div class="goal-row"><span class="gname">' + g.code + '</span><div class="bar"><div class="fill ' + (fillColors[g.id] || "green") + '" style="width:' + pct + '%;"></div></div><span class="gstat">' + doneMins + '/' + g.budgetMinutes + ' • ' + pct + '%</span></div>';
+          return '<div class="goal-row"><span class="gname">' + S.escapeHtml(g.code + " — " + g.name) + '</span><div class="bar"><div class="fill ' + (fillColors[g.id] || "green") + '" style="width:' + pct + '%;"></div></div><span class="gstat">' + doneMins + '/' + g.budgetMinutes + ' • ' + pct + '%</span></div>';
         }).join("");
       }
     }

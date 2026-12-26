@@ -21,6 +21,7 @@ if (!window.RVToast) {
 
 var S = window.RVState;
 var originalLoad = S.load;
+var originalSave = S.save;
 
 function twoDigits(number) {
   if (number < 10) {
@@ -38,6 +39,9 @@ function todayStr() {
 }
 
 function saveState(state) {
+  if (originalSave) {
+    return originalSave(state);
+  }
   var key = S.key;
   if (!key) {
     key = "ro-viec-state-v1";

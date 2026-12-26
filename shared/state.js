@@ -77,7 +77,7 @@
     if (!state.weekCode) state.weekCode = getWeekCode(now);
     if (!state.weekStart) state.weekStart = getMondayString(now);
     if (!state.weekEnd) state.weekEnd = getFridayString(now);
-    if (!state.todayDate) state.todayDate = formatDateYMD(now);
+    state.todayDate = formatDateYMD(now);
     if (!state.selectedDate) state.selectedDate = state.todayDate;
     if (!state.swapCountByWeek) state.swapCountByWeek = {};
     return state;
@@ -87,7 +87,7 @@
   var serverChecked = false;
 
   function syncStateToServer(state) {
-    if (!serverChecked || typeof fetch !== "function") return;
+    if (typeof fetch !== "function") return;
     fetch(API_URL, {
       method: "PUT",
       headers: { "Content-Type": "application/json" },
@@ -112,7 +112,9 @@
         );
         var localEmpty = !local.goals.length && !local.tasks.length;
         var serverHas = data.goals.length || data.tasks.length;
-        if (localEmpty && serverHas) {
+        var localTime = Number(local.updatedAt) || 0;
+        var serverTime = Number(data.updatedAt) || 0;
+        if (serverTime > localTime || (localEmpty && serverHas && localTime === 0)) {
           localStorage.setItem(
             STORAGE_KEY,
             JSON.stringify(normalizeState(data))
@@ -126,9 +128,14 @@
       });
   }
 
-  function persist(state) {
+  function persist(state, localOnly) {
+    if (!localOnly) {
+      state.updatedAt = Date.now();
+    }
     localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-    syncStateToServer(state);
+    if (!localOnly) {
+      syncStateToServer(state);
+    }
     return state;
   }
 
@@ -140,7 +147,7 @@
     var hasSampleSessions = Array.isArray(state.focusSessions) && state.focusSessions.some(function (fs) {
       return fs && String(fs.id || "").indexOf("fs-w49-") === 0;
     });
-    return hasSampleTasks || hasSampleSessions || state.weekStart === "2026-11-30";
+    return hasSampleTasks || hasSampleSessions;
   }
 
   global.RVState = {
@@ -169,18 +176,18 @@
             var parsed = JSON.parse(rawText);
             if (isLegacySampleState(parsed)) {
               localStorage.removeItem(ACTIVE_FOCUS_KEY);
-              persist(buildBlankState());
+              persist(buildBlankState(), true);
               return;
             }
           } catch (e) {
             localStorage.removeItem(ACTIVE_FOCUS_KEY);
-            persist(buildBlankState());
+            persist(buildBlankState(), true);
             return;
           }
         }
       }
       if (!rawText) {
-        persist(buildBlankState());
+        persist(buildBlankState(), true);
       }
     },
 
@@ -189,7 +196,7 @@
       try {
         return normalizeState(JSON.parse(localStorage.getItem(STORAGE_KEY)));
       } catch (e) {
-        return persist(buildBlankState());
+        return persist(buildBlankState(), true);
       }
     },
 
