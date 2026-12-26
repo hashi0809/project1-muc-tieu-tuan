@@ -235,9 +235,7 @@
     var names = (state.goals || [])
       .filter(function (g) { return g && g.name && g.name.trim(); })
       .map(function (g) { return g.code + " — " + g.name; });
-    if (names.length) {
-      el.textContent = "Mục tiêu tuần: " + names.join(" · ");
-    }
+    el.textContent = names.length ? "Mục tiêu tuần: " + names.join(" · ") : "Chưa chốt mục tiêu tuần này.";
   }
 
   // Khởi tạo trang Focus time: khôi phục phiên đang chạy (nếu có) và gắn các sự kiện người dùng

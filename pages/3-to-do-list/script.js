@@ -209,7 +209,7 @@ function todoRenderLists(state) {
   for (let k = 0; k < buttons.length; k++) {
     buttons[k].addEventListener("click", function () {
       const targetGroup = this.getAttribute("data-list-group");
-      window.RVModals.openTaskModal({ task: { group: targetGroup } });
+      window.RVModals.openTaskModal({ group: targetGroup });
     });
   }
 }

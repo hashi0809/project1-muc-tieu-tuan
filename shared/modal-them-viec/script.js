@@ -6,7 +6,7 @@ if (!window.RVState) {
       if (!savedText) {
         return { goals: [], tasks: [] };
       }
-      return JSON.parse(savedText);
+      try { return JSON.parse(savedText); } catch (e) { return null; }
     }
   };
 }
@@ -130,7 +130,7 @@ function loadDraftTask() {
   if (!savedText) {
     return null;
   }
-  return JSON.parse(savedText);
+  try { return JSON.parse(savedText); } catch (e) { return null; }
 }
 
 function clearDraftTask() {
@@ -859,7 +859,7 @@ function openTaskModal(options) {
   }
 
   document.getElementById("rv-input-name").value = source.name || "";
-  var groupValue = source.group;
+  var groupValue = options.group || source.group;
   if (!groupValue) {
     groupValue = state.groups[0];
   }
@@ -900,7 +900,9 @@ function openTaskModal(options) {
       importanceLabel = "Thấp";
     }
   }
-  document.getElementById("rv-input-importance").value = importanceLabel;
+  var impEl = document.getElementById("rv-input-importance");
+  impEl.value = importanceLabel;
+  delete impEl.dataset.edited;
   document.getElementById("rv-input-minutes").value = source.minutes || 30;
 
   var dateValue = options.date;
@@ -1153,6 +1155,10 @@ function bindGoalSelect() {
 
   document.getElementById("rv-btn-create-goal").addEventListener("click", function () {
     var input = document.getElementById("rv-input-new-goal");
+    if (!input.value.trim()) {
+      window.RVToast.show("Nhập tên mục tiêu mới đã.");
+      return;
+    }
     var createdGoal = S.createGoalInline(input.value);
     if (!createdGoal) {
       window.RVToast.show("Đã đạt tối đa 3 mục tiêu trong tuần.");
@@ -1187,8 +1193,8 @@ function saveTaskFromForm(taskBackdrop) {
     showFormError("Vui lòng chọn ngày làm việc.");
     return;
   }
-  if (!minutes || minutes < 1) {
-    showFormError("Thời gian thực hiện phải lớn hơn 0 phút.");
+  if (!minutes || minutes < 1 || minutes > 720) {
+    showFormError("Thời gian thực hiện phải từ 1 đến 720 phút.");
     return;
   }
   errorBox.hidden = true;
@@ -1318,6 +1324,7 @@ function bindDetailModalButtons(detailBackdrop) {
     if (!currentDetailTaskId) {
       return;
     }
+    if (!window.confirm("Xóa việc này?")) return;
     S.deleteTask(currentDetailTaskId);
     closeBackdrop(detailBackdrop);
     window.RVToast.show("Đã xóa việc.");

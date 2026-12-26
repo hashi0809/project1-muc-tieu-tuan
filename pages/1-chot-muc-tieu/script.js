@@ -338,7 +338,7 @@ function goToStep(step) {
     showError("Vui lòng nhập ít nhất 1 mục tiêu trước khi tiếp tục.");
     return;
   }
-  if (step === 3 && currentStep === 2) {
+  if (step === 3) {
     if (getTotalBudget(activeGoals) > 10080) {
       showError("Tổng quỹ vượt quá 10.080 phút trong tuần, giảm lại đã.");
       return;
@@ -379,6 +379,11 @@ function confirmGoals() {
     goToStep(1);
     return;
   }
+  if (getTotalBudget(activeGoals) > 10080) {
+    showError("Tổng quỹ vượt quá 10.080 phút trong tuần, giảm lại đã.");
+    goToStep(2);
+    return;
+  }
   var state = S.load();
   state.goals = draftGoals;
   state.weekCode = selectedWeek.code;
@@ -397,6 +402,7 @@ function confirmGoals() {
 }
 
 function resetToBlankWeek() {
+  if (!window.confirm("Tuần mới sẽ xóa mục tiêu, việc và phiên focus hiện tại. Tiếp tục?")) return;
   S.resetToBlankWeek();
   var now = new Date();
   var offset = (now.getDay() + 6) % 7;
