@@ -160,7 +160,8 @@ function loadDraftFromState() {
     }
     var budget = Number(savedGoal.budgetMinutes);
     if (!budget) {
-      budget = 250;
+      var defaultBudgets = [450, 300, 250];
+      budget = defaultBudgets[i];
     }
     var goal = {
       id: "mt" + (i + 1),
@@ -180,6 +181,21 @@ function syncStep1ToDraft() {
   draftGoals[0].name = document.getElementById("mt-input-1").value.trim();
   draftGoals[1].name = document.getElementById("mt-input-2").value.trim();
   draftGoals[2].name = document.getElementById("mt-input-3").value.trim();
+}
+
+function syncStep2ToDraft() {
+  var container = document.getElementById("mt-budget-fields");
+  if (!container) {
+    return;
+  }
+  var inputs = container.querySelectorAll("[data-budget-id]");
+  for (var i = 0; i < inputs.length; i++) {
+    var goal = findDraftGoalById(inputs[i].dataset.budgetId);
+    var value = Number(inputs[i].value);
+    if (goal && value > 0) {
+      goal.budgetMinutes = value;
+    }
+  }
 }
 
 function getActiveDraftGoals() {
@@ -309,6 +325,9 @@ function getTotalBudget(activeGoals) {
 
 function goToStep(step) {
   syncStep1ToDraft();
+  if (currentStep === 2) {
+    syncStep2ToDraft();
+  }
   var activeGoals = getActiveDraftGoals();
 
   if (step > 1 && activeGoals.length === 0) {
@@ -349,6 +368,7 @@ function goToStep(step) {
 
 function confirmGoals() {
   syncStep1ToDraft();
+  syncStep2ToDraft();
   var activeGoals = getActiveDraftGoals();
   if (activeGoals.length === 0) {
     showError("Vui lòng nhập ít nhất 1 mục tiêu.");

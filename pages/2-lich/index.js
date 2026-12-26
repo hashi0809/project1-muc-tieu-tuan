@@ -31,7 +31,7 @@
     var dayNames = ["Chủ Nhật", "Thứ Hai", "Thứ Ba", "Thứ Tư", "Thứ Năm", "Thứ Sáu", "Thứ Bảy"];
     if (upList) {
       var list = (state.tasks || [])
-        .filter(function (t) { return !t.done && t.date >= selDate; })
+        .filter(function (t) { return !t.done && t.date >= state.todayDate; })
         .sort(function (a, b) { return a.date.localeCompare(b.date); })
         .slice(0, 4);
 
@@ -54,7 +54,7 @@
     }
 
 
-    var dayLabels = ["T2", "T3", "T4", "T5", "T6"];
+    var dayLabels = ["T2", "T3", "T4", "T5", "T6", "T7", "CN"];
     var daysRow = weekView.querySelector(".days-row");
     if (daysRow) {
       daysRow.innerHTML = dayLabels.map(function (lbl, i) {
@@ -330,7 +330,12 @@ document.addEventListener("DOMContentLoaded", function () {
   function renderAll() {
     if (!S) return;
     var state = S.load();
-    var totalBudget = (state.goals || []).reduce(function (s, g) { return s + (Number(g.budgetMinutes) || 0); }, 0);
+    var totalBudget = (state.goals || []).filter(function (g) { return g && g.name; }).reduce(function (s, g) { return s + (Number(g.budgetMinutes) || 0); }, 0);
+    var subEl = document.querySelector(".subtitle");
+    function shortDate(ds) { return ds.slice(8, 10) + "/" + ds.slice(5, 7); }
+    if (subEl && state.weekStart && state.weekEnd) {
+      subEl.textContent = shortDate(state.weekStart) + "/" + state.weekStart.slice(0, 4) + "-" + shortDate(state.weekEnd) + "/" + state.weekEnd.slice(0, 4) + " • " + (state.weekCode || "");
+    }
     var usedMins = (state.tasks || []).reduce(function (s, t) { return t.goalId ? s + (Number(t.minutes) || 0) : s; }, 0);
     var bEl = document.querySelector(".budget strong");
     if (bEl) bEl.textContent = "còn " + Math.max(0, totalBudget - usedMins) + "/" + totalBudget + " phút";

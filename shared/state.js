@@ -92,6 +92,7 @@
       method: "PUT",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify(state),
+      keepalive: true,
     }).catch(function () {});
   }
 
@@ -119,6 +120,9 @@
             STORAGE_KEY,
             JSON.stringify(normalizeState(data))
           );
+          if (typeof document !== "undefined") {
+            window.dispatchEvent(new CustomEvent("rv:data-changed"));
+          }
         } else if (!localEmpty) {
           syncStateToServer(local);
         }
