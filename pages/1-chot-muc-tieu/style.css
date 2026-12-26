@@ -21,7 +21,7 @@
 
 .mt-wizard-card {
   width: 100%;
-  max-width: 640px;
+  max-width: 980px;
   min-height: 0;
   padding: 24px 32px 32px;
   background: var(--rv-card);
@@ -211,4 +211,85 @@
   font-size: 17px;
   font-weight: 800;
   padding-bottom: 4px;
+}
+
+.mt-step1-grid {
+  display: grid;
+  grid-template-columns: 1fr 340px;
+  gap: 28px;
+  align-items: start;
+}
+.mt-step1-grid .mt-fields {
+  margin-bottom: 0;
+}
+.mt-week-picker {
+  border: 1.5px solid var(--rv-border-soft);
+  border-radius: var(--rv-radius-card);
+  background: var(--rv-card-muted);
+  padding: 16px;
+}
+.mt-week-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12px;
+}
+.mt-week-title {
+  font-size: 16px;
+  font-weight: 800;
+  color: var(--rv-text);
+}
+.mt-week-month {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--rv-teal-dark);
+}
+.mt-week-days,
+.mt-week-row {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 4px;
+  text-align: center;
+}
+.mt-week-days {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--rv-muted);
+  margin-bottom: 6px;
+}
+.mt-week-row {
+  width: 100%;
+  border: 1.5px solid transparent;
+  border-radius: var(--rv-radius-btn-lg);
+  background: transparent;
+  padding: 6px 4px;
+  font: inherit;
+  font-size: 14px;
+  color: var(--rv-text);
+  cursor: pointer;
+}
+.mt-week-row:hover {
+  border-color: var(--rv-border-soft);
+}
+.mt-week-row.is-selected {
+  background: var(--rv-tint-strong);
+  border-color: var(--rv-teal);
+  font-weight: 800;
+  color: var(--rv-teal-dark);
+}
+.mt-week-row .is-out {
+  color: var(--rv-muted);
+  opacity: 0.55;
+}
+.mt-week-selected {
+  margin-top: 12px;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--rv-teal-dark);
+  text-align: center;
+}
+@media (max-width: 860px) {
+  .mt-step1-grid {
+    grid-template-columns: 1fr;
+  }
 }

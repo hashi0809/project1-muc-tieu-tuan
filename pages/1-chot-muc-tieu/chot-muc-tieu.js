@@ -1,6 +1,38 @@
 var S = window.RVState;
 var currentStep = 1;
 var draftGoals = [];
+var selectedWeek = {
+  code: "W52",
+  start: "2026-12-21",
+  end: "2026-12-27",
+  label: "Tuần 52 · 21/12/2026 - 27/12/2026"
+};
+
+function selectWeekRow(row) {
+  var rows = document.querySelectorAll(".mt-week-row");
+  for (var i = 0; i < rows.length; i++) {
+    rows[i].classList.remove("is-selected");
+  }
+  row.classList.add("is-selected");
+  selectedWeek.code = row.dataset.weekCode;
+  selectedWeek.start = row.dataset.weekStart;
+  selectedWeek.end = row.dataset.weekEnd;
+  selectedWeek.label = row.dataset.weekLabel;
+  document.getElementById("mt-week-selected").textContent = selectedWeek.label;
+}
+
+function startWeekPicker() {
+  var state = S.load();
+  var rows = document.querySelectorAll(".mt-week-row");
+  for (var i = 0; i < rows.length; i++) {
+    rows[i].addEventListener("click", function () {
+      selectWeekRow(this);
+    });
+    if (rows[i].dataset.weekStart === state.weekStart) {
+      selectWeekRow(rows[i]);
+    }
+  }
+}
 
 function escapeHtml(text) {
   var result = "";
@@ -228,7 +260,12 @@ function confirmGoals() {
     goToStep(1);
     return;
   }
-  S.saveGoals(draftGoals);
+  var state = S.load();
+  state.goals = draftGoals;
+  state.weekCode = selectedWeek.code;
+  state.weekStart = selectedWeek.start;
+  state.weekEnd = selectedWeek.end;
+  S.save(state);
   window.RVToast.show("Đã chốt mục tiêu tuần!");
   window.location.href = "../2-lich/index.html";
 }
@@ -251,6 +288,7 @@ function startGoalPage() {
   S.init();
   window.RVSidebar.render("chot-muc-tieu");
   loadDraftFromState();
+  startWeekPicker();
 
   var params = new URLSearchParams(window.location.search);
   var stepFromUrl = Number(params.get("step"));
