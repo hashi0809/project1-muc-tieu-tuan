@@ -1,3 +1,0 @@
-window.RVSidebar = {
-  render: function () {},
-};
