@@ -42,7 +42,7 @@
             return (
               '<div class="up-item" data-up-id="' + t.id + '" style="cursor:pointer;">' +
                 '<span class="tag ' + (tagColors[S.getGoalColorKey(state, t.goalId)] || "gray") + '">' + S.getGoalBadgeText(state, t.goalId) + '</span>' +
-                '<p class="up-title">' + t.name + '</p>' +
+                '<p class="up-title">' + S.escapeHtml(t.name) + '</p>' +
                 '<span class="up-date">' + dayNames[dObj.getDay()] + '<br>' + shortDate(t.date) + '</span>' +
               '</div>'
             );
@@ -69,7 +69,7 @@
             (st.count === 0
               ? '<div class="empty">Chưa có việc</div>'
               : '<ul class="tasks">' + st.tasks.slice(0, 3).map(function (t) {
-                  return '<li style="' + (t.done ? "text-decoration:line-through;opacity:.6;" : "") + '">' + t.name + '</li>';
+                  return '<li style="' + (t.done ? "text-decoration:line-through;opacity:.6;" : "") + '">' + S.escapeHtml(t.name) + '</li>';
                 }).join("") + '</ul>' +
                 (st.count > 3 ? '<span class="more">+' + (st.count - 3) + ' việc nữa</span>' : '')) +
           '</div>'
@@ -204,8 +204,10 @@ document.addEventListener("DOMContentLoaded", function () {
   var pageTitle = document.getElementById("pageTitle");
 
   var currentMode = "week";
-  var viewYear = 2026;
-  var viewMonth = 11;
+  var initState = S ? S.load() : {};
+  var initDate = new Date((initState.selectedDate || initState.todayDate || "") + "T00:00:00");
+  var viewYear = isNaN(initDate) ? new Date().getFullYear() : initDate.getFullYear();
+  var viewMonth = isNaN(initDate) ? new Date().getMonth() : initDate.getMonth();
 
   function addDays(ds, n) {
     var d = new Date(ds + "T00:00:00");
@@ -273,7 +275,7 @@ document.addEventListener("DOMContentLoaded", function () {
             return (
               '<div class="todo' + (t.done ? " done" : "") + '" data-id="' + t.id + '" style="cursor:pointer;">' +
                 '<div class="todo-left"><input type="checkbox"' + (t.done ? " checked" : "") + '>' +
-                  '<div><p class="todo-name">' + t.name + '</p><p class="todo-sub">' + t.minutes + ' phút • <span class="tag ' + (tagColors[S.getGoalColorKey(state, t.goalId)] || "gray") + '">' + S.getGoalBadgeText(state, t.goalId) + '</span></p></div>' +
+                  '<div><p class="todo-name">' + S.escapeHtml(t.name) + '</p><p class="todo-sub">' + t.minutes + ' phút • <span class="tag ' + (tagColors[S.getGoalColorKey(state, t.goalId)] || "gray") + '">' + S.getGoalBadgeText(state, t.goalId) + '</span></p></div>' +
                 '</div>' +
                 '<span class="pill ' + (t.done ? "green" : "orange") + '">' + (t.done ? "Đã xong" : "Chưa xong") + '</span>' +
               '</div>'
@@ -291,7 +293,7 @@ document.addEventListener("DOMContentLoaded", function () {
       var goalsBox = card.querySelector(".goals");
       if (goalsBox) {
         goalsBox.innerHTML = "<h3>Tiến độ mục tiêu tuần ›</h3>" + (state.goals || []).filter(function (g) { return g && g.name; }).map(function (g) {
-          var doneMins = (state.tasks || []).reduce(function (sum, t) { return t.goalId === g.id && t.done ? sum + Number(t.minutes) : sum; }, 0);
+          var doneMins = (state.tasks || []).reduce(function (sum, t) { return t.goalId === g.id && t.done && t.date >= state.weekStart && t.date <= state.weekEnd ? sum + Number(t.minutes) : sum; }, 0);
           var pct = Math.min(100, Math.round((doneMins / (Number(g.budgetMinutes) || 1)) * 100));
           return '<div class="goal-row"><span class="gname">' + S.escapeHtml(g.code + " — " + g.name) + '</span><div class="bar"><div class="fill ' + (fillColors[g.id] || "green") + '" style="width:' + pct + '%;"></div></div><span class="gstat">' + doneMins + '/' + g.budgetMinutes + ' • ' + pct + '%</span></div>';
         }).join("");
@@ -336,7 +338,7 @@ document.addEventListener("DOMContentLoaded", function () {
     if (subEl && state.weekStart && state.weekEnd) {
       subEl.textContent = shortDate(state.weekStart) + "/" + state.weekStart.slice(0, 4) + "-" + shortDate(state.weekEnd) + "/" + state.weekEnd.slice(0, 4) + " • " + (state.weekCode || "");
     }
-    var usedMins = (state.tasks || []).reduce(function (s, t) { return t.goalId ? s + (Number(t.minutes) || 0) : s; }, 0);
+    var usedMins = (state.tasks || []).reduce(function (s, t) { return t.goalId && t.date >= state.weekStart && t.date <= state.weekEnd ? s + (Number(t.minutes) || 0) : s; }, 0);
     var bEl = document.querySelector(".budget strong");
     if (bEl) bEl.textContent = "còn " + Math.max(0, totalBudget - usedMins) + "/" + totalBudget + " phút";
 

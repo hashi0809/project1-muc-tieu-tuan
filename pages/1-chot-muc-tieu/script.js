@@ -120,12 +120,16 @@ function startWeekPicker() {
       viewMonth = monday.getMonth();
     }
   }
-  document.getElementById("mt-week-prev").addEventListener("click", function () {
-    changeMonth(-1);
-  });
-  document.getElementById("mt-week-next").addEventListener("click", function () {
-    changeMonth(1);
-  });
+  var prevBtn = document.getElementById("mt-week-prev");
+  var nextBtn = document.getElementById("mt-week-next");
+  if (!prevBtn.dataset.bound) {
+    prevBtn.dataset.bound = "1";
+    prevBtn.addEventListener("click", function () { changeMonth(-1); });
+  }
+  if (!nextBtn.dataset.bound) {
+    nextBtn.dataset.bound = "1";
+    nextBtn.addEventListener("click", function () { changeMonth(1); });
+  }
   renderWeekPicker();
 }
 
@@ -444,4 +448,5 @@ function startGoalPage() {
   document.getElementById("mt-btn-blank").addEventListener("click", resetToBlankWeek);
 }
 
+window.addEventListener("rv:data-changed", function () { loadDraftFromState(); startWeekPicker(); });
 document.addEventListener("DOMContentLoaded", startGoalPage);

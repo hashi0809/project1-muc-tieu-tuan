@@ -26,7 +26,9 @@
 
   // Bước 1 — View Weekly Statistics: tổng hợp KPI, ngày quá tải, tiến độ mục tiêu và kiểm toán bận ảo
   function computeWeeklyStats(state) {
-    var tasks = state.tasks || [];
+    var tasks = (state.tasks || []).filter(function (t) {
+      return !state.weekStart || !state.weekEnd || (t.date >= state.weekStart && t.date <= state.weekEnd);
+    });
     var goals = (state.goals || []).filter(function (g) {
       return g && g.name && g.name.trim().length > 0;
     });

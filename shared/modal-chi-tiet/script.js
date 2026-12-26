@@ -318,6 +318,15 @@ function addOrUpdateTask(payload, swapId) {
   if (payload.group && state.groups.indexOf(payload.group) === -1) {
     state.groups.push(payload.group);
   }
+  if (payload.group) {
+    if (!Array.isArray(state.lists)) state.lists = [];
+    var hasList = false;
+    for (var li = 0; li < state.lists.length; li++) {
+      var ln = typeof state.lists[li] === "string" ? state.lists[li] : state.lists[li].name;
+      if (ln === payload.group) hasList = true;
+    }
+    if (!hasList) state.lists.push({ id: "list-" + Date.now(), name: payload.group, group: payload.group });
+  }
   if (payload.importanceLabel && state.importanceLevels.indexOf(payload.importanceLabel) === -1) {
     state.importanceLevels.push(payload.importanceLabel);
   }
@@ -1118,6 +1127,14 @@ function bindToggleButtons(root) {
 
   document.getElementById("rv-input-importance").addEventListener("input", function () {
     this.dataset.edited = "1";
+    var label = this.value.trim().toLowerCase();
+    if (label === "cao" || label === "rất cao") {
+      setToggleButtons("important", true);
+    } else if (label === "thấp" || label === "vừa") {
+      setToggleButtons("important", false);
+    }
+    var form = readFormState();
+    applyToggleUI(form.important, form.urgent);
   });
 }
 

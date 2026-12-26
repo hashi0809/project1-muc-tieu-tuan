@@ -27,7 +27,7 @@
 
   function getFridayString(baseDate) {
     var mon = new Date(getMondayString(baseDate) + "T00:00:00");
-    mon.setDate(mon.getDate() + 4);
+    mon.setDate(mon.getDate() + 6);
     return formatDateYMD(mon);
   }
 
@@ -39,7 +39,8 @@
     thursday.setDate(thursday.getDate() + 4 - day);
     var yearStart = new Date(thursday.getFullYear(), 0, 1);
     var diffDays = Math.floor((thursday - yearStart) / 86400000);
-    return "W" + (Math.floor(diffDays / 7) + 1);
+    var wn = Math.floor(diffDays / 7) + 1;
+    return "W" + (wn < 10 ? "0" + wn : wn);
   }
 
   function buildBlankState() {
@@ -55,6 +56,7 @@
       importanceLevels: ["Cao", "Rất cao", "Vừa", "Thấp"],
       swapCountByWeek: {},
       customProjects: [],
+      lists: [],
       goals: [],
       tasks: [],
       focusSessions: [],
@@ -68,6 +70,7 @@
     if (!Array.isArray(state.tasks)) state.tasks = [];
     if (!Array.isArray(state.focusSessions)) state.focusSessions = [];
     if (!Array.isArray(state.customProjects)) state.customProjects = [];
+    if (!Array.isArray(state.lists)) state.lists = [];
     if (!Array.isArray(state.groups) || !state.groups.length) {
       state.groups = ["Học tập", "Công việc", "Cá nhân"];
     }
@@ -281,6 +284,7 @@
     resetToBlankWeek: function () {
       var blank = buildBlankState();
       global.RVState.saveActiveFocus(null);
+      try { localStorage.removeItem("ro-viec-draft-task-v1"); } catch (e) {}
       return persist(blank);
     },
 
