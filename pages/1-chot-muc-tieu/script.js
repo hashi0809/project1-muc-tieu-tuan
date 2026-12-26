@@ -1,14 +1,12 @@
 var S = window.RVState;
 var currentStep = 1;
 var draftGoals = [];
-var selectedWeek = {
-  code: "W52",
-  start: "2026-12-21",
-  end: "2026-12-27",
-  label: "Tuần 52 · 21/12/2026 - 27/12/2026"
-};
-var viewYear = 2026;
-var viewMonth = 11;
+var todayNow = new Date();
+var todayOffset = (todayNow.getDay() + 6) % 7;
+var todayMonday = new Date(todayNow.getFullYear(), todayNow.getMonth(), todayNow.getDate() - todayOffset);
+var selectedWeek = makeWeek(todayMonday);
+var viewYear = todayNow.getFullYear();
+var viewMonth = todayNow.getMonth();
 
 function pad2(number) {
   if (number < 10) {
@@ -376,6 +374,13 @@ function confirmGoals() {
 
 function resetToBlankWeek() {
   S.resetToBlankWeek();
+  var now = new Date();
+  var offset = (now.getDay() + 6) % 7;
+  var monday = new Date(now.getFullYear(), now.getMonth(), now.getDate() - offset);
+  selectedWeek = makeWeek(monday);
+  viewYear = now.getFullYear();
+  viewMonth = now.getMonth();
+  renderWeekPicker();
   loadDraftFromState();
   goToStep(1);
   window.RVToast.show("Đã chuyển sang tuần mới (bản trắng).");
