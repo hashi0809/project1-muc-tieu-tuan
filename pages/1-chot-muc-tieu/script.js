@@ -374,12 +374,6 @@ function resetToBlankWeek() {
   window.RVToast.show("Đã chuyển sang tuần mới (bản trắng).");
 }
 
-function resetToSampleW49() {
-  S.resetToSampleW49();
-  loadDraftFromState();
-  goToStep(1);
-  window.RVToast.show("Đã khôi phục dữ liệu mẫu W49.");
-}
 
 function startGoalPage() {
   S.init();
@@ -416,10 +410,6 @@ function startGoalPage() {
   });
   document.getElementById("mt-confirm-btn").addEventListener("click", confirmGoals);
   document.getElementById("mt-btn-blank").addEventListener("click", resetToBlankWeek);
-  var sampleButton = document.getElementById("mt-btn-sample");
-  if (sampleButton) {
-    sampleButton.addEventListener("click", resetToSampleW49);
-  }
 }
 
 document.addEventListener("DOMContentLoaded", startGoalPage);
