@@ -220,7 +220,7 @@
         }
         S.saveGoals(draftGoals);
         window.RVToast.show("Đã chốt mục tiêu tuần!");
-        window.location.href = "../lich/index.html";
+        window.location.href = "../2-lich/index.html";
       });
 
     document
