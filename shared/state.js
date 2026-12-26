@@ -83,8 +83,52 @@
     return state;
   }
 
+  var API_URL = "http://localhost:3000/state";
+  var serverChecked = false;
+
+  function syncStateToServer(state) {
+    if (!serverChecked || typeof fetch !== "function") return;
+    fetch(API_URL, {
+      method: "PUT",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(state),
+    }).catch(function () {});
+  }
+
+  function loadStateFromServer() {
+    if (typeof fetch !== "function") {
+      serverChecked = true;
+      return;
+    }
+    fetch(API_URL)
+      .then(function (response) {
+        return response.json();
+      })
+      .then(function (data) {
+        serverChecked = true;
+        if (!data || !Array.isArray(data.goals) || !Array.isArray(data.tasks)) return;
+        var local = normalizeState(
+          JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}")
+        );
+        var localEmpty = !local.goals.length && !local.tasks.length;
+        var serverHas = data.goals.length || data.tasks.length;
+        if (localEmpty && serverHas) {
+          localStorage.setItem(
+            STORAGE_KEY,
+            JSON.stringify(normalizeState(data))
+          );
+        } else if (!localEmpty) {
+          syncStateToServer(local);
+        }
+      })
+      .catch(function () {
+        serverChecked = true;
+      });
+  }
+
   function persist(state) {
     localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    syncStateToServer(state);
     return state;
   }
 
@@ -117,7 +161,7 @@
     getWeekCode: getWeekCode,
 
     init: function () {
-      var rawText = localStorage.getItem(this.key);
+      var rawText = localStorage.getItem(STORAGE_KEY);
       if (!localStorage.getItem(BLANK_MIGRATION_KEY)) {
         localStorage.setItem(BLANK_MIGRATION_KEY, "1");
         if (rawText) {
@@ -141,9 +185,9 @@
     },
 
     load: function () {
-      this.init();
+      global.RVState.init();
       try {
-        return normalizeState(JSON.parse(localStorage.getItem(this.key)));
+        return normalizeState(JSON.parse(localStorage.getItem(STORAGE_KEY)));
       } catch (e) {
         return persist(buildBlankState());
       }
@@ -154,13 +198,13 @@
     },
 
     saveGoals: function (goals) {
-      var state = this.load();
+      var state = global.RVState.load();
       state.goals = goals;
       return persist(state);
     },
 
     addFocusSession: function (session) {
-      var state = this.load();
+      var state = global.RVState.load();
       var item = Object.assign(
         {
           id: "fs-" + Date.now(),
@@ -206,17 +250,17 @@
     },
 
     getGoalColorKey: function (state, id) {
-      var g = this.getGoalById(state, id);
+      var g = global.RVState.getGoalById(state, id);
       return g ? g.colorKey || g.id : "none";
     },
 
     getGoalBadgeText: function (state, id) {
-      var g = this.getGoalById(state, id);
+      var g = global.RVState.getGoalById(state, id);
       return g ? g.code || "MT" : "Việc lẻ";
     },
 
     toggleTaskDone: function (id) {
-      var state = this.load();
+      var state = global.RVState.load();
       state.tasks.forEach(function (t) {
         if (t.id === id) t.done = !t.done;
       });
@@ -225,7 +269,7 @@
 
     resetToBlankWeek: function () {
       var blank = buildBlankState();
-      this.saveActiveFocus(null);
+      global.RVState.saveActiveFocus(null);
       return persist(blank);
     },
 
@@ -256,4 +300,5 @@
       }, 2600);
     },
   };
+  loadStateFromServer();
 })(window);
