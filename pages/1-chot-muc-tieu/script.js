@@ -7,6 +7,41 @@ var selectedWeek = {
   end: "2026-12-27",
   label: "Tuần 52 · 21/12/2026 - 27/12/2026"
 };
+var viewYear = 2026;
+var viewMonth = 11;
+
+function pad2(number) {
+  if (number < 10) {
+    return "0" + number;
+  }
+  return "" + number;
+}
+
+function dateText(date) {
+  return date.getFullYear() + "-" + pad2(date.getMonth() + 1) + "-" + pad2(date.getDate());
+}
+
+function dateLabel(date) {
+  return pad2(date.getDate()) + "/" + pad2(date.getMonth() + 1) + "/" + date.getFullYear();
+}
+
+function weekNumberOf(monday) {
+  var thursday = new Date(monday.getFullYear(), monday.getMonth(), monday.getDate() + 3);
+  var yearStart = new Date(thursday.getFullYear(), 0, 1);
+  var dayCount = Math.round((thursday - yearStart) / 86400000) + 1;
+  return Math.ceil(dayCount / 7);
+}
+
+function makeWeek(monday) {
+  var sunday = new Date(monday.getFullYear(), monday.getMonth(), monday.getDate() + 6);
+  var weekNumber = weekNumberOf(monday);
+  return {
+    code: "W" + pad2(weekNumber),
+    start: dateText(monday),
+    end: dateText(sunday),
+    label: "Tuần " + weekNumber + " · " + dateLabel(monday) + " - " + dateLabel(sunday)
+  };
+}
 
 function selectWeekRow(row) {
   var rows = document.querySelectorAll(".mt-week-row");
@@ -21,17 +56,79 @@ function selectWeekRow(row) {
   document.getElementById("mt-week-selected").textContent = selectedWeek.label;
 }
 
-function startWeekPicker() {
-  var state = S.load();
+function renderWeekPicker() {
+  document.getElementById("mt-week-month").textContent =
+    "Tháng " + (viewMonth + 1) + "/" + viewYear;
+  var firstDay = new Date(viewYear, viewMonth, 1);
+  var lastDay = new Date(viewYear, viewMonth + 1, 0);
+  var offset = (firstDay.getDay() + 6) % 7;
+  var monday = new Date(viewYear, viewMonth, 1 - offset);
+  var html = "";
+  while (monday <= lastDay) {
+    var week = makeWeek(monday);
+    var rowClass = "mt-week-row";
+    if (week.start === selectedWeek.start) {
+      rowClass = rowClass + " is-selected";
+    }
+    html = html + '<button type="button" class="' + rowClass + '"';
+    html = html + ' data-week-code="' + week.code + '"';
+    html = html + ' data-week-start="' + week.start + '"';
+    html = html + ' data-week-end="' + week.end + '"';
+    html = html + ' data-week-label="' + week.label + '">';
+    for (var i = 0; i < 7; i++) {
+      var day = new Date(monday.getFullYear(), monday.getMonth(), monday.getDate() + i);
+      if (day.getMonth() === viewMonth) {
+        html = html + "<span>" + day.getDate() + "</span>";
+      } else {
+        html = html + '<span class="is-out">' + day.getDate() + "</span>";
+      }
+    }
+    html = html + "</button>";
+    monday = new Date(monday.getFullYear(), monday.getMonth(), monday.getDate() + 7);
+  }
+  document.getElementById("mt-week-rows").innerHTML = html;
   var rows = document.querySelectorAll(".mt-week-row");
-  for (var i = 0; i < rows.length; i++) {
-    rows[i].addEventListener("click", function () {
+  for (var j = 0; j < rows.length; j++) {
+    rows[j].addEventListener("click", function () {
       selectWeekRow(this);
     });
-    if (rows[i].dataset.weekStart === state.weekStart) {
-      selectWeekRow(rows[i]);
+  }
+  document.getElementById("mt-week-selected").textContent = selectedWeek.label;
+}
+
+function changeMonth(step) {
+  viewMonth = viewMonth + step;
+  if (viewMonth < 0) {
+    viewMonth = 11;
+    viewYear = viewYear - 1;
+  }
+  if (viewMonth > 11) {
+    viewMonth = 0;
+    viewYear = viewYear + 1;
+  }
+  renderWeekPicker();
+}
+
+function startWeekPicker() {
+  var state = S.load();
+  if (state.weekStart) {
+    var parts = state.weekStart.split("-");
+    var saved = new Date(Number(parts[0]), Number(parts[1]) - 1, Number(parts[2]));
+    if (!isNaN(saved.getTime())) {
+      var offset = (saved.getDay() + 6) % 7;
+      var monday = new Date(saved.getFullYear(), saved.getMonth(), saved.getDate() - offset);
+      selectedWeek = makeWeek(monday);
+      viewYear = monday.getFullYear();
+      viewMonth = monday.getMonth();
     }
   }
+  document.getElementById("mt-week-prev").addEventListener("click", function () {
+    changeMonth(-1);
+  });
+  document.getElementById("mt-week-next").addEventListener("click", function () {
+    changeMonth(1);
+  });
+  renderWeekPicker();
 }
 
 function escapeHtml(text) {

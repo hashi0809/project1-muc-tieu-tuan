@@ -293,3 +293,24 @@
     grid-template-columns: 1fr;
   }
 }
+
+.mt-week-nav {
+  display: inline-flex;
+  gap: 6px;
+}
+.mt-week-nav-btn {
+  width: 28px;
+  height: 28px;
+  border: 1.5px solid var(--rv-border-soft);
+  border-radius: var(--rv-radius-pill);
+  background: var(--rv-tint-strong);
+  color: var(--rv-teal-dark);
+  font: inherit;
+  font-size: 14px;
+  font-weight: 800;
+  cursor: pointer;
+  padding: 0;
+}
+.mt-week-nav-btn:hover {
+  border-color: var(--rv-teal);
+}
