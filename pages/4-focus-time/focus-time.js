@@ -314,7 +314,6 @@
         finishSession(false);
       });
 
-    // Track tab leaves during active focus session
     document.addEventListener("visibilitychange", function () {
       if (document.hidden && activeSession) {
         activeSession.leaveCount = (activeSession.leaveCount || 0) + 1;

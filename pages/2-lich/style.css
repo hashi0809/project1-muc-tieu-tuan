@@ -947,7 +947,7 @@ body {
     font-size: 10.5px;
   }
 }
-/* Thẻ mục tiêu tuần dạng card giống thẻ công việc */
+
 .goal-card-item {
   background: #ffffff;
   border: 1.5px solid var(--rv-border-soft, #d7e3de);
