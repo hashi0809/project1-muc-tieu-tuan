@@ -346,13 +346,14 @@
   gap: 6px;
   white-space: nowrap;
 }
-.mt-budget-input {
-  flex: 0 0 64px;
-  width: 64px;
-  min-width: 64px;
-  max-width: 64px;
+#mt-step-2 .mt-budget-box .mt-budget-top .mt-budget-mins input.rv-input.mt-budget-input {
+  flex: 0 0 90px;
+  width: 90px;
+  min-width: 90px;
+  max-width: 90px;
   height: 36px;
   padding: 0 8px;
+  box-sizing: border-box;
   text-align: right;
   font-weight: 700;
 }
