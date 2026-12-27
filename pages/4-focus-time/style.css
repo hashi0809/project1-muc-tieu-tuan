@@ -3,8 +3,10 @@
 .ft-main {
   flex: 1;
   min-width: 0;
+  width: 100%;
   max-width: 1524px;
-  padding: 24px 36px 96px;
+  margin-left: 0;
+  padding: 24px 36px 36px;
 }
 
 .ft-header {
@@ -12,7 +14,16 @@
   align-items: flex-start;
   justify-content: space-between;
   gap: 16px;
-  margin-bottom: 22px;
+  margin-bottom: 20px;
+}
+
+.ft-header .rv-page-title {
+  font-size: 28px;
+}
+
+.ft-header .rv-page-subtitle {
+  margin-top: 2px;
+  font-size: 13px;
 }
 
 .ft-card {
@@ -24,7 +35,7 @@
 
 /* Top Focus Timer Card */
 .ft-timer-card {
-  padding: 46px 28px;
+  padding: 40px 28px;
   text-align: center;
   min-height: 276px;
   display: flex;
@@ -168,11 +179,12 @@
   display: grid;
   grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
   gap: 20px;
-  align-items: start;
+  align-items: stretch;
 }
 
 .ft-panel {
-  padding: 20px 22px 24px;
+  padding: 18px 22px 22px;
+  min-height: 100%;
 }
 
 .ft-panel-head {
@@ -329,7 +341,7 @@
 /* Responsive */
 @media (max-width: 960px) {
   .ft-main {
-    padding: 20px 18px 96px;
+    padding: 20px 18px 32px;
   }
 
   .ft-bottom-grid {
@@ -340,7 +352,7 @@
 @media (max-width: 768px) {
   .ft-main {
     margin-left: 0;
-    padding: 16px 14px calc(150px + env(safe-area-inset-bottom));
+    padding: 16px 14px 28px;
   }
 
   .ft-timer-card {
@@ -361,19 +373,3 @@
   }
 }
 
-#ft-btn-add {
-  position: fixed;
-  left: calc(50% + (var(--rv-sidebar-width) / 2));
-  bottom: 22px;
-  transform: translateX(-50%);
-  z-index: 30;
-}
-#ft-btn-add:hover {
-  transform: translateX(-50%) translateY(-1px);
-}
-@media (max-width: 768px) {
-  #ft-btn-add {
-    left: 50%;
-    bottom: calc(76px + env(safe-area-inset-bottom));
-  }
-}

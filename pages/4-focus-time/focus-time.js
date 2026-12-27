@@ -130,7 +130,7 @@
 
     if (todayTasks.length === 0) {
       listEl.innerHTML =
-        '<div class="rv-empty-box">Chưa có việc nào cho hôm nay. Bấm "+ Thêm việc" để tạo việc mới.</div>';
+        '<div class="rv-empty-box">Chưa có việc nào cho hôm nay.</div>';
       return;
     }
 
@@ -171,7 +171,7 @@
       btn.addEventListener("click", function (e) {
         e.stopPropagation();
         S.toggleTaskDone(btn.dataset.toggleTask);
-        renderTodayTasks();
+      renderTodayTasks();
       });
     });
 
@@ -228,16 +228,6 @@
       .join("");
   }
 
-  function renderGoalSubtitle() {
-    var el = document.getElementById("ft-goal-subtitle");
-    if (!el) return;
-    var state = S.load();
-    var names = (state.goals || [])
-      .filter(function (g) { return g && g.name && g.name.trim(); })
-      .map(function (g) { return g.code + " — " + g.name; });
-    el.textContent = names.length ? "Mục tiêu tuần: " + names.join(" · ") : "Chưa chốt mục tiêu tuần này.";
-  }
-
   // Khởi tạo trang Focus time: khôi phục phiên đang chạy (nếu có) và gắn các sự kiện người dùng
   document.addEventListener("DOMContentLoaded", function () {
     S.init();
@@ -260,7 +250,6 @@
       renderTimerView();
     }
 
-    renderGoalSubtitle();
     renderTodayTasks();
     renderSessions();
 
@@ -300,19 +289,8 @@
       }
     });
 
-    // Nút nổi "+ Thêm việc" mở modal tạo việc cho ngày hôm nay
-    document
-      .getElementById("ft-btn-add")
-      .addEventListener("click", function () {
-        var state = S.load();
-        if (window.RVModals && window.RVModals.openTaskModal) {
-          window.RVModals.openTaskModal({ date: state.todayDate });
-        }
-      });
-
     // Đồng bộ lại danh sách khi modal thêm/sửa/xóa việc
     window.addEventListener("rv:data-changed", function () {
-      renderGoalSubtitle();
       renderTodayTasks();
       renderSessions();
     });
