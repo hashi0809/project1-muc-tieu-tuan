@@ -273,6 +273,7 @@ function renderStep2() {
     html = html + '<input class="rv-input mt-budget-input" id="mt-budget-' + goal.id + '"';
     html = html + ' data-budget-id="' + goal.id + '"';
     html = html + ' type="number" min="10" max="10080" value="' + goal.budgetMinutes + '"';
+    html = html + ' style="width:90px;min-width:90px;max-width:90px;flex:0 0 90px;height:36px;padding:0 8px;box-sizing:border-box;text-align:right;font-weight:700"';
     html = html + ' aria-label="Quỹ phút ' + escapeHtml(goal.code) + '">';
     html = html + '<span class="mt-budget-unit">phút</span>';
     html = html + "</span>";
