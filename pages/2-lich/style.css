@@ -632,7 +632,7 @@ body {
 
 .day-layout {
   display: grid;
-  grid-template-columns: 1fr 310px;
+  grid-template-columns: 300px 1fr;
   gap: 22px;
   align-items: start;
 }
