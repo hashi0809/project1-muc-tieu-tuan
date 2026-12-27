@@ -15,7 +15,10 @@ function todoEscapeHtml(text) {
 }
 
 function todoEnsureState(rawState) {
-  const state = rawState && typeof rawState === "object" ? rawState : {};
+  let state = rawState;
+  if (!state || typeof state !== "object") {
+    state = {};
+  }
   if (!Array.isArray(state.goals)) {
     state.goals = [];
   }
@@ -45,7 +48,10 @@ function todoGetGoalText(state, goalId) {
   }
   const goalName = String(goal.name || "");
   if (goal.code) {
-    return goalName ? goal.code + " — " + goalName : String(goal.code);
+    if (goalName) {
+      return goal.code + " — " + goalName;
+    }
+    return String(goal.code);
   }
   return goalName || "Mục tiêu";
 }

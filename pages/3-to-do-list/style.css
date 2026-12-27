@@ -307,7 +307,6 @@
 .todo-quadrant.is-lam-ngay {
   border-color: var(--rv-danger-border);
 }
-
 .todo-quadrant.is-lam-ngay .todo-quadrant-head {
   background: var(--rv-q1-bg);
 }
