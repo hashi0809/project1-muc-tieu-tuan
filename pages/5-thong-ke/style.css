@@ -25,12 +25,12 @@
 /* 4-column KPI row */
 .tk-kpi-grid {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 18px;
 }
 
 .tk-kpi-card {
-  padding: 24px 24px 22px;
+  padding: 18px 20px 16px;
   display: flex;
   flex-direction: column;
   align-items: flex-start;
@@ -68,9 +68,9 @@
 }
 
 .tk-kpi-label {
-  font-size: 13.5px;
-  font-weight: 500;
-  color: var(--rv-muted);
+  font-size: 16px;
+  font-weight: 800;
+  color: var(--rv-teal-dark);
   line-height: 1.4;
 }
 
@@ -285,4 +285,54 @@
   .tk-kpi-grid {
     grid-template-columns: 1fr;
   }
+}
+
+.tk-kpi-main {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  width: 100%;
+  padding: 0;
+  border: none;
+  background: transparent;
+  text-align: left;
+  cursor: pointer;
+  font: inherit;
+}
+.tk-kpi-toggle {
+  padding: 0;
+  border: none;
+  background: transparent;
+  color: var(--rv-teal-dark);
+  font: inherit;
+  font-size: 13.5px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.tk-kpi-detail {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  width: 100%;
+  padding-top: 10px;
+  border-top: 1px solid var(--rv-border-soft);
+}
+.tk-kpi-detail[hidden] { display: none; }
+.tk-kpi-detail-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  width: 100%;
+  padding: 8px 10px;
+  border: 1px solid var(--rv-border-soft);
+  border-radius: var(--rv-radius-btn);
+  background: var(--rv-card-muted);
+  color: var(--rv-text);
+  font: inherit;
+  font-size: 13.5px;
+  font-weight: 600;
+  text-align: left;
+  cursor: pointer;
 }

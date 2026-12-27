@@ -264,16 +264,22 @@ function renderStep2() {
   var html = "";
   for (var i = 0; i < activeGoals.length; i++) {
     var goal = activeGoals[i];
-    html = html + '<div class="rv-field">';
-    html = html + '<label class="rv-label" for="mt-budget-' + goal.id + '">';
-    html = html + escapeHtml(goal.code + " — " + goal.name);
-    html = html + "</label>";
-    html = html + '<div class="mt-budget-row">';
-    html = html + '<input class="rv-input" id="mt-budget-' + goal.id + '"';
+    html = html + '<div class="mt-budget-box">';
+    html = html + '<div class="mt-budget-top">';
+    html = html + '<span class="rv-goal-chip is-' + goal.colorKey + '">';
+    html = html + escapeHtml(goal.code);
+    html = html + "</span>";
+    html = html + '<span class="mt-budget-mins">';
+    html = html + '<input class="rv-input mt-budget-input" id="mt-budget-' + goal.id + '"';
     html = html + ' data-budget-id="' + goal.id + '"';
-    html = html + ' type="number" min="10" max="10080" value="' + goal.budgetMinutes + '">';
+    html = html + ' type="number" min="10" max="10080" value="' + goal.budgetMinutes + '"';
+    html = html + ' aria-label="Quỹ phút ' + escapeHtml(goal.code) + '">';
     html = html + '<span class="mt-budget-unit">phút</span>';
+    html = html + "</span>";
     html = html + "</div>";
+    html = html + '<label class="mt-budget-name" for="mt-budget-' + goal.id + '" title="' + escapeHtml(goal.name) + '">';
+    html = html + escapeHtml(goal.name);
+    html = html + "</label>";
     html = html + "</div>";
   }
   container.innerHTML = html;
@@ -300,16 +306,16 @@ function renderStep3() {
   for (var j = 0; j < activeGoals.length; j++) {
     var goal = activeGoals[j];
     html = html + '<div class="mt-confirm-item">';
-    html = html + '<div class="mt-confirm-left">';
+    html = html + '<div class="mt-confirm-top">';
     html = html + '<span class="rv-goal-chip is-' + goal.colorKey + '">';
     html = html + escapeHtml(goal.code);
     html = html + "</span>";
-    html = html + '<span class="mt-confirm-name">';
-    html = html + escapeHtml(goal.name);
-    html = html + "</span>";
-    html = html + "</div>";
     html = html + '<span class="mt-confirm-mins">';
     html = html + formatNumberVi(goal.budgetMinutes) + " phút";
+    html = html + "</span>";
+    html = html + "</div>";
+    html = html + '<span class="mt-confirm-name" title="' + escapeHtml(goal.name) + '">';
+    html = html + escapeHtml(goal.name);
     html = html + "</span>";
     html = html + "</div>";
   }

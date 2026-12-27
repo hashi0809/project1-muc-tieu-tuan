@@ -354,11 +354,16 @@
     });
 
     document
-      .getElementById("tk-btn-add")
+      .getElementById("tk-total-toggle")
       .addEventListener("click", function () {
-        var state = S.load();
-        if (window.RVModals && window.RVModals.openTaskModal) {
-          window.RVModals.openTaskModal({ date: state.todayDate });
+        var detail = document.getElementById("tk-total-detail");
+        var toggle = document.getElementById("tk-total-toggle");
+        if (detail.hidden) {
+          detail.hidden = false;
+          toggle.setAttribute("aria-expanded", "true");
+        } else {
+          detail.hidden = true;
+          toggle.setAttribute("aria-expanded", "false");
         }
       });
 
