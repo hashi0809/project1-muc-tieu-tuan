@@ -63,7 +63,7 @@
         <!-- KPI: nhãn trên, số dưới; Tổng việc gộp quan trọng/không quan trọng vào dropdown -->
         <section class="tk-kpi-grid" aria-label="Chỉ số tổng quan tuần">
           <div class="tk-card tk-kpi-card">
-            <button type="button" class="tk-kpi-main" data-kpi-filter="all">
+            <button type="button" class="tk-kpi-main is-interactive" data-kpi-filter="all">
               <span class="tk-kpi-label">Tổng việc đã xong</span>
               <strong class="tk-kpi-value" id="tk-total-val">0/0</strong>
             </button>
@@ -84,8 +84,11 @@
           </div>
 
           <div class="tk-card tk-kpi-card">
-            <span class="tk-kpi-label" id="tk-ratio-label">Thời gian cho việc quan trọng (0/0 phút)</span>
-            <strong class="tk-kpi-value" id="tk-ratio-val">0%</strong>
+            <button type="button" class="tk-kpi-main is-interactive" data-kpi-filter="important">
+              <span class="tk-kpi-label" id="tk-ratio-label">Thời gian cho việc quan trọng</span>
+              <strong class="tk-kpi-value" id="tk-ratio-val">0%</strong>
+              <span class="tk-kpi-sub" id="tk-ratio-sub">0/0 phút</span>
+            </button>
           </div>
         </section>
 

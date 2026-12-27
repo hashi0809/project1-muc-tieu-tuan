@@ -161,7 +161,9 @@
     document.getElementById("tk-ratio-val").textContent =
       `${stats.importantPct}%`;
     document.getElementById("tk-ratio-label").textContent =
-      `Thời gian cho việc quan trọng (${stats.importantMinutes}/${stats.totalMinutes} phút)`;
+      "Thời gian cho việc quan trọng";
+    document.getElementById("tk-ratio-sub").textContent =
+      `${stats.importantMinutes}/${stats.totalMinutes} phút`;
 
     // Danh sách ngày quá tải
     var overloadEl = document.getElementById("tk-overload-line");

@@ -40,21 +40,36 @@
   width: 100%;
 }
 
-.tk-kpi-card.is-interactive {
+.tk-kpi-card.is-interactive,
+.tk-kpi-main.is-interactive {
   cursor: pointer;
   transition:
+    background-color 0.15s ease,
     border-color 0.15s ease,
     transform 0.12s ease,
     box-shadow 0.15s ease;
 }
 
 .tk-kpi-card.is-interactive:hover {
+  background: var(--rv-tint);
   border-color: var(--rv-teal);
   box-shadow: 0 4px 14px rgba(13, 101, 91, 0.1);
   transform: translateY(-1px);
 }
 
-.tk-kpi-card.is-interactive:focus-visible {
+.tk-kpi-main.is-interactive {
+  padding: 6px 8px;
+  margin: -6px -8px;
+  width: calc(100% + 16px);
+  border-radius: var(--rv-radius-btn);
+}
+
+.tk-kpi-main.is-interactive:hover {
+  background: var(--rv-tint);
+}
+
+.tk-kpi-card.is-interactive:focus-visible,
+.tk-kpi-main.is-interactive:focus-visible {
   outline: 2px solid var(--rv-teal);
   outline-offset: 2px;
 }
@@ -72,6 +87,13 @@
   font-weight: 800;
   color: var(--rv-teal-dark);
   line-height: 1.4;
+}
+
+.tk-kpi-sub {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--rv-muted);
+  line-height: 1.35;
 }
 
 .tk-chevron {
@@ -245,6 +267,10 @@
 @media (max-width: 960px) {
   .tk-main {
     padding: 20px 18px 96px;
+  }
+
+  .tk-kpi-label {
+    font-size: 15px;
   }
 }
 
