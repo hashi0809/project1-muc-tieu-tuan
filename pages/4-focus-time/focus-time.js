@@ -120,70 +120,6 @@
     }
   }
 
-  // Bước 0 — Start Focus Session: hiển thị danh sách Việc hôm nay để tham chiếu / đánh dấu hoàn thành
-  function renderTodayTasks() {
-    var state = S.load();
-    var todayTasks = state.tasks.filter(function (t) {
-      return t.date === state.todayDate;
-    });
-    var listEl = document.getElementById("ft-today-list");
-
-    if (todayTasks.length === 0) {
-      listEl.innerHTML =
-        '<div class="rv-empty-box">Chưa có việc nào cho hôm nay. Bấm "+ Thêm việc" để tạo việc mới.</div>';
-      return;
-    }
-
-    listEl.innerHTML = todayTasks
-      .map(function (t) {
-        var colorKey = S.getGoalColorKey(state, t.goalId);
-        var badgeText = S.getGoalBadgeText(state, t.goalId);
-        var statusText = t.done ? "Đã xong" : "Chưa xong";
-        var toggleLabel = t.done
-          ? `Đánh dấu chưa xong: ${t.name}`
-          : `Đánh dấu đã xong: ${t.name}`;
-
-        return `
-          <div class="ft-task-row${t.done ? " is-done" : ""}" data-task-id="${S.escapeHtml(t.id)}">
-            <div class="ft-task-left">
-              <button
-                type="button"
-                class="rv-check-circle${t.done ? " is-checked" : ""}"
-                data-toggle-task="${S.escapeHtml(t.id)}"
-                aria-label="${S.escapeHtml(toggleLabel)}"
-                aria-pressed="${t.done ? "true" : "false"}"
-              >${t.done ? "✓" : ""}</button>
-              <div class="ft-task-info">
-                <div class="ft-task-name">${S.escapeHtml(t.name)}</div>
-                <div class="ft-task-meta">
-                  <span class="rv-goal-chip is-${S.escapeHtml(colorKey)}">${S.escapeHtml(badgeText)}</span>
-                  <span class="ft-task-mins">${S.escapeHtml(`${t.minutes} phút`)}</span>
-                </div>
-              </div>
-            </div>
-            <span class="ft-task-status">${S.escapeHtml(statusText)}</span>
-          </div>
-        `;
-      })
-      .join("");
-
-    listEl.querySelectorAll("[data-toggle-task]").forEach(function (btn) {
-      btn.addEventListener("click", function (e) {
-        e.stopPropagation();
-        S.toggleTaskDone(btn.dataset.toggleTask);
-        renderTodayTasks();
-      });
-    });
-
-    listEl.querySelectorAll("[data-task-id]").forEach(function (row) {
-      row.addEventListener("click", function () {
-        if (window.RVModals && window.RVModals.openTaskDetailModal) {
-          window.RVModals.openTaskDetailModal(row.dataset.taskId);
-        }
-      });
-    });
-  }
-
   // Tiện ích hiển thị thời lượng đã tập trung của một phiên
   function formatSessionDuration(session) {
     if (session.actualMinutes > 0) {
@@ -261,7 +197,6 @@
     }
 
     renderGoalSubtitle();
-    renderTodayTasks();
     renderSessions();
 
     // Bước 1 — Start Focus Session: kiểm tra thời lượng hợp lệ (1–240 phút) và bắt đầu phiên
@@ -300,21 +235,10 @@
       }
     });
 
-    // Nút nổi "+ Thêm việc" mở modal tạo việc cho ngày hôm nay
-    document
-      .getElementById("ft-btn-add")
-      .addEventListener("click", function () {
-        var state = S.load();
-        if (window.RVModals && window.RVModals.openTaskModal) {
-          window.RVModals.openTaskModal({ date: state.todayDate });
-        }
-      });
-
-    // Đồng bộ lại danh sách khi modal thêm/sửa/xóa việc
+    // Đồng bộ lại khi dữ liệu chung thay đổi
     window.addEventListener("rv:data-changed", function () {
       renderGoalSubtitle();
-      renderTodayTasks();
-      renderSessions();
+        renderSessions();
     });
   });
 })();
