@@ -300,5 +300,21 @@
       }
     });
 
+    // Nút nổi "+ Thêm việc" mở modal tạo việc cho ngày hôm nay
+    document
+      .getElementById("ft-btn-add")
+      .addEventListener("click", function () {
+        var state = S.load();
+        if (window.RVModals && window.RVModals.openTaskModal) {
+          window.RVModals.openTaskModal({ date: state.todayDate });
+        }
+      });
+
+    // Đồng bộ lại danh sách khi modal thêm/sửa/xóa việc
+    window.addEventListener("rv:data-changed", function () {
+      renderGoalSubtitle();
+      renderTodayTasks();
+      renderSessions();
+    });
   });
 })();
