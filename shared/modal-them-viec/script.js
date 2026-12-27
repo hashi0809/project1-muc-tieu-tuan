@@ -6,7 +6,7 @@ if (!window.RVState) {
       if (!savedText) {
         return { goals: [], tasks: [] };
       }
-      return JSON.parse(savedText);
+      try { return JSON.parse(savedText); } catch (e) { return null; }
     }
   };
 }
@@ -21,6 +21,7 @@ if (!window.RVToast) {
 
 var S = window.RVState;
 var originalLoad = S.load;
+var originalSave = S.save;
 
 function twoDigits(number) {
   if (number < 10) {
@@ -38,6 +39,9 @@ function todayStr() {
 }
 
 function saveState(state) {
+  if (originalSave) {
+    return originalSave(state);
+  }
   var key = S.key;
   if (!key) {
     key = "ro-viec-state-v1";
@@ -126,7 +130,7 @@ function loadDraftTask() {
   if (!savedText) {
     return null;
   }
-  return JSON.parse(savedText);
+  try { return JSON.parse(savedText); } catch (e) { return null; }
 }
 
 function clearDraftTask() {
@@ -313,6 +317,15 @@ function addOrUpdateTask(payload, swapId) {
 
   if (payload.group && state.groups.indexOf(payload.group) === -1) {
     state.groups.push(payload.group);
+  }
+  if (payload.group) {
+    if (!Array.isArray(state.lists)) state.lists = [];
+    var hasList = false;
+    for (var li = 0; li < state.lists.length; li++) {
+      var ln = typeof state.lists[li] === "string" ? state.lists[li] : state.lists[li].name;
+      if (ln === payload.group) hasList = true;
+    }
+    if (!hasList) state.lists.push({ id: "list-" + Date.now(), name: payload.group, group: payload.group });
   }
   if (payload.importanceLabel && state.importanceLevels.indexOf(payload.importanceLabel) === -1) {
     state.importanceLevels.push(payload.importanceLabel);
@@ -846,7 +859,7 @@ function openTaskModal(options) {
   }
 
   document.getElementById("rv-input-name").value = source.name || "";
-  var groupValue = source.group;
+  var groupValue = options.group || source.group;
   if (!groupValue) {
     groupValue = state.groups[0];
   }
@@ -887,7 +900,9 @@ function openTaskModal(options) {
       importanceLabel = "Thấp";
     }
   }
-  document.getElementById("rv-input-importance").value = importanceLabel;
+  var impEl = document.getElementById("rv-input-importance");
+  impEl.value = importanceLabel;
+  delete impEl.dataset.edited;
   document.getElementById("rv-input-minutes").value = source.minutes || 30;
 
   var dateValue = options.date;
@@ -1114,6 +1129,14 @@ function bindToggleButtons(root) {
 
   document.getElementById("rv-input-importance").addEventListener("input", function () {
     this.dataset.edited = "1";
+    var label = this.value.trim().toLowerCase();
+    if (label === "cao" || label === "rất cao") {
+      setToggleButtons("important", true);
+    } else if (label === "thấp" || label === "vừa") {
+      setToggleButtons("important", false);
+    }
+    var form = readFormState();
+    applyToggleUI(form.important, form.urgent);
   });
 }
 
@@ -1132,6 +1155,10 @@ function bindGoalSelect() {
 
   document.getElementById("rv-btn-create-goal").addEventListener("click", function () {
     var input = document.getElementById("rv-input-new-goal");
+    if (!input.value.trim()) {
+      window.RVToast.show("Nhập tên mục tiêu mới đã.");
+      return;
+    }
     var createdGoal = S.createGoalInline(input.value);
     if (!createdGoal) {
       window.RVToast.show("Đã đạt tối đa 3 mục tiêu trong tuần.");
@@ -1166,8 +1193,8 @@ function saveTaskFromForm(taskBackdrop) {
     showFormError("Vui lòng chọn ngày làm việc.");
     return;
   }
-  if (!minutes || minutes < 1) {
-    showFormError("Thời gian thực hiện phải lớn hơn 0 phút.");
+  if (!minutes || minutes < 1 || minutes > 720) {
+    showFormError("Thời gian thực hiện phải từ 1 đến 720 phút.");
     return;
   }
   errorBox.hidden = true;
@@ -1297,6 +1324,7 @@ function bindDetailModalButtons(detailBackdrop) {
     if (!currentDetailTaskId) {
       return;
     }
+    if (!window.confirm("Xóa việc này?")) return;
     S.deleteTask(currentDetailTaskId);
     closeBackdrop(detailBackdrop);
     window.RVToast.show("Đã xóa việc.");

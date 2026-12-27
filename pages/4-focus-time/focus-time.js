@@ -130,7 +130,7 @@
 
     if (todayTasks.length === 0) {
       listEl.innerHTML =
-        '<div class="rv-empty-box">Chưa có việc nào cho hôm nay. Bấm "+ Thêm việc" để tạo việc mới.</div>';
+        '<div class="rv-empty-box">Chưa có việc nào cho hôm nay.</div>';
       return;
     }
 
@@ -171,7 +171,7 @@
       btn.addEventListener("click", function (e) {
         e.stopPropagation();
         S.toggleTaskDone(btn.dataset.toggleTask);
-        renderTodayTasks();
+      renderTodayTasks();
       });
     });
 
@@ -288,16 +288,6 @@
         S.saveActiveFocus(activeSession);
       }
     });
-
-    // Nút nổi "+ Thêm việc" mở modal tạo việc cho ngày hôm nay
-    document
-      .getElementById("ft-btn-add")
-      .addEventListener("click", function () {
-        var state = S.load();
-        if (window.RVModals && window.RVModals.openTaskModal) {
-          window.RVModals.openTaskModal({ date: state.todayDate });
-        }
-      });
 
     // Đồng bộ lại danh sách khi modal thêm/sửa/xóa việc
     window.addEventListener("rv:data-changed", function () {

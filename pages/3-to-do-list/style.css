@@ -3,12 +3,15 @@
 }
 
 .todo-head {
-  display: flex;
-  align-items: flex-end;
-  justify-content: space-between;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
   gap: 16px;
-  flex-wrap: wrap;
   padding-bottom: 18px;
+}
+
+.todo-head .todo-fab-add {
+  justify-self: center;
 }
 
 .todo-heading {
@@ -30,6 +33,7 @@
 }
 
 .todo-toolbar {
+  justify-self: end;
   display: flex;
   align-items: center;
   gap: 10px;
@@ -303,7 +307,6 @@
 .todo-quadrant.is-lam-ngay {
   border-color: var(--rv-danger-border);
 }
-
 .todo-quadrant.is-lam-ngay .todo-quadrant-head {
   background: var(--rv-q1-bg);
 }
@@ -436,6 +439,15 @@
 }
 
 @media (max-width: 768px) {
+  .todo-head {
+    grid-template-columns: 1fr;
+    justify-items: center;
+    text-align: center;
+  }
+  .todo-toolbar {
+    justify-self: center;
+    justify-content: center;
+  }
   .todo-page {
     padding-bottom: 120px;
   }

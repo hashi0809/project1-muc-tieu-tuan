@@ -7,10 +7,10 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../../shared/css/tokens.css">
-  <link rel="stylesheet" href="../../shared/css/common.css">
-  <link rel="stylesheet" href="../../shared/css/sidebar.css">
-  <link rel="stylesheet" href="../../shared/css/modal.css">
+  <link rel="stylesheet" href="../../shared/tokens.css">
+  <link rel="stylesheet" href="../../shared/common.css">
+  <link rel="stylesheet" href="../../shared/sidebar.css?v=27-12-185500">
+  <link rel="stylesheet" href="../../shared/modal-them-viec/style.css">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -50,6 +50,7 @@
           <h1 class="todo-title">To-do list</h1>
           <p class="todo-sub">Tìm, lọc và tạo danh sách mới</p>
         </div>
+        <button type="button" class="rv-fab-add todo-fab-add" id="todo-add">+ Thêm việc</button>
         <div class="todo-toolbar">
           <input
             class="rv-input todo-search"
@@ -124,13 +125,12 @@
 
       <section class="todo-board todo-list-view" id="todo-board" aria-label="Bảng công việc theo 4 nhóm"></section>
 
-      <button type="button" class="rv-fab-add todo-fab-add" id="todo-add">+ Thêm việc</button>
     </main>
   </div>
 
-  <script src="../../shared/js/state.js"></script>
+  <script src="../../shared/state.js"></script>
   <script src="../../shared/sidebar.js"></script>
-  <script src="../../shared/js/modal.js"></script>
+  <script src="../../shared/modal-them-viec/script.js"></script>
   <script src="script.js"></script>
 </body>
 </html>

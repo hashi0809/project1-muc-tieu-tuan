@@ -10,11 +10,11 @@
       href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="../../shared/css/tokens.css" />
-    <link rel="stylesheet" href="../../shared/css/common.css" />
-    <link rel="stylesheet" href="../../shared/css/sidebar.css" />
-    <link rel="stylesheet" href="../../shared/css/modal.css" />
-    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="../../shared/tokens.css" />
+    <link rel="stylesheet" href="../../shared/common.css" />
+    <link rel="stylesheet" href="../../shared/sidebar.css?v=27-12-185500" />
+    <link rel="stylesheet" href="../../shared/modal-them-viec/style.css" />
+    <link rel="stylesheet" href="style.css?v=27-12-180500" />
   </head>
   <body>
     <div class="rv-app">
@@ -28,21 +28,18 @@
       <img src="../../assets/icon/calender.svg" alt="Lịch">
       <span class="rv-nav-label">Lịch</span>
     </a>
-    <button type="button" class="nav-btn" disabled title="Chờ hợp nhất với phần của nhóm">
-      <a href="../3-to-do-list/index.html" aria-label="To-do list" style="flex:0 0 20px;height:20px;margin-right:-38px;position:relative;z-index:2"></a>
+    <a class="nav-btn" href="../3-to-do-list/index.html">
       <img src="../../assets/icon/layout.svg" alt="To-do list">
       <span class="rv-nav-label">To-do list</span>
-    </button>
-    <button type="button" class="nav-btn" disabled title="Chờ hợp nhất với phần của nhóm">
-      <a href="../4-focus-time/index.html" aria-label="Focus time" style="flex:0 0 20px;height:20px;margin-right:-38px;position:relative;z-index:2"></a>
+    </a>
+    <a class="nav-btn" href="../4-focus-time/index.html">
       <img src="../../assets/icon/target.svg" alt="Focus time">
       <span class="rv-nav-label">Focus time</span>
-    </button>
-    <button type="button" class="nav-btn" disabled title="Chờ hợp nhất với phần của nhóm">
-      <a href="../5-thong-ke/index.html" aria-label="Thống kê" style="flex:0 0 20px;height:20px;margin-right:-38px;position:relative;z-index:2"></a>
+    </a>
+    <a class="nav-btn" href="../5-thong-ke/index.html">
       <img src="../../assets/icon/chart.svg" alt="Thống kê">
       <span class="rv-nav-label">Thống kê</span>
-    </button>
+    </a>
     <a class="nav-btn active" href="../1-chot-muc-tieu/index.html">
       <img src="../../assets/icon/flat.svg" alt="Mục tiêu">
       <span class="rv-nav-label">Mục tiêu</span>
@@ -91,6 +88,7 @@
             
             <div class="mt-step-body" id="mt-step-1">
               <h2 class="mt-step-title">Bước 1 — Chọn mục tiêu</h2>
+              <div class="mt-step1-grid">
               <div class="mt-fields">
                 <div class="rv-field">
                   <label class="rv-label" for="mt-input-1">Mục tiêu 1</label>
@@ -123,6 +121,22 @@
                   />
                 </div>
               </div>
+              <div class="mt-week-picker">
+                <div class="mt-week-head">
+                  <span class="mt-week-title">Chọn tuần</span>
+                  <span class="mt-week-month" id="mt-week-month">Tháng 12/2026</span>
+                  <span class="mt-week-nav">
+                    <button type="button" class="mt-week-nav-btn" id="mt-week-prev" aria-label="Tháng trước">&lt;</button>
+                    <button type="button" class="mt-week-nav-btn" id="mt-week-next" aria-label="Tháng sau">&gt;</button>
+                  </span>
+                </div>
+                <div class="mt-week-days">
+                  <span>T2</span><span>T3</span><span>T4</span><span>T5</span><span>T6</span><span>T7</span><span>CN</span>
+                </div>
+                <div id="mt-week-rows"></div>
+                <p class="mt-week-selected" id="mt-week-selected">Tuần 52 · 21/12/2026 - 27/12/2026</p>
+              </div>
+              </div>
               <div class="mt-step-footer">
                 <button
                   type="button"
@@ -140,7 +154,7 @@
               <p class="mt-step-desc" id="mt-budget-summary">
                 Mỗi mục tiêu có quỹ phút riêng trong tuần. Tổng quỹ: 1.000 phút.
               </p>
-              <div class="mt-fields" id="mt-budget-fields"></div>
+              <div class="mt-budget-grid" id="mt-budget-fields"></div>
               <div class="mt-step-footer">
                 <button
                   type="button"
@@ -185,8 +199,8 @@
         </section>
       </div>
     </div>
-    <script src="../../shared/js/state.js"></script>
-    <script src="../../shared/js/sidebar.js"></script>
-    <script src="script.js"></script>
+    <script src="../../shared/state.js"></script>
+    <script src="../../shared/sidebar.js"></script>
+    <script src="script.js?v=27-12-180500"></script>
   </body>
 </html>

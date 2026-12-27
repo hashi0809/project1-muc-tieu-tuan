@@ -12,7 +12,7 @@
     />
     <link rel="stylesheet" href="../../shared/tokens.css" />
     <link rel="stylesheet" href="../../shared/common.css" />
-    <link rel="stylesheet" href="../../shared/sidebar.css" />
+    <link rel="stylesheet" href="../../shared/sidebar.css?v=27-12-185500" />
     <link rel="stylesheet" href="../../shared/modal-them-viec/style.css" />
     <link rel="stylesheet" href="style.css" />
   </head>
@@ -25,15 +25,15 @@
         </div>
         <nav class="nav">
           <button type="button" class="nav-btn" data-nav="lich">
-            <img src="../../assets/svg/calendar.svg" alt="" />
+            <img src="../../assets/icon/calender.svg" alt="" />
             <span class="rv-nav-label">Lịch</span>
           </button>
           <button type="button" class="nav-btn" data-nav="to-do-list">
-            <img src="../../assets/svg/layout-grid.svg" alt="" />
+            <img src="../../assets/icon/layout.svg" alt="" />
             <span class="rv-nav-label">To-do list</span>
           </button>
           <button type="button" class="nav-btn" data-nav="focus-time">
-            <img src="../../assets/svg/target.svg" alt="" />
+            <img src="../../assets/icon/target.svg" alt="" />
             <span class="rv-nav-label">Focus time</span>
           </button>
           <button
@@ -42,11 +42,11 @@
             data-nav="thong-ke"
             aria-current="page"
           >
-            <img src="../../assets/svg/chart-column.svg" alt="" />
+            <img src="../../assets/icon/chart.svg" alt="" />
             <span class="rv-nav-label">Thống kê</span>
           </button>
           <button type="button" class="nav-btn" data-nav="chot-muc-tieu">
-            <img src="../../assets/svg/flag.svg" alt="" />
+            <img src="../../assets/icon/flat.svg" alt="" />
             <span class="rv-nav-label">Mục tiêu</span>
           </button>
         </nav>
@@ -56,55 +56,39 @@
         <header class="tk-header">
           <div>
             <h1 class="rv-page-title">Thống kê tuần</h1>
-            <p class="rv-page-subtitle" id="tk-week-subtitle">
-              W49 · 30/11 – 04/12/2026
-            </p>
+            <p class="rv-page-subtitle" id="tk-week-subtitle"></p>
           </div>
         </header>
 
-        <!-- 4 KPI Cards -->
+        <!-- KPI: nhãn trên, số dưới; Tổng việc gộp quan trọng/không quan trọng vào dropdown -->
         <section class="tk-kpi-grid" aria-label="Chỉ số tổng quan tuần">
-          <button
-            type="button"
-            class="tk-card tk-kpi-card is-interactive"
-            data-kpi-filter="important"
-          >
-            <strong class="tk-kpi-value" id="tk-important-val">0/0</strong>
-            <span class="tk-kpi-label">
-              Việc quan trọng đã xong
-              <span class="tk-chevron" aria-hidden="true">›</span>
-            </span>
-          </button>
-
-          <button
-            type="button"
-            class="tk-card tk-kpi-card is-interactive"
-            data-kpi-filter="non-important"
-          >
-            <strong class="tk-kpi-value" id="tk-non-important-val">0/0</strong>
-            <span class="tk-kpi-label">
-              Việc không quan trọng đã xong
-              <span class="tk-chevron" aria-hidden="true">›</span>
-            </span>
-          </button>
-
-          <button
-            type="button"
-            class="tk-card tk-kpi-card is-interactive"
-            data-kpi-filter="all"
-          >
-            <strong class="tk-kpi-value" id="tk-total-val">0/0</strong>
-            <span class="tk-kpi-label">
-              Tổng việc đã xong
-              <span class="tk-chevron" aria-hidden="true">›</span>
-            </span>
-          </button>
+          <div class="tk-card tk-kpi-card">
+            <button type="button" class="tk-kpi-main is-interactive" data-kpi-filter="all">
+              <span class="tk-kpi-label">Tổng việc đã xong</span>
+              <strong class="tk-kpi-value" id="tk-total-val">0/0</strong>
+            </button>
+            <button type="button" class="tk-kpi-toggle" id="tk-total-toggle" aria-expanded="false" aria-controls="tk-total-detail">
+              Chi tiết quan trọng / không quan trọng
+              <span class="tk-chevron" aria-hidden="true">▾</span>
+            </button>
+            <div class="tk-kpi-detail" id="tk-total-detail" hidden>
+              <button type="button" class="tk-kpi-detail-row" data-kpi-filter="important">
+                <span>Việc quan trọng đã xong</span>
+                <strong id="tk-important-val">0/0</strong>
+              </button>
+              <button type="button" class="tk-kpi-detail-row" data-kpi-filter="non-important">
+                <span>Việc không quan trọng đã xong</span>
+                <strong id="tk-non-important-val">0/0</strong>
+              </button>
+            </div>
+          </div>
 
           <div class="tk-card tk-kpi-card">
-            <strong class="tk-kpi-value" id="tk-ratio-val">0%</strong>
-            <span class="tk-kpi-label" id="tk-ratio-label">
-              Thời gian cho việc quan trọng (0/0 phút)
-            </span>
+            <button type="button" class="tk-kpi-main is-interactive" data-kpi-filter="important">
+              <span class="tk-kpi-label" id="tk-ratio-label">Thời gian cho việc quan trọng</span>
+              <strong class="tk-kpi-value" id="tk-ratio-val">0%</strong>
+              <span class="tk-kpi-sub" id="tk-ratio-sub">0/0 phút</span>
+            </button>
           </div>
         </section>
 
@@ -140,9 +124,6 @@
           <p class="tk-audit-text" id="tk-audit-text"></p>
         </section>
 
-        <button type="button" class="rv-fab-add" id="tk-btn-add">
-          + Thêm việc
-        </button>
       </main>
     </div>
 

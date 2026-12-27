@@ -3,8 +3,10 @@
 .ft-main {
   flex: 1;
   min-width: 0;
+  width: 100%;
   max-width: 1524px;
-  padding: 24px 36px 96px;
+  margin-left: 0;
+  padding: 24px 36px 36px;
 }
 
 .ft-header {
@@ -12,7 +14,16 @@
   align-items: flex-start;
   justify-content: space-between;
   gap: 16px;
-  margin-bottom: 22px;
+  margin-bottom: 20px;
+}
+
+.ft-header .rv-page-title {
+  font-size: 28px;
+}
+
+.ft-header .rv-page-subtitle {
+  margin-top: 2px;
+  font-size: 13px;
 }
 
 .ft-card {
@@ -24,9 +35,12 @@
 
 /* Top Focus Timer Card */
 .ft-timer-card {
-  padding: 46px 28px;
+  width: 100%;
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 28px 28px;
   text-align: center;
-  min-height: 276px;
+  min-height: 224px;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -68,11 +82,11 @@
 
 .ft-timer-form {
   width: 100%;
-  margin-top: 24px;
+  margin-top: 18px;
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 16px;
+  gap: 14px;
 }
 
 .ft-duration-box {
@@ -164,22 +178,29 @@
 
 /* Bottom Two-Column Layout */
 .ft-bottom-grid {
-  margin-top: 20px;
+  width: 100%;
+  max-width: 960px;
+  margin: 16px auto 0;
   display: grid;
   grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
-  gap: 20px;
-  align-items: start;
+  gap: 16px;
+  align-items: stretch;
 }
 
 .ft-panel {
-  padding: 20px 22px 24px;
+  padding: 16px 18px 18px;
+  min-height: 100%;
+}
+
+.ft-panel .rv-empty-box {
+  padding: 24px 16px;
 }
 
 .ft-panel-head {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  margin-bottom: 16px;
+  margin-bottom: 12px;
 }
 
 .ft-panel-title,
@@ -329,7 +350,7 @@
 /* Responsive */
 @media (max-width: 960px) {
   .ft-main {
-    padding: 20px 18px 96px;
+    padding: 20px 18px 32px;
   }
 
   .ft-bottom-grid {
@@ -340,12 +361,12 @@
 @media (max-width: 768px) {
   .ft-main {
     margin-left: 0;
-    padding: 16px 14px calc(150px + env(safe-area-inset-bottom));
+    padding: 16px 14px 28px;
   }
 
   .ft-timer-card {
-    padding: 32px 18px;
-    min-height: 236px;
+    padding: 24px 18px;
+    min-height: 210px;
   }
 
   .ft-clock {
@@ -360,3 +381,4 @@
     padding: 12px;
   }
 }
+

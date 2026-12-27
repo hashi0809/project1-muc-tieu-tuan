@@ -12,7 +12,7 @@
     />
     <link rel="stylesheet" href="../../shared/tokens.css" />
     <link rel="stylesheet" href="../../shared/common.css" />
-    <link rel="stylesheet" href="../../shared/sidebar.css" />
+    <link rel="stylesheet" href="../../shared/sidebar.css?v=27-12-185500" />
     <link rel="stylesheet" href="../../shared/modal-them-viec/style.css" />
     <link rel="stylesheet" href="style.css" />
   </head>
@@ -25,11 +25,11 @@
         </div>
         <nav class="nav">
           <button type="button" class="nav-btn" data-nav="lich">
-            <img src="../../assets/svg/calendar.svg" alt="" />
+            <img src="../../assets/icon/calender.svg" alt="" />
             <span class="rv-nav-label">Lịch</span>
           </button>
           <button type="button" class="nav-btn" data-nav="to-do-list">
-            <img src="../../assets/svg/layout-grid.svg" alt="" />
+            <img src="../../assets/icon/layout.svg" alt="" />
             <span class="rv-nav-label">To-do list</span>
           </button>
           <button
@@ -38,15 +38,15 @@
             data-nav="focus-time"
             aria-current="page"
           >
-            <img src="../../assets/svg/target.svg" alt="" />
+            <img src="../../assets/icon/target.svg" alt="" />
             <span class="rv-nav-label">Focus time</span>
           </button>
           <button type="button" class="nav-btn" data-nav="thong-ke">
-            <img src="../../assets/svg/chart-column.svg" alt="" />
+            <img src="../../assets/icon/chart.svg" alt="" />
             <span class="rv-nav-label">Thống kê</span>
           </button>
           <button type="button" class="nav-btn" data-nav="chot-muc-tieu">
-            <img src="../../assets/svg/flag.svg" alt="" />
+            <img src="../../assets/icon/flat.svg" alt="" />
             <span class="rv-nav-label">Mục tiêu</span>
           </button>
         </nav>
@@ -56,7 +56,7 @@
         <header class="ft-header">
           <div>
             <h1 class="rv-page-title">Focus time</h1>
-            <p class="rv-page-subtitle">
+            <p class="rv-page-subtitle" id="ft-goal-subtitle">
               Chỉ đếm giờ tập trung, không ràng buộc
             </p>
           </div>
@@ -85,21 +85,12 @@
                   max="240"
                   step="1"
                   value="25"
-                  list="ft-duration-presets"
                   inputmode="numeric"
                   aria-label="Số phút tập trung"
                 />
                 <span class="ft-duration-hint" aria-hidden="true">
                   (nhập phút)
                 </span>
-                <datalist id="ft-duration-presets">
-                  <option value="15"></option>
-                  <option value="25"></option>
-                  <option value="30"></option>
-                  <option value="45"></option>
-                  <option value="60"></option>
-                  <option value="90"></option>
-                </datalist>
               </div>
               <p
                 class="ft-input-error"
@@ -170,9 +161,6 @@
           </div>
         </section>
 
-        <button type="button" class="rv-fab-add" id="ft-btn-add">
-          + Thêm việc
-        </button>
       </main>
     </div>
 
