@@ -323,8 +323,9 @@ body {
 
 .days-row {
   display: grid;
-  grid-template-columns: repeat(7, 1fr);
+  grid-template-columns: repeat(5, minmax(0, 1fr));
   gap: 14px;
+  width: 100%;
 }
 
 .day-box {
@@ -335,6 +336,7 @@ body {
   display: flex;
   flex-direction: column;
   min-height: 225px;
+  min-width: 0;
   box-shadow: var(--rv-shadow-card);
 }
 
